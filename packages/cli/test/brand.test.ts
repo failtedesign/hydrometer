@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, symlinkSync } from 'node:fs';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, normalize, relative } from 'node:path';
+import { dirname, join, normalize, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { brand, command } from '../src/brand.js';
@@ -24,7 +24,7 @@ const brandPattern = (b: typeof brand) => new RegExp(brandWords(b).map((w) => `(
 function walk(dir: string, base = dir): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    return statSync(path).isDirectory() ? walk(path, base) : [relative(base, path)];
+    return statSync(path).isDirectory() ? walk(path, base) : [relative(base, path).split(sep).join('/')];
   });
 }
 

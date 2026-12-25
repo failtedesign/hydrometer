@@ -5,11 +5,11 @@
 //
 // Usage: node scripts/check-provenance.mjs <package>@<version>
 
-import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { npm } from './npm.mjs';
 
 /** Whether `npm audit signatures` output says every package with provenance has a verified attestation, and this one has one. */
 export function hasProvenance(output) {
@@ -25,7 +25,7 @@ export async function checkProvenance(spec, { attempts = 10, wait = 30_000 } = {
     // A version just published can take a minute or two to reach every registry mirror.
     for (let attempt = 1; ; attempt++) {
       try {
-        execFileSync('npm', ['install', spec, '--no-audit', '--no-fund', '--ignore-scripts'], { cwd: dir, stdio: 'pipe' });
+        npm(['install', spec, '--no-audit', '--no-fund', '--ignore-scripts'], { cwd: dir, stdio: 'pipe' });
         break;
       } catch (error) {
         if (attempt >= attempts) throw new Error(`${spec} couldn't be installed from npm:\n${error.stderr ?? error.message}`);
@@ -34,7 +34,7 @@ export async function checkProvenance(spec, { attempts = 10, wait = 30_000 } = {
     }
     let output;
     try {
-      output = execFileSync('npm', ['audit', 'signatures'], { cwd: dir, encoding: 'utf8', stdio: 'pipe' });
+      output = npm(['audit', 'signatures'], { cwd: dir, encoding: 'utf8', stdio: 'pipe' });
     } catch (error) {
       throw new Error(`npm audit signatures failed for ${spec}:\n${error.stdout ?? ''}${error.stderr ?? error.message}`);
     }

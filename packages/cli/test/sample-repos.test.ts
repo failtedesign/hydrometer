@@ -65,11 +65,12 @@ describe('the sample repos', () => {
     for (const app of SAMPLE_APPS) expect(existsSync(join(repos, app, 'ds-definitions.json')), app).toBe(false);
   });
 
+  // It builds every sample repo again, with git, which is slow to start on Windows: hence the timeout.
   it('builds the same commit every time, and refuses a folder that already holds a repo', async () => {
     const again = join(tmp, 'again');
     execFileSync(process.execPath, [SCRIPT, again], { stdio: 'pipe' });
     const head = (dir: string) => execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dir, encoding: 'utf8' }).trim();
     for (const app of SAMPLE_APPS) expect(head(join(again, app)), app).toBe(head(join(repos, app)));
     expect(() => execFileSync(process.execPath, [SCRIPT, again], { stdio: 'pipe' })).toThrow(/already exists/);
-  });
+  }, 60_000);
 });

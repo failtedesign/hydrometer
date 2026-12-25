@@ -1,8 +1,9 @@
 {
-  "description": "Who holds the details people gave in the interest form before the launch, for the privacy notice, site/home/privacy.md. changed is the date the notice last changed: change it whenever the notice changes. See docs/website.md.",
+  "description": "Who's responsible for the site, for the privacy notice, site/home/privacy.md. changed is the date the notice last changed: change it whenever the notice changes. deleted is the date the interest form's responses were deleted. See docs/website.md.",
   "controller": {
     "name": "Rob Berrones",
     "email": "rob.berrones@failtedesign.com"
   },
-  "changed": "2026-12-25"
+  "changed": "2026-12-25",
+  "deleted": "2026-12-25"
 }

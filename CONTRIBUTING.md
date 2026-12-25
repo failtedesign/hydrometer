@@ -20,6 +20,8 @@ This page covers:
 | A question about setting up or reading a scan, or an idea to talk through | [Discussions](https://github.com/failtedesign/hydrometer/discussions) |
 | A security problem | [A private report](https://github.com/failtedesign/hydrometer/security/advisories/new), as [the security policy](SECURITY.md) says |
 
+Everyone taking part in issues, Discussions and pull requests follows the [code of conduct](CODE_OF_CONDUCT.md). To report behavior that breaks it, email the address it gives.
+
 A discussion that turns into a clear bug or feature becomes an issue. Before opening a pull request for a feature, open an issue for it, so the change can be agreed before you build it.
 
 ## Before you start

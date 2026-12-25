@@ -19,6 +19,7 @@ import { askForPackages, formatCandidates } from '../init/prompt.js';
 import { addDirectiveComponents, askForDirectives, countDirectiveUses, ignoredSelectors, type CountedDirective } from '../init/directives.js';
 import type { FlagValues, InitRun } from '../extension/contract.js';
 import { currentExtension, extensionFlagHelp, readExtensionFlag } from '../extension/load.js';
+import { shellArg } from '../shell.js';
 
 export function initHelp(): string {
   return `Usage: ${command} init [options]
@@ -486,10 +487,9 @@ async function updateCatalog(
   return notes.length > 0 && (pending || !io.interactive) ? 1 : 0;
 }
 
-/** The scan command for the folder init set up, as typed with --dir, quoted for a shell when needed. */
-export function scanCommand(dir: string): string {
-  const shown = /^[\w@%+=:,./-]+$/.test(dir) ? dir : `'${dir.replace(/'/g, `'\\''`)}'`;
-  return `${command} scan ${shown}`;
+/** The scan command for the folder init set up, as typed with --dir, quoted for the shell when needed. */
+export function scanCommand(dir: string, platform: NodeJS.Platform = process.platform): string {
+  return `${command} scan ${shellArg(dir, platform)}`;
 }
 
 function suggestedExample(candidates: { name: string; suggested: boolean }[]): string {

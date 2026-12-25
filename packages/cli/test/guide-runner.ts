@@ -129,7 +129,9 @@ export function runGuide(guide: string, setUp: () => { tmp: string; env: NodeJS.
         const lines = result.stdout.split('\n');
         printed.set(step, lines);
         if (UPDATE) return;
-        const difference = firstDifference(normalize(step.output), normalize(lines, tmp));
+        // On Windows the CLI prints paths with backslashes, where the guide shows a forward slash.
+        const printedLines = normalize(lines, tmp).map((line) => (process.platform === 'win32' ? line.replaceAll('\\', '/') : line));
+        const difference = firstDifference(normalize(step.output), printedLines);
         if (difference) throw new Error(`${shown}:${step.line}: $ ${step.command}\n${difference}`);
       }, 60_000);
     }

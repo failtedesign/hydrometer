@@ -1,8 +1,9 @@
-# Builds, typechecks and tests every pull request, and each push to development or main. The tests include the
-# adapter conformance suite: each built-in adapter must give the same events in process and as a
-# separate process, and in any file order. Development needs Node 22 or later, so the tests run on
-# 22 and 24. The package job packs the CLI as npm would publish it, installs the tarball into an
-# empty folder and runs it on every Node version the CLI supports, 22 and 24.
+# Builds, typechecks and tests every pull request, and each push to development or main, on Linux
+# and Windows. The tests include the adapter conformance suite: each built-in adapter must give the
+# same events in process and as a separate process, and in any file order. Development needs Node 22
+# or later, so the tests run on 22 and 24. The package jobs pack the CLI as npm would publish it,
+# install the tarball into an empty folder and run it on every Node version the CLI supports, 22 and
+# 24: the package job on Linux, and the Windows job's last step on Windows.
 name: Test
 
 on:
@@ -45,6 +46,38 @@ jobs:
 
       - name: Test
         run: npm test
+
+  # The same on Windows, where many consultants and agency engineers run the CLI.
+  windows:
+    name: Test on Windows, Node ${{ matrix.node }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      # Packs the CLI, installs the tarball into an empty folder and runs its commands, as on Linux.
+      - name: Check the package
+        run: node scripts/check-package.mjs
 
   # A published config schema must keep accepting every config it accepted, because configs in
   # many repos point to it. Compares each schema with the copy the site repo serves.

@@ -6,6 +6,9 @@ contact_links:
   - name: Report a security problem
     url: https://github.com/failtedesign/hydrometer/security/advisories/new
     about: Report vulnerabilities privately, not in an issue.
+  - name: Report a code of conduct problem
+    url: https://github.com/failtedesign/hydrometer/blob/development/CODE_OF_CONDUCT.md#enforcement
+    about: Report behavior that breaks the code of conduct privately, by email, as it says.
   - name: Read the docs
     url: https://hydrometer-ds.com/docs/
     about: Guides for every command, and troubleshooting.
