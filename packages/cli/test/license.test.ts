@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { commits, report } from '../../../scripts/check-dco.mjs';
+import { npm } from '../../../scripts/npm.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const read = (path: string) => readFileSync(join(ROOT, path), 'utf8');
@@ -27,7 +28,7 @@ describe('the license', () => {
   });
 
   it('is in the files the CLI publishes', () => {
-    const output = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: join(ROOT, 'packages/cli'), encoding: 'utf8' });
+    const output = npm(['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: join(ROOT, 'packages/cli'), encoding: 'utf8' });
     // npm 10 and 11 print a list of packages; npm 12 prints them by name.
     const parsed = JSON.parse(output) as { files: { path: string }[] }[] | Record<string, { files: { path: string }[] }>;
     const pack = Array.isArray(parsed) ? parsed[0]! : Object.values(parsed)[0]!;

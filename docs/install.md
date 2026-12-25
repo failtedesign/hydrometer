@@ -15,6 +15,7 @@ This page covers:
 
 - **Node 22 or later.** Check with `node --version`. Every release is installed and run on Node 22 and 24 before it's published.
 - **npm,** which comes with Node.
+- **macOS, Linux or Windows.** Every change is tested on Linux and Windows before it's merged, and Hydrometer is developed on macOS.
 
 Hydrometer has no dependencies of its own, so installing it fetches one package. Once installed, it works offline: see [Working offline](scan.md#working-offline).
 

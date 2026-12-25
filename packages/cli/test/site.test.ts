@@ -310,27 +310,20 @@ describe('the marketing site', () => {
     expect(page('index.html')).toContain(`<img class="hero-art" src="${HOME_ASSETS}/images/brand/mascot/`);
   });
 
-  // The United States only for now; GDPR and other countries' laws are planned.
-  it('keeps the privacy notice for the details given before the launch: who holds them, why, for how long, and how to have them deleted', () => {
+  it('has a privacy notice: the site collects nothing, and the interest form\'s responses were deleted', () => {
     const notice = main('privacy.html');
     expect(notice).not.toContain('{{');
-    // It claims no terms that don't apply: the form is on a personal Google account.
+    // It claims no terms that don't apply.
     expect(notice).not.toMatch(/GDPR|Data Processing|Standard Contractual/);
     for (const text of [
       privacy.controller.name,
       `<a href="mailto:${privacy.controller.email}">${privacy.controller.email}</a>`,
-      'Registering interest closed when',
-      'open to people in the United States only',
-      'https://policies.google.com/privacy',
-      'Until 12 months after',
-      'have them deleted, and stop being contacted',
-      'within 30 days',
       'sets no cookies',
-      'never sold',
+      'Registering closed when',
+      `every response was deleted on ${privacy.deleted}`,
+      'No details from the form are kept',
       privacy.changed,
     ]) expect(notice, text).toContain(text);
-    // Why each field is asked for.
-    for (const detail of ['Email address', 'Name', 'Role', 'Company']) expect(notice).toMatch(new RegExp(`<td>${detail}</td>\\s*<td>[^<]+</td>`));
     for (const p of built.pages) expect(page(p).split('<footer')[1], p).toContain('<a href="privacy.html">Privacy notice</a>');
   });
 
@@ -342,7 +335,7 @@ describe('the marketing site', () => {
       const home = read(join(other, 'index.html'));
       expect(home).toContain('<title>Gauge</title>');
       expect(home).toContain('<link rel="canonical" href="https://example.com/gauge/">');
-      expect(read(join(other, 'privacy.html'))).toContain("contact you about Gauge's availability");
+      expect(read(join(other, 'privacy.html'))).toContain('Before Gauge was public');
       expect(read(join(other, 'privacy.html'))).toContain('<title>Privacy notice · Gauge</title>');
       expect(home.replace(/<main[\s\S]*<\/main>/, '')).not.toContain(brand.name);
     } finally {

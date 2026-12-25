@@ -3,6 +3,7 @@ import { command } from '../brand.js';
 import { PLATFORMS, type Platform } from '../platforms.js';
 import { JsonSyntaxError, parseJson, type JsonSource, type Location } from './json-source.js';
 import { closest, findKeys } from './keys.js';
+import { shellArg } from '../shell.js';
 
 /** One entry under `platforms`: what to scan with one adapter. */
 export interface ConfigEntry {
@@ -235,8 +236,7 @@ export function checkConfig(value: unknown, shownAs: string, options: CheckOptio
 /** How to apply a config's suggestions, or '' when it has none. `file` is the path to pass. */
 export function fixHint(fixes: KeyFix[], file: string): string {
   if (fixes.length === 0) return '';
-  const arg = /^[\w./@-]+$/.test(file) ? file : JSON.stringify(file);
-  return `To use the suggestion${fixes.length === 1 ? '' : 's'}, run: ${command} config ${arg} --fix`;
+  return `To use the suggestion${fixes.length === 1 ? '' : 's'}, run: ${command} config ${shellArg(file)} --fix`;
 }
 
 /** How messages name a place in the config: platforms.react.paths, or platforms["react-v2.3.4"].paths. */

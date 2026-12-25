@@ -5,18 +5,19 @@
 // the CLI supports. CI runs it before every release.
 //
 // Usage: node scripts/check-package.mjs
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { npm } from './npm.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = join(REPO, 'packages/cli');
 
 /** Packs the CLI into `folder`. Returns the tarball's path and the files in it. */
 export function pack(folder, cli = CLI) {
-  const out = execFileSync('npm', ['pack', '--json', '--pack-destination', folder], { cwd: cli, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const out = npm(['pack', '--json', '--pack-destination', folder], { cwd: cli, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   const json = JSON.parse(out);
   // npm 10 and 11 print a list; npm 12 prints an object keyed by package name.
   const packed = Array.isArray(json) ? json[0] : Object.values(json)[0];
@@ -51,7 +52,7 @@ export function install(tarball, parent) {
   mkdirSync(dir);
   writeFileSync(join(dir, 'package.json'), `${JSON.stringify({ name: 'check-package', private: true }, null, 2)}\n`);
   // The CLI has no dependencies, so nothing is fetched.
-  execFileSync('npm', ['install', tarball, '--no-audit', '--no-fund', '--offline', '--ignore-scripts'], { cwd: dir, stdio: 'pipe' });
+  npm(['install', tarball, '--no-audit', '--no-fund', '--offline', '--ignore-scripts'], { cwd: dir, stdio: 'pipe' });
   return dir;
 }
 
