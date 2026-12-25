@@ -99,11 +99,20 @@ describe(`${command} init on samples/`, () => {
   });
 
   it('quotes the folder in the scan hint when a shell needs it', () => {
-    expect(scanCommand('.')).toBe(`${command} scan .`);
-    expect(scanCommand('../web-app')).toBe(`${command} scan ../web-app`);
-    expect(scanCommand('My Repos/web')).toBe(`${command} scan 'My Repos/web'`);
-    expect(scanCommand("it's")).toBe(`${command} scan 'it'\\''s'`);
-    expect(scanCommand('~/web')).toBe(`${command} scan '~/web'`);
+    expect(scanCommand('.', 'linux')).toBe(`${command} scan .`);
+    expect(scanCommand('../web-app', 'linux')).toBe(`${command} scan ../web-app`);
+    expect(scanCommand('My Repos/web', 'linux')).toBe(`${command} scan 'My Repos/web'`);
+    expect(scanCommand("it's", 'darwin')).toBe(`${command} scan 'it'\\''s'`);
+    expect(scanCommand('~/web', 'darwin')).toBe(`${command} scan '~/web'`);
+  });
+
+  it('quotes the folder in the scan hint for Command Prompt and PowerShell on Windows', () => {
+    expect(scanCommand('C:\\Users\\RUNNER~1\\web', 'win32')).toBe(`${command} scan C:\\Users\\RUNNER~1\\web`);
+    expect(scanCommand('..\\web-app', 'win32')).toBe(`${command} scan ..\\web-app`);
+    expect(scanCommand('C:\\My Repos\\web', 'win32')).toBe(`${command} scan "C:\\My Repos\\web"`);
+    expect(scanCommand("C:\\it's", 'win32')).toBe(`${command} scan "C:\\it's"`);
+    expect(scanCommand('C:\\$web', 'win32')).toBe(`${command} scan 'C:\\$web'`);
+    expect(scanCommand("C:\\it's $web", 'win32')).toBe(`${command} scan 'C:\\it''s $web'`);
   });
 
   it('accepts --ds values separated by commas, spaces and repeated flags', async () => {

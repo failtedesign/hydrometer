@@ -4,7 +4,7 @@
 
 This guide is for maintainers. The website has two parts, both built by `site/build.mjs` and published by [the site workflow](../.github/workflows/publish-site.yml) to the public site repo, `failtedesign/hydrometer-site`, which serves them on GitHub Pages at its custom domain, `hydrometer-ds.com`:
 
-- **The marketing site**, at `https://hydrometer-ds.com/`: a page that says what Hydrometer measures and who it's for, and how to install it, and the privacy notice for the details people gave in the interest form before the launch. The form closed when Hydrometer became public; its responses are kept in a Google Sheet until 12 months after the launch.
+- **The marketing site**, at `https://hydrometer-ds.com/`: a page that says what Hydrometer measures and who it's for, and how to install it, and the privacy notice, which says the site collects no personal details.
 - **The docs**, at `https://hydrometer-ds.com/docs/`: the guides in `docs/`. Every page has its canonical address, and a sitemap lists them for search engines.
 
 The repo's first address, `https://robberrones.github.io/ds-scanner-schema/`, stopped working when the repos moved to the `failtedesign` organization, since GitHub doesn't forward a moved repo's Pages addresses. The config and contract schemas are published to the same repo, under `schemas/`; see "Publishing the schema" in [the config guide](config.md#publishing-the-schema). To move the site, see [Move the website](#move-the-website).
@@ -15,7 +15,6 @@ This page covers:
 - [Quick start](#quick-start)
 - [What the site holds](#what-the-site-holds)
 - [The privacy notice](#the-privacy-notice)
-- [Handle the responses](#handle-the-responses)
 - [Leave a page or section off the docs](#leave-a-page-or-section-off-the-docs)
 - [Links](#links)
 - [The brand](#the-brand)
@@ -29,7 +28,6 @@ This page covers:
 
 - **Node 22 or later and `npm install`,** as for any work on the repo. The site's tools are development dependencies of the repo root: `markdown-it` turns the guides into HTML, `jsdom` and `axe-core` check accessibility, and the `@fontsource` packages hold the fonts. The CLI package gets none of them.
 - **The CLI built,** with `npm run build`. Both parts link to a sample report, which the build writes by scanning the sample repos with the CLI.
-- **For the responses to the interest form:** the Google account that owns the Google Form. See [Handle the responses](#handle-the-responses).
 
 ## Quick start
 
@@ -61,7 +59,7 @@ Open `site/dist/home/index.html` or `site/dist/docs/index.html` in a browser to 
 | Page | Built from |
 | --- | --- |
 | `index.html`, the marketing page | `marketingBody` in `site/build.mjs`, with the product's name from `packages/cli/brand.json`. It says what Hydrometer measures and who it's for, shows numbers from the sample scan, and leads with Install, which links to the install guide. It gives the `npx` commands to start, and links to the audit guide, the docs and the repo on GitHub. |
-| `privacy.html`, the privacy notice | `site/home/privacy.md`, with `{{name}}`, `{{controller}}`, `{{email}}` and `{{changed}}` filled in from `brand.json` and `site/home/privacy.json`. Every marketing and docs page links to it from its footer. See [The privacy notice](#the-privacy-notice). |
+| `privacy.html`, the privacy notice | `site/home/privacy.md`, with `{{name}}`, `{{controller}}`, `{{email}}`, `{{changed}}` and `{{deleted}}` filled in from `brand.json` and `site/home/privacy.json`. Every marketing and docs page links to it from its footer. See [The privacy notice](#the-privacy-notice). |
 | `site-assets/` | Everything else the two pages use: the design system's files and the sample report. Keeping them in one folder lets the workflow replace it without touching the schema files beside it. |
 
 **The docs,** in `site/dist/docs/`:
@@ -80,27 +78,17 @@ Open `site/dist/home/index.html` or `site/dist/docs/index.html` in a browser to 
 
 ## The privacy notice
 
-Before the launch, the marketing page had a form to register interest, which posted to a Google Form. Registering was open to people in the United States only, since the form is on a personal Google account with no data processing agreement. The form closed when Hydrometer became public, but the responses are kept until 12 months after the launch, so the privacy notice stays on the site until they're deleted.
+The privacy notice says the site collects nothing: no cookies, forms, analytics or tracking. It also says what happened to the interest form the marketing page had before the launch. The form posted to a Google Form, for people in the United States only; it closed when Hydrometer became public, and its responses were deleted.
 
 `site/home/privacy.json` holds what the notice fills in:
 
 | Key | What it is |
 | --- | --- |
-| `controller` | The name and email the notice gives as the controller of the details. |
+| `controller` | The name and email the notice gives as responsible for the site. |
 | `changed` | The date the notice last changed. Change it whenever `site/home/privacy.md` changes. |
+| `deleted` | The date the interest form's responses were deleted. |
 
-When the responses are deleted, 12 months after the launch, take the notice off the site: remove `privacy.html` from `buildHome` and the footers in `site/build.mjs`, and delete it from the site repo by hand, as the workflow doesn't remove pages.
-
-## Handle the responses
-
-The responses are in two places: the form's **Responses** tab, and the linked Sheet. Change both.
-
-- **Someone asks to see their details.** Find their row in the Sheet by email, and send it to them. Answer within 30 days, as the privacy notice promises.
-- **Someone asks for their details to be deleted, or not to be contacted.** Delete their row in the Sheet, and their response in the form: on the **Responses** tab, choose **Individual**, find it, and choose **Delete response**. Do it within 30 days, and tell them it's done.
-- **Someone asks to correct their details.** Change their row in the Sheet.
-- **Spam.** Delete junk rows and responses the same way. The form has no spam filter.
-- **The launch email.** Everyone who registered gets one email when Hydrometer is announced, as the privacy notice says. Send it from the controller's address, with everyone in Bcc, and nothing more after it.
-- **12 months after launch,** delete everything, as the privacy notice promises: on the **Responses** tab choose **⋮ > Delete all responses**, then delete the Sheet and empty Drive's bin. Then take the notice off the site; see [The privacy notice](#the-privacy-notice).
+If the site ever collects personal details again, such as with a form or analytics, the notice must say what's collected, why, who holds it, for how long, and how to have it deleted, before it starts.
 
 ## Leave a page or section off the docs
 

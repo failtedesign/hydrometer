@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { brand } from '../src/brand.js';
 import { writePlaceholder } from '../../../scripts/npm-placeholder.mjs';
+import { npm } from '../../../scripts/npm.mjs';
 
 // The placeholder holds an npm name until the CLI is published under it.
 
@@ -50,7 +51,7 @@ describe('the npm placeholder', () => {
     const dir = join(tmp, 'pack');
     writePlaceholder('gauge', dir);
     type Packed = { files: { path: string }[] };
-    const json = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8' })) as Packed[] | Record<string, Packed>;
+    const json = JSON.parse(npm(['pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8' })) as Packed[] | Record<string, Packed>;
     // npm 10 and 11 print a list; npm 12 prints an object keyed by package name.
     const packed = Array.isArray(json) ? json[0] : json.gauge;
     expect(packed!.files.map((f) => f.path).sort()).toEqual(['README.md', 'package.json']);

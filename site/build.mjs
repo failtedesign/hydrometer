@@ -646,11 +646,12 @@ export function buildHome({ out = join(SITE, 'dist/home'), brand = readJson(join
     controller: privacy.controller.name,
     email: privacy.controller.email,
     changed: privacy.changed,
+    deleted: privacy.deleted,
   });
   const { tokens } = parse(notice);
   writeFileSync(
     join(out, 'privacy.html'),
-    layout({ ...common, title: 'Privacy notice', description: `How ${brand.name} handles the details people gave when they registered interest before the launch.`, body: `<article>\n${md.renderer.render(tokens, md.options, {})}</article>`, head: canonical('privacy.html') }),
+    layout({ ...common, title: 'Privacy notice', description: `What the ${brand.name} site does with personal details: it collects none.`, body: `<article>\n${md.renderer.render(tokens, md.options, {})}</article>`, head: canonical('privacy.html') }),
   );
 
   const pages = ['index.html', 'privacy.html'];

@@ -165,7 +165,8 @@ describe('unreadable files', () => {
     expect(await parse('a.ts', utf16)).toEqual({ unreadable: 'not UTF-8 text' });
   });
 
-  it('gives a reason for a file without read permission', async () => {
+  // Windows has no read permission to take away with chmod.
+  it.skipIf(process.platform === 'win32')('gives a reason for a file without read permission', async () => {
     if (process.getuid?.() === 0) return; // root can read anything
     const path = join(tmp, 'secret.ts');
     await writeFile(path, 'const a = 1;\n');

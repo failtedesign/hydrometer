@@ -373,7 +373,7 @@ describe('scanning', () => {
   it('warns about a tokens file it can\'t read, and measures with the rest', async () => {
     const { out, snapshot, values } = await scanRepo({ tokens: { files: ['missing.json', 'tokens.json'], cssPrefix: '--failte-' } });
     // Named from the folder as it was passed to scan.
-    expect(out).toMatch(/Warning: Token coverage: \S+\/web\/missing\.json doesn't exist\./);
+    expect(out).toMatch(/Warning: Token coverage: \S+[\\/]web[\\/]missing\.json doesn't exist\./);
     expect(out).toContain('Token coverage 0.0% (color 0.0%); 1 hardcoded value; see values.jsonl.');
     expect(snapshot.tokenCoverage.measured).toBe(true);
     expect(JSON.parse(values.split('\n')[0]!)).toMatchObject({ file: 'src/app.css', line: 1, column: 12, value: '#5b2bd6', suggestion: { token: 'color.brand.primary', match: 'exact' }, repo: 'web' });

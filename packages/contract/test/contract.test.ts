@@ -298,7 +298,7 @@ describe('checking a results folder', () => {
       });
       await checkResults(tmp);
       await writeFiles(tmp, { 'out/b/diagnostics.jsonl': '{"level":"warning","message":"Fine."}\n{"level":"info","message":"Bad."}\n' });
-      await expect(checkResults(tmp)).rejects.toThrow(/out\/b\/diagnostics\.jsonl:2:/);
+      await expect(checkResults(tmp)).rejects.toThrow(/out[\\/]b[\\/]diagnostics\.jsonl:2:/);
     } finally {
       await rm(tmp, { recursive: true, force: true });
     }
