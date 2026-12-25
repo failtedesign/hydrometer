@@ -1,0 +1,7 @@
+/* The tokens as CSS custom properties, as the design system ships them. Built from tokens.json; a few shown. */
+:root {
+  --failte-color-brand-primary: #5b2bd6;
+  --failte-color-surface-default: #ffffff;
+  --failte-space-4: 16px;
+  --failte-radius-md: 8px;
+}

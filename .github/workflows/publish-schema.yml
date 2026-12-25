@@ -1,0 +1,69 @@
+# Copies the config schema and the adapter contract's schemas to the public site repo, which
+# serves them on GitHub Pages at https://hydrometer-ds.com: the config schema under schemas/, at the
+# URL in packages/cli/brand.json, and the contract's under schemas/contract/v<major>/, at their $id.
+# They're also copied to their first addresses, the root and contract/v<major>/, so configs that
+# still point there keep working. This repo is private, so it can't serve them.
+# Setup is in docs/config.md under "Publishing the schema".
+name: Publish schemas
+
+on:
+  push:
+    branches: [main]
+    paths: ['packages/contract/schema/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with the site workflow, so the two never push to the site repo at once.
+concurrency:
+  group: schema-repo
+  cancel-in-progress: false
+
+env:
+  SCHEMA_REPO: failtedesign/hydrometer-site
+
+jobs:
+  publish:
+    # Only failtedesign/hydrometer publishes, not its forks.
+    if: github.repository == 'failtedesign/hydrometer'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v7
+        with:
+          path: source
+
+      - name: Check out the site repo
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SCHEMA_REPO }}
+          ssh-key: ${{ secrets.SCHEMA_DEPLOY_KEY }}
+          path: site
+
+      - name: Copy the schema files
+        run: |
+          for base in site/schemas site; do
+            mkdir -p "$base"
+            cp source/packages/contract/schema/config.v*.json "$base/"
+            for dir in source/packages/contract/schema/v*/; do
+              version=$(basename "$dir")
+              mkdir -p "$base/contract/$version"
+              cp "$dir"*.json "$base/contract/$version/"
+            done
+          done
+          # Serve the files as they are, without a Jekyll build.
+          touch site/.nojekyll
+
+      - name: Push if anything changed
+        working-directory: site
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The site repo is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update schemas"
+          git push

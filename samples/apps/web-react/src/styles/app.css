@@ -1,0 +1,52 @@
+/* The app's global styles, for token coverage. Each value counted has an expect-style marker. */
+:root {
+  --page-gap: 24px; /* expect-style: hardcoded spacing exact=space.6 */
+  --card-bg: var(--failte-color-surface-default); /* expect-style: token color */
+  --never-used: #123456;
+}
+
+body {
+  margin: 0;
+  color: var(--failte-color-text-default); /* expect-style: token color */
+  background: #ffffff url("/img/noise.png") repeat; /* expect-style: hardcoded color exact=color.surface.default */
+  font-family: "Inter", system-ui, sans-serif; /* expect-style: hardcoded type exact=font.family.sans */
+}
+
+.page {
+  padding: var(--page-gap) 16px; /* expect-style: hardcoded spacing exact=space.4 */
+  gap: var(--page-gap);
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid #dad6e4; /* expect-style: hardcoded color nearest=color.border.default~0.2 */
+  border-radius: 8px; /* expect-style: hardcoded radius exact=radius.md */
+  box-shadow: 0 1px 2px rgba(29, 26, 43, 0.12); /* expect-style: hardcoded shadow exact=shadow.sm */
+}
+
+.card__title {
+  font-size: 1.25rem; /* expect-style: hardcoded type exact=font.size.lg */
+  font-weight: 600; /* expect-style: hardcoded type none */
+  line-height: 1.25; /* expect-style: hardcoded type exact=font.line-height.tight */
+  letter-spacing: -0.01em; /* expect-style: hardcoded type none */
+}
+
+.price {
+  color: #5b2bd7; /* expect-style: hardcoded color nearest=color.brand.primary~0.1 */
+  font-size: 17px; /* expect-style: hardcoded type nearest=font.size.md~1 */
+  margin-top: 40px; /* expect-style: hardcoded spacing nearest=space.8~8 */
+}
+
+.legacy {
+  color: var(--legacy-accent); /* expect-style: unresolved color */
+  padding: 100px; /* expect-style: hardcoded spacing none */
+  outline: 2px solid lime; /* expect-style: hardcoded color none */
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+/* A comment with a color in it, color: #ff0000, is never counted. */
+.icon::before {
+  content: "color: #ff0000";
+  width: 24px;
+}

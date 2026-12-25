@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/summary.json",
+  "title": "summary.json",
+  "description": "Across the repos of one scan: how many were scanned and failed, and token coverage.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "scannedAt",
+    "scannerVersion",
+    "repos"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tokenCoverage": {
+      "description": "Token coverage across the repos of the scan. Left out by results before 1.2.",
+      "$ref": "token-coverage.json#/$defs/scan"
+    },
+    "schemaVersion": {
+      "description": "The format's version. A new major is a change that can break readers.",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "scannedAt": {
+      "description": "When the scan started, as an ISO time. Every file of one scan has the same.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "scannerVersion": {
+      "description": "The version of the scanner that wrote it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "repos": {
+      "type": "object",
+      "required": [
+        "scanned",
+        "failed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scanned": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Repos scanned successfully."
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Repos that failed, left out of everything else."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "header": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "scannedAt",
+        "scannerVersion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "description": "The format's version. A new major is a change that can break readers.",
+          "type": "string",
+          "pattern": "^1\\.[0-9]+$"
+        },
+        "scannedAt": {
+          "description": "When the scan started, as an ISO time. Every file of one scan has the same.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "scannerVersion": {
+          "description": "The version of the scanner that wrote it.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

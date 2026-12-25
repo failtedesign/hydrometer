@@ -1,0 +1,13 @@
+{
+  "name": "sample-web-tailwind3",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sample Vue app on Tailwind 3 for the scanner's tests. Its theme is tailwind.config.js, over a preset made from the tokens. Up to date on @failte/ds-vue.",
+  "dependencies": {
+    "@failte/ds-vue": "^2.4.0",
+    "vue": "^3.4.38"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

@@ -1,0 +1,41 @@
+# Opens or updates the "Version Packages" pull request into development, while there are changesets.
+# It bumps the CLI's version and writes its changelog. Merging it publishes nothing: the
+# release workflow does that, once development is merged into main. See docs/releasing.md.
+name: Version Packages
+
+on:
+  push:
+    branches: [development]
+
+permissions:
+  contents: write # push the version commit to its branch
+  pull-requests: write # open the pull request
+
+concurrency:
+  group: version-packages
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Open the version pull request
+    # Only failtedesign/hydrometer publishes, not its forks.
+    if: github.repository == 'failtedesign/hydrometer'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Open or update the version pull request
+        uses: changesets/action@v2
+        with:
+          commit-message: Version Packages
+          pr-title: Version Packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

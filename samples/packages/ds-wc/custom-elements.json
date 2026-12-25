@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "Hand-written Custom Elements Manifest for the sample @failte/ds-wc package.",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/failte-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "FailteButton",
+          "tagName": "failte-button",
+          "customElement": true,
+          "attributes": [{ "name": "variant", "type": { "text": "'primary' | 'secondary'" }, "default": "'primary'" }],
+          "cssParts": [{ "name": "button" }]
+        }
+      ],
+      "exports": [{ "kind": "custom-element-definition", "name": "failte-button", "declaration": { "name": "FailteButton", "module": "src/failte-button.ts" } }]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/failte-card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "FailteCard",
+          "tagName": "failte-card",
+          "customElement": true,
+          "attributes": [{ "name": "heading", "type": { "text": "string" }, "default": "''" }],
+          "cssParts": [{ "name": "card" }]
+        }
+      ],
+      "exports": [{ "kind": "custom-element-definition", "name": "failte-card", "declaration": { "name": "FailteCard", "module": "src/failte-card.ts" } }]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/failte-badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "FailteBadge",
+          "tagName": "failte-badge",
+          "customElement": true,
+          "attributes": [{ "name": "tone", "type": { "text": "'neutral' | 'success' | 'warning'" }, "default": "'neutral'" }],
+          "cssParts": [{ "name": "badge" }]
+        }
+      ],
+      "exports": [{ "kind": "custom-element-definition", "name": "failte-badge", "declaration": { "name": "FailteBadge", "module": "src/failte-badge.ts" } }]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/failte-tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "FailteTooltip",
+          "tagName": "failte-tooltip",
+          "customElement": true,
+          "attributes": [{ "name": "text", "type": { "text": "string" }, "default": "''" }]
+        }
+      ],
+      "exports": [{ "kind": "custom-element-definition", "name": "failte-tooltip", "declaration": { "name": "FailteTooltip", "module": "src/failte-tooltip.ts" } }]
+    }
+  ]
+}

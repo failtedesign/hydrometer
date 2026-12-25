@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+packages/cli/vendor/
+# The config schema, copied from packages/contract by the build.
+packages/cli/schema/
+# Copied from the root by the build, so the published package includes it.
+packages/cli/LICENSE
+scan-results/
+test-results/

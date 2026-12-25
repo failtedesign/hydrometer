@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Tailwind 4's theme: the design system's tokens, and two values that aren't tokens. */
+@theme {
+  --color-primary: var(--failte-color-brand-primary);
+  --color-muted: #5c5770;
+  --color-legacy: #6d4bd1;
+  --radius-card: var(--failte-radius-md);
+}
+
+/* @apply's classes count like any others, where they're written. */
+.toolbar {
+  @apply flex gap-2 bg-primary p-[10px]; /* expect-style: token spacing expect-style: token color expect-style: hardcoded spacing nearest=space.2~2 */
+}

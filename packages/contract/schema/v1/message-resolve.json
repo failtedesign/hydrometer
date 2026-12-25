@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/message-resolve.json",
+  "title": "resolve",
+  "description": "Adapter to core, while it handles `scanFile`: a question for the resolver. `import` asks where `specifier`, imported from `fromFile`, leads. `export` asks where `name`, exported from `file`, is declared.",
+  "anyOf": [
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "call",
+        "fromFile",
+        "specifier"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "resolve"
+        },
+        "id": {
+          "description": "Numbers a call, so its reply can be matched to it. Each side numbers its own calls from 1.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "call": {
+          "const": "import"
+        },
+        "fromFile": {
+          "$ref": "instance.json#/$defs/file"
+        },
+        "specifier": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "call",
+        "file",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "resolve"
+        },
+        "id": {
+          "description": "Numbers a call, so its reply can be matched to it. Each side numbers its own calls from 1.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "call": {
+          "const": "export"
+        },
+        "file": {
+          "$ref": "instance.json#/$defs/file"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+// The settings page's styles, in SCSS. Each value counted has an expect-style marker.
+@use "sass:math";
+
+$card-padding: 12px; // expect-style: hardcoded spacing exact=space.3
+$accent: $failte-color-brand-primary; // expect-style: token color
+
+.settings {
+  padding: $card-padding;
+  color: $accent;
+  border-radius: $failte-radius-lg; // expect-style: token radius
+
+  &:hover {
+    background: #f5f3fa; // expect-style: hardcoded color exact=color.surface.subtle
+  }
+
+  .settings__note {
+    font-size: 14px; // expect-style: hardcoded type exact=font.size.sm
+    width: calc(100% - #{$card-padding});
+    margin: #{$gutter} 0; // expect-style: unresolved spacing
+  }
+}

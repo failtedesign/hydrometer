@@ -1,0 +1,10 @@
+{
+  "description": "The website's navigation: groups of guides from docs/, in order. A guide that isn't listed here, and isn't left out with <!-- site: exclude -->, goes under the last group, so a new guide is never missing from the site.",
+  "groups": [
+    { "title": "Get started", "pages": ["audit-guide.md", "install.md"] },
+    { "title": "Commands", "pages": ["init.md", "catalog.md", "scan.md", "report.md", "config.md", "adapters.md", "tokens.md"] },
+    { "title": "What is counted", "pages": ["react.md", "react-native.md", "vue.md", "angular.md", "web-components.md"] },
+    { "title": "How files are read", "pages": ["parsing.md", "vue-parsing.md", "angular-parsing.md", "web-components-parsing.md"] },
+    { "title": "Reference", "pages": ["contract.md", "extensions.md", "accuracy.md"] }
+  ]
+}

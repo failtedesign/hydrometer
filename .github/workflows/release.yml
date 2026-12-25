@@ -1,0 +1,85 @@
+# Releases the CLI with Changesets. When development is merged into main, it publishes the
+# CLI's version to npm and tags it, unless that version is already published. The version itself is
+# bumped in development, by the Version Packages pull request (version-packages.yml). If main still
+# has changesets, that pull request wasn't merged first, so nothing is published.
+# It publishes with npm trusted publishing, so there's no npm token in the repo's secrets: npm trusts
+# this workflow file, set up in the package's settings on npmjs.com. npm adds provenance, and the
+# workflow then checks it: it installs the published version in an empty project and runs
+# `npm audit signatures`, and fails if the version has no provenance. It runs only in
+# failtedesign/hydrometer, not in its forks. See docs/releasing.md.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the version's tag and create its GitHub release
+  id-token: write # npm trusted publishing
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish
+    if: github.repository == 'failtedesign/hydrometer' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest # trusted publishing works only on GitHub-hosted runners
+    steps:
+      - uses: actions/checkout@v7
+
+      # Trusted publishing needs Node 22.14 or later and npm 11.5.1 or later.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Check the package
+        run: node scripts/check-package.mjs
+
+      # With changesets, the action would open a version pull request into main instead.
+      - name: Look for changesets that aren't in a version yet
+        id: changesets
+        run: |
+          pending=$(find .changeset -name '*.md' ! -name README.md)
+          if [ -n "$pending" ]; then
+            echo "::warning::Nothing was published: main has changesets. Merge Version Packages into development, then development into main."
+            echo "$pending"
+            echo "pending=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish
+        id: publish
+        if: steps.changesets.outputs.pending != 'true'
+        uses: changesets/action@v2
+        with:
+          publish-script: npm run release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check the published version has provenance
+        if: steps.publish.outputs.published == 'true'
+        env:
+          PUBLISHED: ${{ steps.publish.outputs.publishedPackages }}
+        run: |
+          for spec in $(node -e 'for (const p of JSON.parse(process.env.PUBLISHED)) console.log(`${p.name}@${p.version}`)'); do
+            node scripts/check-provenance.mjs "$spec"
+          done

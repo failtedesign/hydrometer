@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Failte promo site</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <failte-card heading="Spring offer"> <!-- expect: ds failte-card props={"heading":"Spring\u0020offer"} syntax=html -->
+      <p>Save 10% this month.</p>
+      <failte-button variant="primary">Shop now</failte-button> <!-- expect: ds failte-button props={"variant":"primary"} syntax=html -->
+    </failte-card>
+    <promo-banner></promo-banner> <!-- expect: local promo-banner wraps=failte-card syntax=html -->
+    <sl-button variant="default">Learn more</sl-button> <!-- expect: third-party sl-button syntax=html -->
+    <failte-card heading="Shortcuts"> <!-- expect: ds failte-card props={"heading":"Shortcuts"} syntax=html --> <failte-button>Save</failte-button> <!-- expect: ds failte-button props={} syntax=html --> <failte-button>Cancel</failte-button> <!-- expect: ds failte-button props={} syntax=html --> </failte-card>
+    <color-profile></color-profile> <!-- expect: none -->
+    <!-- <failte-card heading="Old"></failte-card> --> <!-- expect: none -->
+    <style>failte-card { display: block; }</style> <!-- expect: none -->
+    <p style="margin: 8px 0; color: #5c5770">Offer ends 30 April.</p> <!-- expect: none --> <!-- expect-style: hardcoded spacing exact=space.2 expect-style: hardcoded color exact=color.text.muted -->
+    <style>
+      body {
+        font-family: var(--failte-font-family-sans); /* expect-style: token type */
+        background: var(--page-bg); /* expect-style: unresolved color */
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "hydrometer",
+  "version": "0.5.0",
+  "description": "Measures design system usage across React, React Native, Vue, Angular and Web Components.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/failtedesign/hydrometer.git",
+    "directory": "packages/cli"
+  },
+  "type": "module",
+  "bin": {
+    "hydrometer": "dist/cli.js",
+    "hydro": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "brand.json",
+    "schema",
+    "vendor",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/vendor-parsers.mjs && node scripts/vendor-contract.mjs && node scripts/vendor-report-brand.mjs && node scripts/copy-license.mjs && node scripts/write-bins.mjs"
+  },
+  "devDependencies": {
+    "@angular/compiler": "22.3.4",
+    "@vue/compiler-dom": "3.5.48",
+    "tailwindcss3": "npm:tailwindcss@3.4.17",
+    "tailwindcss4": "npm:tailwindcss@4.3.5",
+    "typescript6": "npm:typescript@6.0.3"
+  }
+}

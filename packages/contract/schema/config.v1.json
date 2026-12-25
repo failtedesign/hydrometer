@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design system scanner config",
+  "description": "What to scan in a repo: the design system packages for each platform, and the files each one covers.",
+  "type": "object",
+  "required": ["platforms"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "The JSON Schema for this file, which gives editors autocomplete and validation.",
+      "type": "string"
+    },
+    "designSystem": {
+      "description": "Facts about the design system that scans compare usage against.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "components": {
+          "description": "The component catalog, relative to the repo root. Usually ds-components.json.",
+          "type": "string"
+        }
+      }
+    },
+    "platforms": {
+      "description": "One entry per adapter run. An entry named after a platform uses that platform's adapter; any other name needs \"adapter\".",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "description": "Lowercase letters, digits, hyphens and dots, starting with a letter and ending with a letter or digit, such as react-v2.3.4.",
+        "pattern": "^[a-z](?:[a-z0-9.-]*[a-z0-9])?$",
+        "not": { "pattern": "\\.\\." }
+      },
+      "properties": {
+        "react": { "$ref": "#/definitions/react" },
+        "react-native": { "$ref": "#/definitions/react-native" },
+        "vue": { "$ref": "#/definitions/vue" },
+        "angular": { "$ref": "#/definitions/angular" },
+        "web-components": { "$ref": "#/definitions/web-components" }
+      },
+      "additionalProperties": { "$ref": "#/definitions/namedEntry" }
+    },
+    "scan": {
+      "description": "Settings for every entry's scan.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ignore": {
+          "description": "Patterns of files to leave out, relative to the repo root. Added to the defaults: **/*.test.*, **/*.spec.*, **/*.stories.* and **/dist/.",
+          "$ref": "#/definitions/strings"
+        }
+      }
+    },
+    "tokens": {
+      "description": "The design system's tokens, to measure token coverage: the W3C Design Tokens (DTCG) files that define them, and how they're written in stylesheets.",
+      "type": "object",
+      "required": ["files"],
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "description": "The DTCG JSON files, relative to the repo root, such as node_modules/@failte/tokens/tokens.json.",
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "cssPrefix": {
+          "description": "What comes before a token's name in a CSS custom property, such as --failte-, so color.brand.primary is var(--failte-color-brand-primary). Defaults to --.",
+          "type": "string",
+          "pattern": "^--"
+        },
+        "sassPrefix": {
+          "description": "What comes before a token's name in a Sass variable, such as $failte-. Defaults to cssPrefix with $ for --.",
+          "type": "string",
+          "pattern": "^\\$"
+        },
+        "modules": {
+          "description": "The JavaScript modules the design system's tokens are imported from, such as @failte/tokens, so a reference to one in code, such as tokens.color.brand.primary, is a token use.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "lessPrefix": {
+          "description": "What comes before a token's name in a Less variable, such as @failte-. Defaults to cssPrefix with @ for --.",
+          "type": "string",
+          "pattern": "^@"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "strings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "adapter": {
+      "description": "The adapter that scans this entry. Defaults to the entry's name, which must then be a platform.",
+      "enum": ["react", "react-native", "vue", "angular", "web-components"]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "adapter": { "$ref": "#/definitions/adapter" },
+        "packages": {
+          "description": "The design system packages this entry measures, by npm name.",
+          "$ref": "#/definitions/strings"
+        },
+        "paths": {
+          "description": "Patterns of the files this entry covers, relative to the repo root, such as apps/web/**. Every file when left out.",
+          "$ref": "#/definitions/strings"
+        },
+        "manifest": {
+          "description": "For web components: the Custom Elements Manifest, or a list of them, relative to the repo root.",
+          "oneOf": [{ "type": "string" }, { "$ref": "#/definitions/strings" }]
+        },
+        "tagPrefix": {
+          "description": "For web components: the prefix the design system's tags start with, such as failte-.",
+          "type": "string"
+        },
+        "globalComponents": {
+          "description": "For Vue: components registered globally, which templates use without importing.",
+          "$ref": "#/definitions/strings"
+        }
+      },
+      "anyOf": [
+        { "required": ["packages"], "properties": { "packages": { "minItems": 1 } } },
+        { "required": ["manifest"] }
+      ]
+    },
+    "namedEntry": {
+      "description": "An entry not named after a platform: \"adapter\" says which platform it scans.",
+      "allOf": [{ "$ref": "#/definitions/entry" }, { "required": ["adapter"] }]
+    },
+    "react": {
+      "allOf": [{ "$ref": "#/definitions/entry" }, { "properties": { "adapter": { "const": "react" } } }]
+    },
+    "react-native": {
+      "allOf": [{ "$ref": "#/definitions/entry" }, { "properties": { "adapter": { "const": "react-native" } } }]
+    },
+    "vue": {
+      "allOf": [{ "$ref": "#/definitions/entry" }, { "properties": { "adapter": { "const": "vue" } } }]
+    },
+    "angular": {
+      "allOf": [{ "$ref": "#/definitions/entry" }, { "properties": { "adapter": { "const": "angular" } } }]
+    },
+    "web-components": {
+      "allOf": [{ "$ref": "#/definitions/entry" }, { "properties": { "adapter": { "const": "web-components" } } }]
+    }
+  }
+}

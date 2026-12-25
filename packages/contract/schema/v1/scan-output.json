@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/scan-output.json",
+  "title": "scan --json",
+  "description": "What `scan --json` prints: the summary and every repo's snapshot.",
+  "type": "object",
+  "required": [
+    "summary",
+    "repos"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "$ref": "summary.json"
+    },
+    "repos": {
+      "type": "array",
+      "items": {
+        "$ref": "snapshot.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/message-error.json",
+  "title": "error",
+  "description": "Adapter to core: a call failed, as an in-process adapter would throw. With `id`, the call it answers; without, the adapter can't go on. Either way the core fails the repo with the message.",
+  "type": "object",
+  "required": [
+    "type",
+    "message"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "error"
+    },
+    "id": {
+      "description": "Numbers a call, so its reply can be matched to it. Each side numbers its own calls from 1.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "message": {
+      "description": "A sentence for people.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

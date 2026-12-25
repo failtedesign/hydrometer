@@ -1,0 +1,14 @@
+{
+  "name": "sample-web-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sample React app for the scanner's tests. One major version behind on @failte/ds-react.",
+  "dependencies": {
+    "@failte/ds-react": "^4.2.0",
+    "@failte/ds-wc": "^1.3.0",
+    "framer-motion": "^11.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-select": "^5.8.0"
+  }
+}

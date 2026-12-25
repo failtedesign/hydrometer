@@ -1,0 +1,12 @@
+{
+  "name": "@failte/ds-native",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Sample React Native design system for the scanner's tests. Not a real package.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-native": ">=0.74.0"
+  }
+}

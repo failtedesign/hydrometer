@@ -1,0 +1,323 @@
+{
+  "app": "web-vue",
+  "path": "apps/web-vue",
+  "defaultPlatform": "vue",
+  "packages": [
+    {
+      "name": "@failte/ds-vue",
+      "installed": "2.1.0"
+    },
+    {
+      "name": "@failte/ds-wc",
+      "installed": "1.3.0"
+    }
+  ],
+  "totals": {
+    "instances": 13,
+    "byPlatform": {
+      "vue": {
+        "instances": 12,
+        "bySource": {
+          "ds": 11,
+          "unresolved": 1
+        },
+        "dsComponents": {
+          "FailteCard": 4,
+          "FailteButton": 6,
+          "FailteModal": 1
+        }
+      },
+      "web-components": {
+        "instances": 1,
+        "bySource": {
+          "ds": 1
+        },
+        "dsComponents": {
+          "failte-badge": 1
+        }
+      }
+    }
+  },
+  "ignoredFiles": [],
+  "tokens": {
+    "coverage": {
+      "color": {
+        "tokens": 3,
+        "hardcoded": 1,
+        "unresolved": 0,
+        "coverage": 0.75
+      },
+      "spacing": {
+        "tokens": 0,
+        "hardcoded": 4,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "type": {
+        "tokens": 1,
+        "hardcoded": 0,
+        "unresolved": 2,
+        "coverage": 1
+      },
+      "radius": {
+        "tokens": 1,
+        "hardcoded": 1,
+        "unresolved": 0,
+        "coverage": 0.5
+      },
+      "shadow": {
+        "tokens": 0,
+        "hardcoded": 1,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "all": {
+        "tokens": 5,
+        "hardcoded": 7,
+        "unresolved": 2,
+        "coverage": 0.417
+      }
+    },
+    "values": [
+      {
+        "file": "apps/web-vue/src/components/StatusPill.vue",
+        "line": 3,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.feedback.danger",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-vue/src/components/StatusPill.vue",
+        "line": 3,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.1",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-vue/src/components/StatusPill.vue",
+        "line": 3,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.2",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-vue/src/components/StatusPill.vue",
+        "line": 5,
+        "category": "type",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-vue/src/components/StatusPill.vue",
+        "line": 13,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.1",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-vue/src/components/StatusPill.vue",
+        "line": 22,
+        "category": "type",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-vue/src/styles/legacy.less",
+        "line": 2,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.4",
+          "match": "nearest",
+          "difference": 2
+        }
+      },
+      {
+        "file": "apps/web-vue/src/styles/legacy.less",
+        "line": 7,
+        "category": "shadow",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "shadow.md",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-vue/src/styles/legacy.less",
+        "line": 12,
+        "category": "radius",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "radius.sm",
+          "match": "exact"
+        }
+      }
+    ]
+  },
+  "instances": [
+    {
+      "file": "apps/web-vue/src/App.vue",
+      "line": 13,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteCard",
+      "syntax": "template",
+      "props": {
+        "title": "Accounts"
+      },
+      "case": "pascal"
+    },
+    {
+      "file": "apps/web-vue/src/App.vue",
+      "line": 15,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteButton",
+      "syntax": "template",
+      "props": {
+        "onClick": {
+          "expression": true
+        }
+      },
+      "case": "pascal",
+      "registered": "global"
+    },
+    {
+      "file": "apps/web-vue/src/App.vue",
+      "line": 17,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteModal",
+      "syntax": "template",
+      "props": {
+        "open": {
+          "expression": true
+        }
+      },
+      "case": "kebab"
+    },
+    {
+      "file": "apps/web-vue/src/App.vue",
+      "line": 22,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-badge",
+      "syntax": "template",
+      "props": {
+        "tone": "success"
+      }
+    },
+    {
+      "file": "apps/web-vue/src/App.vue",
+      "line": 23,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteCard",
+      "syntax": "template",
+      "props": {
+        "title": "Shortcuts"
+      },
+      "case": "pascal"
+    },
+    {
+      "file": "apps/web-vue/src/App.vue",
+      "line": 23,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteButton",
+      "syntax": "template",
+      "props": {},
+      "case": "pascal",
+      "registered": "global"
+    },
+    {
+      "file": "apps/web-vue/src/App.vue",
+      "line": 23,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteButton",
+      "syntax": "template",
+      "props": {},
+      "case": "pascal",
+      "registered": "global"
+    },
+    {
+      "file": "apps/web-vue/src/components/DynamicPanel.vue",
+      "line": 10,
+      "platform": "vue",
+      "source": "unresolved",
+      "component": null,
+      "syntax": "template"
+    },
+    {
+      "file": "apps/web-vue/src/components/PromoCard.vue",
+      "line": 8,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteCard",
+      "syntax": "template",
+      "props": {
+        "title": "Promo"
+      },
+      "case": "pascal",
+      "recovered": true
+    },
+    {
+      "file": "apps/web-vue/src/components/SaveButton.vue",
+      "line": 7,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteButton",
+      "syntax": "template",
+      "props": {
+        "variant": "primary"
+      },
+      "case": "pascal"
+    },
+    {
+      "file": "apps/web-vue/src/components/UserBadge.vue",
+      "line": 16,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteButton",
+      "syntax": "template",
+      "props": {
+        "variant": "secondary"
+      },
+      "case": "kebab",
+      "registered": "components-option"
+    },
+    {
+      "file": "apps/web-vue/src/render/Hero.tsx",
+      "line": 4,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteButton",
+      "syntax": "jsx",
+      "props": {
+        "variant": "primary"
+      }
+    },
+    {
+      "file": "apps/web-vue/src/render/banner.ts",
+      "line": 5,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteCard",
+      "syntax": "h",
+      "props": {
+        "title": "Promo"
+      }
+    }
+  ]
+}

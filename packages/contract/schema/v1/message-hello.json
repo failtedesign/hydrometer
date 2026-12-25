@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/message-hello.json",
+  "title": "hello",
+  "description": "Adapter to core, first: who the adapter is. The core checks `contractVersion` before it sends anything.",
+  "type": "object",
+  "required": [
+    "type",
+    "name",
+    "version",
+    "contractVersion",
+    "platform",
+    "extensions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "hello"
+    },
+    "name": {
+      "description": "The adapter's name, such as `swiftui`.",
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "description": "The adapter's own version.",
+      "type": "string",
+      "minLength": 1
+    },
+    "contractVersion": {
+      "description": "The contract version the adapter was written for, such as `1.4.0`. The core refuses a different major version.",
+      "type": "string"
+    },
+    "platform": {
+      "description": "The platform its instances belong to, such as `react`.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "extensions": {
+      "description": "The extensions of the files it reads, such as `.tsx`.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\.[^/\\\\]+$"
+      },
+      "minItems": 1
+    },
+    "collect": {
+      "description": "Whether it has a `collect` pass. When false or left out, the core sends no `collect` calls.",
+      "type": "boolean"
+    }
+  }
+}

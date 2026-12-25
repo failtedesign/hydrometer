@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/instance.json",
+  "title": "Instance",
+  "description": "One use of a component in a file, as an adapter reports it.",
+  "type": "object",
+  "$ref": "#/$defs/fields",
+  "unevaluatedProperties": false,
+  "$defs": {
+    "fields": {
+      "type": "object",
+      "required": [
+        "component",
+        "entry",
+        "adapter",
+        "platform",
+        "source",
+        "file",
+        "line",
+        "column",
+        "syntax",
+        "props"
+      ],
+      "properties": {
+        "component": {
+          "description": "The component, named by its export (`Card`, not the local alias `FailteCard`), or its tag (`failte-badge`). A subcomponent is named in full (`Modal.Header`). `null` when the source is `unresolved`.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "entry": {
+          "description": "The config entry under `platforms` whose files this instance was found in.",
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter": {
+          "description": "The adapter that found it, such as `react`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "platform": {
+          "description": "The platform the component belongs to: `react`, `react-native`, `vue`, `angular` or `web-components` today. Usually the entry's platform, but a web component tag in a React file has `web-components`.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "source": {
+          "description": "Where the component comes from. `ds`: a design system package in the entry's `packages`. `local`: declared in the repo. `third-party`: any other package. `unresolved`: can't be known without running the code.",
+          "enum": [
+            "ds",
+            "local",
+            "third-party",
+            "unresolved"
+          ]
+        },
+        "file": {
+          "$ref": "#/$defs/file"
+        },
+        "line": {
+          "description": "The 1-based line of the instance: the `<` of a tag, or the start of a call.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "description": "The 1-based column of the instance, on its line.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "syntax": {
+          "description": "How the instance is written. `jsx`: a JSX tag. `createElement`: a `React.createElement` call. `h`: a Vue render function call. `template`: a tag in a Vue or Angular template. `html`: a tag in an HTML file or a Lit `html` template.",
+          "enum": [
+            "jsx",
+            "createElement",
+            "h",
+            "template",
+            "html"
+          ]
+        },
+        "props": {
+          "description": "The props or attributes as written, by name. Literal values are kept; any other expression is `{\"expression\": true}`, without its source text. `\"...\": true` means the instance has at least one spread. Children are not props.",
+          "type": "object",
+          "properties": {
+            "...": {
+              "const": true
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/propValue"
+          }
+        },
+        "alias": {
+          "description": "The name used in the file, when it differs from `component`, as with `import { Button as DSButton }`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "parent": {
+          "description": "For a subcomponent, the component it belongs to: `Modal` for `Modal.Header`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "via": {
+          "description": "The repo files the import passed through on its way to the component, in order, such as a barrel `index.ts`.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/file"
+          },
+          "minItems": 1
+        },
+        "package": {
+          "description": "For a third-party component, the package it comes from, such as `@angular/material`. Left out when it isn't known, as for a custom element tag nothing imports. Since `1.8.0`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "wraps": {
+          "description": "For a local component whose root element is a design system component, that component.",
+          "type": "string",
+          "minLength": 1
+        },
+        "builtOn": {
+          "description": "The third-party package the component is built on: for a local component whose root element is a third-party component, found by the adapter. Since `1.8.0`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "filePlatform": {
+          "description": "The platform in the file name, for React Native platform files such as `Profile.ios.tsx`.",
+          "enum": [
+            "ios",
+            "android",
+            "native",
+            "web"
+          ]
+        },
+        "registered": {
+          "description": "How a Vue component was registered, when it isn't imported in the file: `global` (`app.component` or the entry's `globalComponents`) or `components-option` (the Options API `components` option).",
+          "enum": [
+            "global",
+            "components-option"
+          ]
+        },
+        "case": {
+          "description": "For a Vue template tag, how it is written: `kebab` (`<failte-button>`) or `pascal` (`<FailteButton>`).",
+          "enum": [
+            "kebab",
+            "pascal"
+          ]
+        },
+        "guessed": {
+          "description": "The component was matched only by the platform's naming convention, such as Angular's `FtngCardComponent` for `<ftng-card>`, not by its selector, so it may be wrong.",
+          "const": true
+        },
+        "recovered": {
+          "description": "The file has syntax errors, so this instance was read from what the parser recovered and may be incomplete.",
+          "const": true
+        }
+      },
+      "if": {
+        "properties": {
+          "source": {
+            "const": "unresolved"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "component": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "component": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "file": {
+      "description": "A path relative to the root of the scanned repo, with forward slashes.",
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$"
+    },
+    "propValue": {
+      "anyOf": [
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "description": "An expression other than a literal.",
+          "type": "object",
+          "required": [
+            "expression"
+          ],
+          "properties": {
+            "expression": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "propNames": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

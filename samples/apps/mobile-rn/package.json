@@ -1,0 +1,11 @@
+{
+  "name": "sample-mobile-rn",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sample React Native app for the scanner's tests. Up to date on @failte/ds-native.",
+  "dependencies": {
+    "@failte/ds-native": "^3.0.0",
+    "react": "^18.3.1",
+    "react-native": "^0.76.0"
+  }
+}

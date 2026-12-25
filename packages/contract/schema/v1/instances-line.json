@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/instances-line.json",
+  "title": "A line of instances.jsonl",
+  "description": "An instance, with the repo and commit the core adds, so lines from several repos can be combined.",
+  "type": "object",
+  "$ref": "instance.json#/$defs/fields",
+  "required": [
+    "repo",
+    "commit"
+  ],
+  "properties": {
+    "repo": {
+      "description": "The repo's name, as in its results folder.",
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "description": "The commit that was scanned, or null when the repo isn't in git.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{40}$"
+    }
+  },
+  "unevaluatedProperties": false
+}

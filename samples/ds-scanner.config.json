@@ -1,0 +1,30 @@
+{
+  "$schema": "https://hydrometer-ds.com/schemas/config.v1.json",
+  "designSystem": {
+    "components": "ds-components.json"
+  },
+  "platforms": {
+    "react": { "packages": ["@failte/ds-react"], "paths": ["apps/web-react/**", "apps/web-tailwind/**"] },
+    "react-native": {
+      "packages": ["@failte/ds-native"],
+      "paths": ["apps/mobile-rn/**"]
+    },
+    "vue": { "packages": ["@failte/ds-vue"], "paths": ["apps/web-vue/**", "apps/web-tailwind3/**"] },
+    "angular": { "packages": ["@failte/ds-angular"], "paths": ["apps/web-angular/**"] },
+    "web-components": {
+      "manifest": "packages/ds-wc/custom-elements.json",
+      "tagPrefix": "failte-",
+      "paths": ["apps/**"]
+    }
+  },
+  "tokens": {
+    "files": ["packages/ds-tokens/tokens.json"],
+    "cssPrefix": "--failte-",
+    "sassPrefix": "$failte-",
+    "lessPrefix": "@failte-",
+    "modules": ["@failte/tokens"]
+  },
+  "scan": {
+    "ignore": ["**/*.test.*", "**/*.spec.*", "**/*.stories.*", "**/node_modules/**", "**/dist/**"]
+  }
+}

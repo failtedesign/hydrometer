@@ -1,0 +1,515 @@
+{
+ "$description": "Hydrometer \u00b7 Ultraviolet. DTCG format. Generated from tokens.json.",
+ "primitive": {
+  "violet": {
+   "50": {
+    "$type": "color",
+    "$value": "#F6F1FF"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#ECE2FF"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#D9C6FF"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#B98CFF"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#9F6BFF"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#8B4FF5"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#7C3AED"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#6A2BD4"
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#5421AA"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#3D1A7A"
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#241047"
+   }
+  },
+  "grape": {
+   "0": {
+    "$type": "color",
+    "$value": "#FFFFFF"
+   },
+   "50": {
+    "$type": "color",
+    "$value": "#FAF8FD"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#F2EEF8"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#E4DDF0"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#CBC1DD"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#A99DC0"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#84779E"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#64587E"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#4A3F63"
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#322849"
+   },
+   "850": {
+    "$type": "color",
+    "$value": "#271E3C"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#1E1035"
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#130B22"
+   }
+  },
+  "night": {
+   "1": {
+    "$type": "color",
+    "$value": "#1C1430"
+   },
+   "2": {
+    "$type": "color",
+    "$value": "#251C3D"
+   },
+   "3": {
+    "$type": "color",
+    "$value": "#2F2549"
+   },
+   "4": {
+    "$type": "color",
+    "$value": "#3A2F55"
+   }
+  },
+  "lilac": {
+   "100": {
+    "$type": "color",
+    "$value": "#F3EAFF"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#C4B3E0"
+   }
+  },
+  "marigold": {
+   "50": {
+    "$type": "color",
+    "$value": "#FFF7E8"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#FFEBC2"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#FFD98A"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#FFC65C"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#FFB547"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#F59E0B"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#D97F06"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#B4610A"
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#8C4A10"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#6B3A12"
+   }
+  },
+  "green": {
+   "100": {
+    "$type": "color",
+    "$value": "#DCFCE7"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#86EFAC"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#4ADE80"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#15803D"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#14532D"
+   }
+  },
+  "red": {
+   "100": {
+    "$type": "color",
+    "$value": "#FEE2E2"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#FCA5A5"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#F87171"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#B91C1C"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#7F1D1D"
+   }
+  },
+  "blue": {
+   "100": {
+    "$type": "color",
+    "$value": "#DBEAFE"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#93C5FD"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#60A5FA"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#1D4ED8"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#1E3A8A"
+   }
+  }
+ },
+ "light": {
+  "bg-canvas": {
+   "$type": "color",
+   "$value": "{primitive.violet.50}",
+   "$description": "Page background."
+  },
+  "bg-surface": {
+   "$type": "color",
+   "$value": "{primitive.grape.0}",
+   "$description": "Cards, panels, table rows."
+  },
+  "bg-raised": {
+   "$type": "color",
+   "$value": "{primitive.grape.0}",
+   "$description": "Menus, popovers, dialogs. Light mode adds shadow-md; dark mode is lighter instead of shadowed."
+  },
+  "bg-sunken": {
+   "$type": "color",
+   "$value": "{primitive.grape.100}",
+   "$description": "Code blocks, inputs on a surface, wells."
+  },
+  "bg-subtle": {
+   "$type": "color",
+   "$value": "{primitive.grape.100}",
+   "$description": "Hover rows, secondary button fill."
+  },
+  "bg-brand-subtle": {
+   "$type": "color",
+   "$value": "{primitive.violet.100}",
+   "$description": "Selected rows, brand tint panels, active nav."
+  },
+  "text-primary": {
+   "$type": "color",
+   "$value": "{primitive.grape.900}",
+   "$description": "Body and headings on any bg-* token."
+  },
+  "text-secondary": {
+   "$type": "color",
+   "$value": "{primitive.grape.600}",
+   "$description": "Supporting text, labels, captions on any bg-* token."
+  },
+  "text-brand": {
+   "$type": "color",
+   "$value": "{primitive.violet.600}",
+   "$description": "Links and brand-colored text."
+  },
+  "text-on-action": {
+   "$type": "color",
+   "$value": "{primitive.grape.0}",
+   "$description": "Text and icons on action-primary."
+  },
+  "text-accent": {
+   "$type": "color",
+   "$value": "{primitive.marigold.800}",
+   "$description": "Accent text such as highlights and 'new' labels."
+  },
+  "action-primary": {
+   "$type": "color",
+   "$value": "{primitive.violet.600}",
+   "$description": "Primary buttons, toggles on, sliders."
+  },
+  "action-primary-hover": {
+   "$type": "color",
+   "$value": "{primitive.violet.700}",
+   "$description": "Hover/pressed for action-primary."
+  },
+  "border-default": {
+   "$type": "color",
+   "$value": "{primitive.grape.200}",
+   "$description": "Dividers and card outlines (decorative)."
+  },
+  "border-control": {
+   "$type": "color",
+   "$value": "{primitive.grape.500}",
+   "$description": "Input, checkbox and select borders: 3:1 against their surface."
+  },
+  "focus-ring": {
+   "$type": "color",
+   "$value": "{primitive.violet.600}",
+   "$description": "2px focus outline, offset 2px."
+  },
+  "logo-ink": {
+   "$type": "color",
+   "$value": "{primitive.grape.900}",
+   "$description": "Wordmark letters and the line glyph."
+  },
+  "logo-liquid": {
+   "$type": "color",
+   "$value": "{primitive.violet.600}",
+   "$description": "The waterline in the logo and in illustrations."
+  },
+  "accent": {
+   "$type": "color",
+   "$value": "{primitive.marigold.400}",
+   "$description": "Bubbles, highlights, celebratory moments. Decorative only, never text on light."
+  },
+  "success-fg": {
+   "$type": "color",
+   "$value": "{primitive.green.700}",
+   "$description": "Success text and icons."
+  },
+  "success-bg": {
+   "$type": "color",
+   "$value": "{primitive.green.100}",
+   "$description": "Success banners and badges."
+  },
+  "warning-fg": {
+   "$type": "color",
+   "$value": "{primitive.marigold.800}",
+   "$description": "Warning text and icons."
+  },
+  "warning-bg": {
+   "$type": "color",
+   "$value": "{primitive.marigold.100}",
+   "$description": "Warning banners and badges."
+  },
+  "danger-fg": {
+   "$type": "color",
+   "$value": "{primitive.red.700}",
+   "$description": "Errors and destructive actions."
+  },
+  "danger-bg": {
+   "$type": "color",
+   "$value": "{primitive.red.100}",
+   "$description": "Error banners and badges."
+  },
+  "info-fg": {
+   "$type": "color",
+   "$value": "{primitive.blue.700}",
+   "$description": "Info text and icons."
+  },
+  "info-bg": {
+   "$type": "color",
+   "$value": "{primitive.blue.100}",
+   "$description": "Info banners and badges."
+  }
+ },
+ "dark": {
+  "bg-canvas": {
+   "$type": "color",
+   "$value": "{primitive.grape.950}",
+   "$description": "Page background."
+  },
+  "bg-surface": {
+   "$type": "color",
+   "$value": "{primitive.night.1}",
+   "$description": "Cards, panels, table rows."
+  },
+  "bg-raised": {
+   "$type": "color",
+   "$value": "{primitive.night.2}",
+   "$description": "Menus, popovers, dialogs. Light mode adds shadow-md; dark mode is lighter instead of shadowed."
+  },
+  "bg-sunken": {
+   "$type": "color",
+   "$value": "{primitive.grape.950}",
+   "$description": "Code blocks, inputs on a surface, wells."
+  },
+  "bg-subtle": {
+   "$type": "color",
+   "$value": "{primitive.night.3}",
+   "$description": "Hover rows, secondary button fill."
+  },
+  "bg-brand-subtle": {
+   "$type": "color",
+   "$value": "{primitive.night.4}",
+   "$description": "Selected rows, brand tint panels, active nav."
+  },
+  "text-primary": {
+   "$type": "color",
+   "$value": "{primitive.lilac.100}",
+   "$description": "Body and headings on any bg-* token."
+  },
+  "text-secondary": {
+   "$type": "color",
+   "$value": "{primitive.lilac.200}",
+   "$description": "Supporting text, labels, captions on any bg-* token."
+  },
+  "text-brand": {
+   "$type": "color",
+   "$value": "{primitive.violet.300}",
+   "$description": "Links and brand-colored text."
+  },
+  "text-on-action": {
+   "$type": "color",
+   "$value": "{primitive.grape.950}",
+   "$description": "Text and icons on action-primary."
+  },
+  "text-accent": {
+   "$type": "color",
+   "$value": "{primitive.marigold.300}",
+   "$description": "Accent text such as highlights and 'new' labels."
+  },
+  "action-primary": {
+   "$type": "color",
+   "$value": "{primitive.violet.300}",
+   "$description": "Primary buttons, toggles on, sliders."
+  },
+  "action-primary-hover": {
+   "$type": "color",
+   "$value": "{primitive.violet.200}",
+   "$description": "Hover/pressed for action-primary."
+  },
+  "border-default": {
+   "$type": "color",
+   "$value": "{primitive.night.4}",
+   "$description": "Dividers and card outlines (decorative)."
+  },
+  "border-control": {
+   "$type": "color",
+   "$value": "{primitive.grape.500}",
+   "$description": "Input, checkbox and select borders: 3:1 against their surface."
+  },
+  "focus-ring": {
+   "$type": "color",
+   "$value": "{primitive.violet.300}",
+   "$description": "2px focus outline, offset 2px."
+  },
+  "logo-ink": {
+   "$type": "color",
+   "$value": "{primitive.lilac.100}",
+   "$description": "Wordmark letters and the line glyph."
+  },
+  "logo-liquid": {
+   "$type": "color",
+   "$value": "{primitive.violet.300}",
+   "$description": "The waterline in the logo and in illustrations."
+  },
+  "accent": {
+   "$type": "color",
+   "$value": "{primitive.marigold.400}",
+   "$description": "Bubbles, highlights, celebratory moments. Decorative only, never text on light."
+  },
+  "success-fg": {
+   "$type": "color",
+   "$value": "{primitive.green.400}",
+   "$description": "Success text and icons."
+  },
+  "success-bg": {
+   "$type": "color",
+   "$value": "#12291C",
+   "$description": "Success banners and badges."
+  },
+  "warning-fg": {
+   "$type": "color",
+   "$value": "{primitive.marigold.300}",
+   "$description": "Warning text and icons."
+  },
+  "warning-bg": {
+   "$type": "color",
+   "$value": "#2E2110",
+   "$description": "Warning banners and badges."
+  },
+  "danger-fg": {
+   "$type": "color",
+   "$value": "{primitive.red.400}",
+   "$description": "Errors and destructive actions."
+  },
+  "danger-bg": {
+   "$type": "color",
+   "$value": "#2E1418",
+   "$description": "Error banners and badges."
+  },
+  "info-fg": {
+   "$type": "color",
+   "$value": "{primitive.blue.400}",
+   "$description": "Info text and icons."
+  },
+  "info-bg": {
+   "$type": "color",
+   "$value": "#132140",
+   "$description": "Info banners and badges."
+  }
+ }
+}

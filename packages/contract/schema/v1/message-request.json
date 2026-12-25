@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/message-request.json",
+  "title": "request",
+  "description": "Core to adapter, after `hello`: the config entry the files that follow belong to. One process serves one entry.",
+  "type": "object",
+  "required": [
+    "type",
+    "contractVersion",
+    "context"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "request"
+    },
+    "contractVersion": {
+      "description": "The core's contract version.",
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "description": "The entry context, as an in-process adapter gets it in `EntryContext`.",
+      "type": "object",
+      "required": [
+        "root",
+        "entry",
+        "adapter",
+        "platform",
+        "packages",
+        "options"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "description": "The absolute path of the repo root.",
+          "type": "string",
+          "minLength": 1
+        },
+        "entry": {
+          "description": "The entry's name under `platforms`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "packages": {
+          "description": "The design system packages in the entry's `packages`.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "options": {
+          "description": "The entry's config, for adapter-specific keys.",
+          "type": "object"
+        },
+        "catalogNames": {
+          "description": "The names the catalog gives the entry's design system components.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "customElements": {
+          "description": "The design system tags of the config's web component entries.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/message-scanned.json",
+  "title": "scanned",
+  "description": "Adapter to core: the reply to `scanFile`, the file's instances and diagnostics. The core checks each one against its schema and counts only valid instances.",
+  "type": "object",
+  "required": [
+    "type",
+    "id",
+    "instances",
+    "diagnostics"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "scanned"
+    },
+    "id": {
+      "description": "Numbers a call, so its reply can be matched to it. Each side numbers its own calls from 1.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "instances": {
+      "type": "array",
+      "items": {
+        "$ref": "instance.json"
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "diagnostic.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/message-facts.json",
+  "title": "facts",
+  "description": "Core to adapter, after the last `collected` and before the first `scanFile`: every file's facts, sorted by file. Sent once, also when there are none.",
+  "type": "object",
+  "required": [
+    "type",
+    "facts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "facts"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "fact"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "$ref": "instance.json#/$defs/file"
+          },
+          "fact": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/failtedesign/hydrometer/discussions
+    about: Questions about setting up or reading a scan, and ideas to talk through, go in Discussions.
+  - name: Report a security problem
+    url: https://github.com/failtedesign/hydrometer/security/advisories/new
+    about: Report vulnerabilities privately, not in an issue.
+  - name: Read the docs
+    url: https://hydrometer-ds.com/docs/
+    about: Guides for every command, and troubleshooting.

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/token-coverage.json",
+  "title": "Token coverage",
+  "description": "How much of a repo's styling refers to the design system's tokens, as snapshot.json and summary.json give it. Added in contract 1.5.0, results format 1.2.",
+  "$ref": "#/$defs/repo",
+  "$defs": {
+    "category": {
+      "description": "What token coverage measures. Type covers font sizes, families, weights, line heights and letter spacing.",
+      "enum": ["color", "spacing", "type", "radius", "shadow"]
+    },
+    "count": {
+      "type": "object",
+      "required": ["tokens", "hardcoded", "unresolved", "coverage"],
+      "additionalProperties": false,
+      "properties": {
+        "tokens": { "description": "Values that refer to a token.", "type": "integer", "minimum": 0 },
+        "hardcoded": { "description": "Values written out, such as #5b2bd6 or 16px.", "type": "integer", "minimum": 0 },
+        "unresolved": { "description": "Values that can't be known without running the code, left out of coverage.", "type": "integer", "minimum": 0 },
+        "coverage": {
+          "description": "Token uses over token uses and hardcoded values, rounded to 3 decimals, or null when there are neither.",
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "coverage": {
+      "description": "Counts for each category, and all of them together.",
+      "type": "object",
+      "required": ["color", "spacing", "type", "radius", "shadow", "all"],
+      "additionalProperties": false,
+      "properties": {
+        "color": { "$ref": "#/$defs/count" },
+        "spacing": { "$ref": "#/$defs/count" },
+        "type": { "$ref": "#/$defs/count" },
+        "radius": { "$ref": "#/$defs/count" },
+        "shadow": { "$ref": "#/$defs/count" },
+        "all": { "$ref": "#/$defs/count" }
+      }
+    },
+    "repo": {
+      "description": "A repo's token coverage, or why it wasn't measured.",
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["measured", "files", "repo", "entries"],
+          "additionalProperties": false,
+          "properties": {
+            "measured": { "const": true },
+            "files": { "description": "Files whose styles were read.", "type": "integer", "minimum": 0 },
+            "repo": { "$ref": "#/$defs/coverage" },
+            "entries": {
+              "description": "One per config entry. A file covered by several entries counts in each.",
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/coverage" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["measured", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "measured": { "const": false },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "scan": {
+      "description": "Token coverage across the repos of a scan: each category's counts summed over the repos measured.",
+      "type": "object",
+      "required": ["measured", "notMeasured", "coverage"],
+      "additionalProperties": false,
+      "properties": {
+        "measured": { "type": "integer", "minimum": 0 },
+        "notMeasured": { "type": "integer", "minimum": 0 },
+        "coverage": { "$ref": "#/$defs/coverage" }
+      }
+    }
+  }
+}

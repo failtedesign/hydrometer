@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/message-resolved.json",
+  "title": "resolved",
+  "description": "Core to adapter: the reply to `resolve`, the same answer an in-process adapter gets from its resolver, or null where it gets undefined.",
+  "type": "object",
+  "required": [
+    "type",
+    "id",
+    "result"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "resolved"
+    },
+    "id": {
+      "description": "Numbers a call, so its reply can be matched to it. Each side numbers its own calls from 1.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "description": "Where an import leads: a repo file.",
+          "type": "object",
+          "required": [
+            "kind",
+            "file"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "file"
+            },
+            "file": {
+              "$ref": "instance.json#/$defs/file"
+            }
+          }
+        },
+        {
+          "description": "Where an import leads: a package and subpath, `\"\"` for its root.",
+          "type": "object",
+          "required": [
+            "kind",
+            "package",
+            "subpath"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "package"
+            },
+            "package": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subpath": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "description": "Where an exported name is declared: in a repo file.",
+          "type": "object",
+          "required": [
+            "kind",
+            "file",
+            "name",
+            "via"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "file"
+            },
+            "file": {
+              "$ref": "instance.json#/$defs/file"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "via": {
+              "type": "array",
+              "items": {
+                "$ref": "instance.json#/$defs/file"
+              }
+            }
+          }
+        },
+        {
+          "description": "Where an exported name is declared: in a package.",
+          "type": "object",
+          "required": [
+            "kind",
+            "package",
+            "subpath",
+            "name",
+            "via"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "package"
+            },
+            "package": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subpath": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "via": {
+              "type": "array",
+              "items": {
+                "$ref": "instance.json#/$defs/file"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

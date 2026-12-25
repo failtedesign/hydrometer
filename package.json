@@ -1,0 +1,41 @@
+{
+  "name": "ds-package-scanner",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "brand": "node scripts/apply-brand.mjs",
+    "changeset": "changeset",
+    "check-package": "node scripts/check-package.mjs",
+    "release": "changeset publish",
+    "site": "node site/build.mjs",
+    "site:check": "node site/a11y.mjs",
+    "test:pro": "vitest run -c vitest.private.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/cli --noEmit"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@types/node": "^22.20.7",
+    "ajv": "^8.20.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
+    "markdown-it": "^15.2.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}

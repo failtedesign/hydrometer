@@ -1,0 +1,49 @@
+name: Bug report
+description: Hydrometer counts something wrong, fails, or doesn't do what its guide says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a question, or an idea that isn't a bug, start a [discussion](https://github.com/failtedesign/hydrometer/discussions) instead. For a security problem, [report it privately](https://github.com/failtedesign/hydrometer/security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what Hydrometer printed or wrote, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: The smallest file, config or repo that shows it. For a miscount, the line of code and the component it should or shouldn't count.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Hydrometer version
+      description: The output of `hydrometer --version`.
+      placeholder: 0.6.0
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version and operating system
+      placeholder: Node 24.1.0 on macOS 15
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform scanned
+      multiple: true
+      options:
+        - React
+        - React Native
+        - Vue
+        - Angular
+        - Web components
+        - Not about a platform

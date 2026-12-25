@@ -1,0 +1,144 @@
+{
+  "app": "web-tailwind3",
+  "path": "apps/web-tailwind3",
+  "defaultPlatform": "vue",
+  "packages": [
+    {
+      "name": "@failte/ds-vue",
+      "installed": "2.4.0"
+    }
+  ],
+  "totals": {
+    "instances": 2,
+    "byPlatform": {
+      "vue": {
+        "instances": 2,
+        "bySource": {
+          "ds": 2
+        },
+        "dsComponents": {
+          "FailteCard": 1,
+          "FailteButton": 1
+        }
+      }
+    }
+  },
+  "ignoredFiles": [],
+  "tokens": {
+    "coverage": {
+      "color": {
+        "tokens": 3,
+        "hardcoded": 2,
+        "unresolved": 0,
+        "coverage": 0.6
+      },
+      "spacing": {
+        "tokens": 2,
+        "hardcoded": 1,
+        "unresolved": 1,
+        "coverage": 0.667
+      },
+      "type": {
+        "tokens": 3,
+        "hardcoded": 2,
+        "unresolved": 0,
+        "coverage": 0.6
+      },
+      "radius": {
+        "tokens": 2,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": 1
+      },
+      "shadow": {
+        "tokens": 0,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": null
+      },
+      "all": {
+        "tokens": 10,
+        "hardcoded": 5,
+        "unresolved": 1,
+        "coverage": 0.667
+      }
+    },
+    "values": [
+      {
+        "file": "apps/web-tailwind3/src/components/Notice.vue",
+        "line": 11,
+        "category": "color",
+        "kind": "hardcoded"
+      },
+      {
+        "file": "apps/web-tailwind3/src/components/Notice.vue",
+        "line": 11,
+        "category": "spacing",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-tailwind3/src/components/Notice.vue",
+        "line": 12,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.2",
+          "match": "nearest",
+          "difference": -1
+        }
+      },
+      {
+        "file": "apps/web-tailwind3/src/components/Notice.vue",
+        "line": 12,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.surface.default",
+          "match": "nearest",
+          "difference": 2.5
+        }
+      },
+      {
+        "file": "apps/web-tailwind3/src/styles.css",
+        "line": 5,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.sm",
+          "match": "nearest",
+          "difference": -2
+        }
+      },
+      {
+        "file": "apps/web-tailwind3/src/styles.css",
+        "line": 5,
+        "category": "type",
+        "kind": "hardcoded"
+      }
+    ]
+  },
+  "instances": [
+    {
+      "file": "apps/web-tailwind3/src/components/Notice.vue",
+      "line": 9,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteCard",
+      "syntax": "template",
+      "props": {},
+      "case": "pascal"
+    },
+    {
+      "file": "apps/web-tailwind3/src/components/Notice.vue",
+      "line": 13,
+      "platform": "vue",
+      "source": "ds",
+      "component": "FailteButton",
+      "syntax": "template",
+      "props": {
+        "variant": "primary"
+      },
+      "case": "pascal"
+    }
+  ]
+}

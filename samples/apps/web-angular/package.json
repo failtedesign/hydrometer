@@ -1,0 +1,13 @@
+{
+  "name": "sample-web-angular",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sample Angular app for the scanner's tests. Two major versions behind on @failte/ds-angular.",
+  "dependencies": {
+    "@failte/ds-angular": "^2.0.3",
+    "@failte/ds-wc": "^1.1.0",
+    "@angular/core": "^22.3.3",
+    "@angular/material": "^22.3.4",
+    "ngx-spinner": "^19.0.0"
+  }
+}

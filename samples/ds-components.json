@@ -1,0 +1,42 @@
+{
+  "description": "Component catalog for the sample @failte design system: one canonical component, and its name on each platform.",
+  "components": [
+    {
+      "canonical": "Button",
+      "platforms": { "react": "Button", "react-native": "Button", "vue": "FailteButton", "angular": "ftng-button", "web-components": "failte-button" }
+    },
+    {
+      "canonical": "Card",
+      "platforms": { "react": "Card", "react-native": "Card", "vue": "FailteCard", "angular": "ftng-card", "web-components": "failte-card" }
+    },
+    { "canonical": "DatePicker", "platforms": { "react": "DatePicker" } },
+    {
+      "canonical": "Modal",
+      "subcomponents": ["Modal.Header", "Modal.Body"],
+      "platforms": { "react": "Modal", "vue": "FailteModal" }
+    },
+    { "canonical": "TextField", "platforms": { "react": "TextField" } },
+    {
+      "canonical": "Alert",
+      "platforms": { "react": "Alert", "angular": "ftng-alert" }
+    },
+    { "canonical": "Heading", "platforms": { "react-native": "Heading" } },
+    {
+      "canonical": "Badge",
+      "platforms": { "angular": "ftng-badge, ftng-label", "web-components": "failte-badge" }
+    },
+    { "canonical": "Chip", "platforms": { "angular": "ftng-chip" } },
+    {
+      "canonical": "Tabs",
+      "platforms": { "react": "Tabs", "vue": "FailteTabs", "angular": "ftng-tabs" }
+    },
+    { "canonical": "Banner", "platforms": { "react-native": "Banner" } },
+    {
+      "canonical": "Tooltip",
+      "platforms": { "angular": "[ftngTooltip]", "web-components": "failte-tooltip" }
+    },
+    { "canonical": "Link", "platforms": { "angular": "a[ftngLink], button[ftngLink]" } },
+    { "canonical": "Field", "platforms": { "angular": "ftng-field" } }
+  ],
+  "ignored": { "angular": ["[ftngTrack]"] }
+}

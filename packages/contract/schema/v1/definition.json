@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/definition.json",
+  "title": "Definition",
+  "description": "A design system component's props, their defaults and deprecations, as an adapter reads them from the package.",
+  "type": "object",
+  "required": ["component", "package", "props"],
+  "additionalProperties": false,
+  "properties": {
+    "component": {
+      "description": "The component, named as in an instance's `component`.",
+      "type": "string",
+      "minLength": 1
+    },
+    "package": {
+      "description": "The package that exports it, such as `@failte/ds-react`.",
+      "type": "string",
+      "minLength": 1
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "default": {
+            "description": "The default value, when it is a literal.",
+            "type": ["string", "number", "boolean", "null"]
+          },
+          "deprecated": {
+            "description": "The deprecation message, empty when the prop is deprecated without one.",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

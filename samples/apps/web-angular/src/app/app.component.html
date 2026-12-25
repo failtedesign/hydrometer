@@ -1,0 +1,21 @@
+<main> <!-- expect: none -->
+  <ftng-card title="Accounts"> <!-- expect: ds ftng-card props={"title":"Accounts"} syntax=template -->
+    @switch (mode) { @case ('summary') { <app-summary /> } } <!-- expect: local app-summary syntax=template -->
+    <app-notice *ngFor="let n of notices">Your statement is ready.</app-notice> <!-- expect: local app-notice wraps=ftng-alert syntax=template -->
+    @if (ready) { <ftng-button variant="primary">Open details</ftng-button> } <!-- expect: ds ftng-button props={"variant":"primary"} syntax=template -->
+    @for (format of formats; track format) { <ftng-button variant="secondary">Export</ftng-button> } <!-- expect: ds ftng-button props={"variant":"secondary"} syntax=template -->
+  </ftng-card>
+  <mat-icon *ngIf="ready">home</mat-icon> <!-- expect: third-party mat-icon package=@angular/material syntax=template -->
+  <failte-badge tone="success">New</failte-badge> <!-- expect: ds failte-badge props={"tone":"success"} platform=web-components syntax=template -->
+  @defer { <ftng-card title="Shortcuts"> <!-- expect: ds ftng-card props={"title":"Shortcuts"} syntax=template --> <ftng-button>Save</ftng-button> <!-- expect: ds ftng-button props={} syntax=template --> <ftng-button>Cancel</ftng-button> <!-- expect: ds ftng-button props={} syntax=template --> </ftng-card> }
+  <button mat-button>Help</button> <!-- expect: third-party button[matButton] props={} package=@angular/material syntax=template -->
+  <p class="footnote" style="font-size: 12px; color: var(--failte-color-text-muted)">Rates may change.</p> <!-- expect: none --> <!-- expect-style: hardcoded type nearest=font.size.sm~-2 expect-style: token color -->
+  <p class="note" [ngStyle]="{ 'color': '#5c5770', 'margin.px': 8 }" [style.padding.px]="gap">Fees apply.</p> <!-- expect: none --> <!-- expect-style: hardcoded color exact=color.text.muted expect-style: hardcoded spacing exact=space.2 expect-style: unresolved spacing -->
+</main>
+<ftng-chip label="Beta" /> <!-- expect: ds ftng-chip props={"label":"Beta"} syntax=template -->
+<ftng-label tone="success">Paid</ftng-label> <!-- expect: ds ftng-badge props={"tone":"success"} syntax=template -->
+<a ftngLink tone="muted" href="/help">Help center</a> <!-- expect: ds a[ftngLink] props={"tone":"muted","href":"/help"} syntax=template -->
+<ftng-button [ftngTooltip]="saveHint" tooltipPosition="bottom">Save draft</ftng-button> <!-- expect: ds ftng-button props={"ftngTooltip":{"expression":true},"tooltipPosition":"bottom"} syntax=template expect: ds [ftngTooltip] props={"ftngTooltip":{"expression":true},"tooltipPosition":"bottom"} syntax=template -->
+<section ftngTrack="footer">Contact us</section> <!-- expect: none -->
+<ngx-spinner type="ball-pulse" /> <!-- expect: third-party ngx-spinner package=ngx-spinner guessed=true syntax=template -->
+<ftng-field label="Nickname">Shown on your profile</ftng-field> <!-- expect: ds ftng-field props={"label":"Nickname"} syntax=template -->

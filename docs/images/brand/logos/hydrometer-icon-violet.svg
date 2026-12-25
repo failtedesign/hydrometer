@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t"><title id="t">Hydrometer icon, violet</title>
+<rect width="240" height="240" rx="60" fill="#7C3AED"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" d="M110 52 a10 10 0 0 1 20 0 V128 a28 28 0 0 1 18 26 V178 a28 28 0 0 1 -56 0 V154 a28 28 0 0 1 18 -26 Z"/>
+<path fill="none" stroke="#FFC65C" stroke-width="9" stroke-linecap="round" d="M40 112 C80 100 160 124 200 112"/>
+</svg>

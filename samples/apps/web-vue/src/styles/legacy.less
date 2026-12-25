@@ -1,0 +1,13 @@
+// Older styles, in Less. Each value counted has an expect-style marker.
+@legacy-gap: 18px; // expect-style: hardcoded spacing nearest=space.4~2
+
+.banner {
+  margin: @legacy-gap;
+  color: @failte-color-text-muted; // expect-style: token color
+  box-shadow: 0 4px 12px rgba(29, 26, 43, 0.16); // expect-style: hardcoded shadow exact=shadow.md
+  .rounded();
+}
+
+.rounded() {
+  border-radius: 4px; // expect-style: hardcoded radius exact=radius.sm
+}

@@ -1,0 +1,163 @@
+{
+  "app": "web-tailwind",
+  "path": "apps/web-tailwind",
+  "defaultPlatform": "react",
+  "packages": [
+    {
+      "name": "@failte/ds-react",
+      "installed": "5.1.0"
+    }
+  ],
+  "totals": {
+    "instances": 2,
+    "byPlatform": {
+      "react": {
+        "instances": 2,
+        "bySource": {
+          "ds": 2
+        },
+        "dsComponents": {
+          "Card": 1,
+          "Button": 1
+        }
+      }
+    }
+  },
+  "ignoredFiles": [],
+  "tokens": {
+    "coverage": {
+      "color": {
+        "tokens": 4,
+        "hardcoded": 2,
+        "unresolved": 0,
+        "coverage": 0.667
+      },
+      "spacing": {
+        "tokens": 5,
+        "hardcoded": 2,
+        "unresolved": 1,
+        "coverage": 0.714
+      },
+      "type": {
+        "tokens": 1,
+        "hardcoded": 1,
+        "unresolved": 0,
+        "coverage": 0.5
+      },
+      "radius": {
+        "tokens": 1,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": 1
+      },
+      "shadow": {
+        "tokens": 0,
+        "hardcoded": 1,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "all": {
+        "tokens": 11,
+        "hardcoded": 6,
+        "unresolved": 1,
+        "coverage": 0.647
+      }
+    },
+    "values": [
+      {
+        "file": "apps/web-tailwind/src/app.css",
+        "line": 13,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.2",
+          "match": "nearest",
+          "difference": 2
+        }
+      },
+      {
+        "file": "apps/web-tailwind/src/Toolbar.tsx",
+        "line": 10,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.brand.primary",
+          "match": "nearest",
+          "difference": 7.3
+        }
+      },
+      {
+        "file": "apps/web-tailwind/src/Toolbar.tsx",
+        "line": 10,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.brand.primary",
+          "match": "nearest",
+          "difference": 0.1
+        }
+      },
+      {
+        "file": "apps/web-tailwind/src/Toolbar.tsx",
+        "line": 19,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.4",
+          "match": "nearest",
+          "difference": 2
+        }
+      },
+      {
+        "file": "apps/web-tailwind/src/Toolbar.tsx",
+        "line": 19,
+        "category": "spacing",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-tailwind/src/Toolbar.tsx",
+        "line": 21,
+        "category": "shadow",
+        "kind": "hardcoded"
+      },
+      {
+        "file": "apps/web-tailwind/src/Toolbar.tsx",
+        "line": 21,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.sm",
+          "match": "nearest",
+          "difference": -1
+        }
+      }
+    ]
+  },
+  "instances": [
+    {
+      "file": "apps/web-tailwind/src/Toolbar.tsx",
+      "line": 18,
+      "platform": "react",
+      "source": "ds",
+      "component": "Card",
+      "syntax": "jsx",
+      "props": {
+        "title": "Toolbar"
+      }
+    },
+    {
+      "file": "apps/web-tailwind/src/Toolbar.tsx",
+      "line": 20,
+      "platform": "react",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "variant": "primary",
+        "className": {
+          "expression": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "sample-web-vue",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sample Vue app for the scanner's tests. Three minor versions behind on @failte/ds-vue.",
+  "dependencies": {
+    "@failte/ds-vue": "^2.1.0",
+    "@failte/ds-wc": "^1.3.0",
+    "vue": "^3.4.38"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "ds-scanner-contract",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The adapter contract: JSON Schemas for the events adapters emit, and the TypeScript types for adapters that run in process.",
+  "license": "MIT",
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts" },
+    "./contract.json": "./contract.json",
+    "./schema/v1/*": "./schema/v1/*"
+  },
+  "files": ["index.d.ts", "contract.json", "schema"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@failte/tokens",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sample design tokens for the scanner's tests, in the W3C Design Tokens (DTCG) format, as CSS variables and as JavaScript. Not a real package.",
+  "main": "tokens.js",
+  "files": ["tokens.json", "tokens.css", "tokens.js"]
+}

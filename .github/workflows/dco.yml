@@ -1,0 +1,36 @@
+# Checks that every commit in a pull request has a Developer Certificate of Origin sign-off, as
+# `git commit -s` adds. Pull requests opened by the copyright holder are skipped: the GitHub user in
+# the repo variable COPYRIGHT_HOLDER, or the repo's owner without it, since an organization owns the repo.
+# So are the release workflow's Version Packages pull requests, opened by github-actions[bot]: their
+# commit only applies changesets already merged, each signed off in its own pull request.
+# See CONTRIBUTING.md.
+name: DCO
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sign-off:
+    name: Check sign-off
+    if: >-
+      github.event.pull_request.user.login != (vars.COPYRIGHT_HOLDER || github.repository_owner) &&
+      !(github.event.pull_request.user.login == 'github-actions[bot]' && startsWith(github.event.pull_request.head.ref, 'changeset-release/'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The whole history, so both ends of the pull request's range are there.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check every commit is signed off
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/check-dco.mjs "$BASE" "$HEAD"

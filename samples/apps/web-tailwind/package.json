@@ -1,0 +1,16 @@
+{
+  "name": "sample-web-tailwind",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sample React app on Tailwind 4 for the scanner's tests. Its theme is @theme in src/app.css. Up to date on @failte/ds-react.",
+  "dependencies": {
+    "@failte/ds-react": "^5.1.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.0"
+  }
+}

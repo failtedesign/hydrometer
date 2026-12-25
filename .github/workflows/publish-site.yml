@@ -1,0 +1,120 @@
+# Builds the website and publishes it to the public site repo, which serves it on GitHub Pages:
+# the marketing page and the privacy notice at homeUrl, and the docs at
+# docsUrl, both in packages/cli/brand.json. Each folder is its address's path after the repo's own,
+# so they can't drift apart. Only the site's own files are replaced: the docs' folder, and the
+# marketing pages with their site-assets/ folder. The schema files beside them are never touched.
+# The site repo serves it, so the schemas and the site share one GitHub Pages domain.
+# How it works, and how to move the site, is in docs/website.md.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'packages/cli/brand.json'
+      - 'site/**'
+      - 'samples/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with the schema workflow, so the two never push to the site repo at once.
+concurrency:
+  group: schema-repo
+  cancel-in-progress: false
+
+env:
+  SITE_REPO: failtedesign/hydrometer-site
+  # The address the repo's Pages serves, its custom domain. docsUrl and homeUrl must be on it.
+  SITE_URL: https://hydrometer-ds.com/
+
+jobs:
+  publish:
+    # Only failtedesign/hydrometer publishes, not its forks.
+    if: github.repository == 'failtedesign/hydrometer'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v7
+        with:
+          path: source
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - name: Install
+        working-directory: source
+        run: npm ci
+
+      # The site's sample report is a scan of the sample repos, which needs the CLI built.
+      - name: Build the CLI
+        working-directory: source
+        run: npm run build
+
+      - name: Build the site
+        working-directory: source
+        run: npm run site
+
+      - name: Check the site's accessibility
+        working-directory: source
+        run: npm run site:check
+
+      - name: Find the site's folders from docsUrl and homeUrl
+        id: folder
+        working-directory: source
+        run: |
+          folders=$(node -e "
+            const { docsUrl, homeUrl } = require('./packages/cli/brand.json');
+            const root = process.env.SITE_URL;
+            const folder = (key, url) => {
+              if (!url.startsWith(root)) throw new Error(key + ' ' + url + ' is not on ' + root + '. Change SITE_URL and ' + key + ' together; see docs/website.md.');
+              return url.slice(root.length).replace(/\/$/, '');
+            };
+            const docs = folder('docsUrl', docsUrl);
+            const home = folder('homeUrl', homeUrl);
+            const name = /^[a-z0-9][a-z0-9-]*(\/[a-z0-9][a-z0-9-]*)*$/;
+            if (!name.test(docs)) throw new Error('docsUrl needs a folder after ' + root + ', such as docs/.');
+            if (home !== '' && !name.test(home)) throw new Error('homeUrl must be ' + root + ' or a folder under it.');
+            if (home !== '' && (docs + '/').startsWith(home + '/')) throw new Error('docsUrl can\'t be inside homeUrl\'s folder.');
+            console.log(docs + ' ' + (home || '.'));
+          ")
+          echo "path=${folders% *}" >> "$GITHUB_OUTPUT"
+          echo "home=${folders#* }" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the site repo
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SITE_REPO }}
+          ssh-key: ${{ secrets.SCHEMA_DEPLOY_KEY }}
+          path: target
+
+      - name: Replace the site's files
+        env:
+          FOLDER: ${{ steps.folder.outputs.path }}
+          HOME_FOLDER: ${{ steps.folder.outputs.home }}
+        run: |
+          mkdir -p "target/$FOLDER" "target/$HOME_FOLDER/site-assets"
+          rsync -a --delete source/site/dist/docs/ "target/$FOLDER/"
+          # The marketing pages go beside the schema files, so only their own files are replaced.
+          rsync -a --delete source/site/dist/home/site-assets/ "target/$HOME_FOLDER/site-assets/"
+          cp source/site/dist/home/*.html "target/$HOME_FOLDER/"
+          # Serve the files as they are, without a Jekyll build.
+          touch target/.nojekyll
+
+      - name: Push if anything changed
+        working-directory: target
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The site is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the website"
+          git push

@@ -1,0 +1,27 @@
+name: Feature request
+description: A change to Hydrometer you'd like, with the problem it solves.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For an idea you'd like to talk through first, or a question, start a [discussion](https://github.com/failtedesign/hydrometer/discussions) instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you're trying to do, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: The change you have in mind, such as a new option, a field in the results, or a section in the report.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: A design system, repo or file where it matters, if you can share one.

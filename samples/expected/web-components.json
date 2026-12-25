@@ -1,0 +1,192 @@
+{
+  "app": "web-components",
+  "path": "apps/web-components",
+  "defaultPlatform": "web-components",
+  "packages": [
+    {
+      "name": "@failte/ds-wc",
+      "installed": "1.0.0"
+    }
+  ],
+  "totals": {
+    "instances": 8,
+    "byPlatform": {
+      "web-components": {
+        "instances": 8,
+        "bySource": {
+          "ds": 8
+        },
+        "dsComponents": {
+          "failte-card": 3,
+          "failte-button": 4,
+          "failte-badge": 1
+        }
+      }
+    }
+  },
+  "ignoredFiles": [],
+  "tokens": {
+    "coverage": {
+      "color": {
+        "tokens": 1,
+        "hardcoded": 1,
+        "unresolved": 1,
+        "coverage": 0.5
+      },
+      "spacing": {
+        "tokens": 0,
+        "hardcoded": 2,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "type": {
+        "tokens": 1,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": 1
+      },
+      "radius": {
+        "tokens": 0,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": null
+      },
+      "shadow": {
+        "tokens": 0,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": null
+      },
+      "all": {
+        "tokens": 2,
+        "hardcoded": 3,
+        "unresolved": 1,
+        "coverage": 0.4
+      }
+    },
+    "values": [
+      {
+        "file": "apps/web-components/index.html",
+        "line": 19,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.2",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-components/index.html",
+        "line": 19,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.text.muted",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-components/index.html",
+        "line": 23,
+        "category": "color",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-components/src/styles.ts",
+        "line": 6,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.3",
+          "match": "exact"
+        }
+      }
+    ]
+  },
+  "instances": [
+    {
+      "file": "apps/web-components/index.html",
+      "line": 9,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-card",
+      "syntax": "html",
+      "props": {
+        "heading": "Spring offer"
+      }
+    },
+    {
+      "file": "apps/web-components/index.html",
+      "line": 11,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-button",
+      "syntax": "html",
+      "props": {
+        "variant": "primary"
+      }
+    },
+    {
+      "file": "apps/web-components/index.html",
+      "line": 15,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-card",
+      "syntax": "html",
+      "props": {
+        "heading": "Shortcuts"
+      }
+    },
+    {
+      "file": "apps/web-components/index.html",
+      "line": 15,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-button",
+      "syntax": "html",
+      "props": {}
+    },
+    {
+      "file": "apps/web-components/index.html",
+      "line": 15,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-button",
+      "syntax": "html",
+      "props": {}
+    },
+    {
+      "file": "apps/web-components/src/promo-banner.ts",
+      "line": 9,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-card",
+      "syntax": "html",
+      "props": {
+        "heading": "Members only"
+      }
+    },
+    {
+      "file": "apps/web-components/src/promo-banner.ts",
+      "line": 10,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-badge",
+      "syntax": "html",
+      "props": {
+        "tone": "success"
+      }
+    },
+    {
+      "file": "apps/web-components/src/promo-banner.ts",
+      "line": 11,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-button",
+      "syntax": "html",
+      "props": {
+        "variant": "secondary"
+      }
+    }
+  ]
+}

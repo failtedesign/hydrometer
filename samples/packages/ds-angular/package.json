@@ -1,0 +1,11 @@
+{
+  "name": "@failte/ds-angular",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Sample Angular design system for the scanner's tests. Not a real package. Selector prefix: ftng-",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "@angular/core": "^22.0.0"
+  }
+}

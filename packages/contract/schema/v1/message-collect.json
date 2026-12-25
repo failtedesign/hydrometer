@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/message-collect.json",
+  "title": "collect",
+  "description": "Core to adapter: read one file for facts other files need. Sent for every file, before any `scanFile`, only when `hello` said `collect: true`.",
+  "type": "object",
+  "required": [
+    "type",
+    "id",
+    "file"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "collect"
+    },
+    "id": {
+      "description": "Numbers a call, so its reply can be matched to it. Each side numbers its own calls from 1.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "file": {
+      "description": "A file to read: `path` relative to the repo root, the `file` of what is found in it, and `absolutePath` for reading it.",
+      "type": "object",
+      "required": [
+        "path",
+        "absolutePath"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "instance.json#/$defs/file"
+        },
+        "absolutePath": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

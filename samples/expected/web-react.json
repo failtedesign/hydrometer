@@ -1,0 +1,687 @@
+{
+  "app": "web-react",
+  "path": "apps/web-react",
+  "defaultPlatform": "react",
+  "packages": [
+    {
+      "name": "@failte/ds-react",
+      "installed": "4.2.0"
+    },
+    {
+      "name": "@failte/ds-wc",
+      "installed": "1.3.0"
+    }
+  ],
+  "totals": {
+    "instances": 22,
+    "byPlatform": {
+      "react": {
+        "instances": 20,
+        "bySource": {
+          "ds": 19,
+          "unresolved": 1
+        },
+        "dsComponents": {
+          "Card": 4,
+          "Button": 6,
+          "Modal": 1,
+          "Modal.Header": 1,
+          "Modal.Body": 1,
+          "DatePicker": 1,
+          "TextField": 2,
+          "Alert": 3
+        }
+      },
+      "web-components": {
+        "instances": 2,
+        "bySource": {
+          "ds": 2
+        },
+        "dsComponents": {
+          "failte-badge": 2
+        }
+      }
+    }
+  },
+  "ignoredFiles": [
+    "apps/web-react/src/components/Button.test.tsx"
+  ],
+  "tokens": {
+    "coverage": {
+      "color": {
+        "tokens": 6,
+        "hardcoded": 7,
+        "unresolved": 2,
+        "coverage": 0.462
+      },
+      "spacing": {
+        "tokens": 1,
+        "hardcoded": 13,
+        "unresolved": 1,
+        "coverage": 0.071
+      },
+      "type": {
+        "tokens": 0,
+        "hardcoded": 9,
+        "unresolved": 1,
+        "coverage": 0
+      },
+      "radius": {
+        "tokens": 2,
+        "hardcoded": 2,
+        "unresolved": 0,
+        "coverage": 0.5
+      },
+      "shadow": {
+        "tokens": 0,
+        "hardcoded": 2,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "all": {
+        "tokens": 9,
+        "hardcoded": 33,
+        "unresolved": 4,
+        "coverage": 0.214
+      }
+    },
+    "values": [
+      {
+        "file": "apps/web-react/src/components/Fees.tsx",
+        "line": 4,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.3",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/components/Fees.tsx",
+        "line": 8,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.6",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/components/Fees.tsx",
+        "line": 8,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.4",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/components/Fees.tsx",
+        "line": 8,
+        "category": "type",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-react/src/pages/settings.module.scss",
+        "line": 4,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.3",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/pages/settings.module.scss",
+        "line": 13,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.surface.subtle",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/pages/settings.module.scss",
+        "line": 17,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.sm",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/pages/settings.module.scss",
+        "line": 19,
+        "category": "spacing",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 3,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.6",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 11,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.surface.default",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 12,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.family.sans",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 16,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.4",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 22,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.border.default",
+          "match": "nearest",
+          "difference": 0.2
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 23,
+        "category": "radius",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "radius.md",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 24,
+        "category": "shadow",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "shadow.sm",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 28,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.lg",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 29,
+        "category": "type",
+        "kind": "hardcoded"
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 30,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.line-height.tight",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 31,
+        "category": "type",
+        "kind": "hardcoded"
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 35,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.brand.primary",
+          "match": "nearest",
+          "difference": 0.1
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 36,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.md",
+          "match": "nearest",
+          "difference": 1
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 37,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.8",
+          "match": "nearest",
+          "difference": 8
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 41,
+        "category": "color",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 42,
+        "category": "spacing",
+        "kind": "hardcoded"
+      },
+      {
+        "file": "apps/web-react/src/styles/app.css",
+        "line": 43,
+        "category": "color",
+        "kind": "hardcoded"
+      },
+      {
+        "file": "apps/web-react/src/styles/banner.ts",
+        "line": 8,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.6",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/banner.ts",
+        "line": 9,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.1",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/banner.ts",
+        "line": 9,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.2",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/banner.ts",
+        "line": 10,
+        "category": "color",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-react/src/styles/banner.ts",
+        "line": 11,
+        "category": "radius",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "radius.md",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/notice.ts",
+        "line": 5,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.2",
+          "match": "nearest",
+          "difference": -1
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/notice.ts",
+        "line": 11,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.sm",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/notice.ts",
+        "line": 12,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.line-height.normal",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/notice.ts",
+        "line": 13,
+        "category": "shadow",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "shadow.sm",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/styles/notice.ts",
+        "line": 14,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.surface.subtle",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/theme.ts",
+        "line": 8,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.text.muted",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-react/src/theme.ts",
+        "line": 14,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.3",
+          "match": "exact"
+        }
+      }
+    ]
+  },
+  "instances": [
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 17,
+      "platform": "react",
+      "source": "ds",
+      "component": "Card",
+      "syntax": "jsx",
+      "props": {
+        "title": "Accounts"
+      }
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 19,
+      "platform": "react",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "variant": "primary",
+        "onClick": {
+          "expression": true
+        }
+      }
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 20,
+      "platform": "react",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "variant": "solid"
+      }
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 23,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-badge",
+      "syntax": "jsx",
+      "props": {
+        "tone": "success"
+      }
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 25,
+      "platform": "react",
+      "source": "ds",
+      "component": "Modal",
+      "syntax": "jsx",
+      "props": {
+        "open": {
+          "expression": true
+        }
+      }
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 26,
+      "platform": "react",
+      "source": "ds",
+      "component": "Modal.Header",
+      "syntax": "jsx",
+      "props": {},
+      "parent": "Modal"
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 27,
+      "platform": "react",
+      "source": "ds",
+      "component": "Modal.Body",
+      "syntax": "jsx",
+      "props": {},
+      "parent": "Modal"
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 32,
+      "platform": "react",
+      "source": "ds",
+      "component": "DatePicker",
+      "syntax": "jsx",
+      "props": {
+        "label": "Pay on"
+      }
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 36,
+      "platform": "react",
+      "source": "ds",
+      "component": "Card",
+      "syntax": "jsx",
+      "props": {
+        "title": "Shortcuts"
+      }
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 36,
+      "platform": "react",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {}
+    },
+    {
+      "file": "apps/web-react/src/App.tsx",
+      "line": 36,
+      "platform": "react",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {}
+    },
+    {
+      "file": "apps/web-react/src/components/AccountSummary.tsx",
+      "line": 7,
+      "platform": "react",
+      "source": "ds",
+      "component": "Card",
+      "syntax": "jsx",
+      "props": {
+        "title": "Summary"
+      }
+    },
+    {
+      "file": "apps/web-react/src/components/NewBadge.tsx",
+      "line": 3,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-badge",
+      "syntax": "jsx",
+      "props": {
+        "tone": "success"
+      }
+    },
+    {
+      "file": "apps/web-react/src/components/PrimaryButton.tsx",
+      "line": 5,
+      "platform": "react",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "variant": "primary",
+        "...": true
+      }
+    },
+    {
+      "file": "apps/web-react/src/pages/Dynamic.tsx",
+      "line": 7,
+      "platform": "react",
+      "source": "unresolved",
+      "component": null,
+      "syntax": "createElement"
+    },
+    {
+      "file": "apps/web-react/src/pages/Pay.tsx",
+      "line": 8,
+      "platform": "react",
+      "source": "ds",
+      "component": "TextField",
+      "syntax": "jsx",
+      "props": {
+        "label": "Amount"
+      }
+    },
+    {
+      "file": "apps/web-react/src/pages/Pay.tsx",
+      "line": 9,
+      "platform": "react",
+      "source": "ds",
+      "component": "TextField",
+      "syntax": "jsx",
+      "props": {
+        "label": "Memo"
+      }
+    },
+    {
+      "file": "apps/web-react/src/pages/Pay.tsx",
+      "line": 12,
+      "platform": "react",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "variant": "secondary"
+      },
+      "alias": "DSButton"
+    },
+    {
+      "file": "apps/web-react/src/pages/Promo.tsx",
+      "line": 8,
+      "platform": "react",
+      "source": "ds",
+      "component": "Alert",
+      "syntax": "jsx",
+      "props": {
+        "tone": "info"
+      },
+      "recovered": true
+    },
+    {
+      "file": "apps/web-react/src/pages/Settings.tsx",
+      "line": 7,
+      "platform": "react",
+      "source": "ds",
+      "component": "Card",
+      "syntax": "jsx",
+      "props": {
+        "title": "Notifications"
+      },
+      "alias": "FailteCard",
+      "via": [
+        "apps/web-react/src/ui/index.ts"
+      ]
+    },
+    {
+      "file": "apps/web-react/src/pages/Settings.tsx",
+      "line": 8,
+      "platform": "react",
+      "source": "ds",
+      "component": "Alert",
+      "syntax": "jsx",
+      "props": {
+        "kind": "warning"
+      },
+      "via": [
+        "apps/web-react/src/ui/index.ts"
+      ]
+    },
+    {
+      "file": "apps/web-react/src/pages/Settings.tsx",
+      "line": 9,
+      "platform": "react",
+      "source": "ds",
+      "component": "Alert",
+      "syntax": "jsx",
+      "props": {
+        "tone": "info"
+      },
+      "via": [
+        "apps/web-react/src/ui/index.ts"
+      ]
+    }
+  ]
+}

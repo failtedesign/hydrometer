@@ -1,0 +1,269 @@
+{
+  "app": "mobile-rn",
+  "path": "apps/mobile-rn",
+  "defaultPlatform": "react-native",
+  "packages": [
+    {
+      "name": "@failte/ds-native",
+      "installed": "3.0.0"
+    }
+  ],
+  "totals": {
+    "instances": 11,
+    "byPlatform": {
+      "react-native": {
+        "instances": 11,
+        "bySource": {
+          "ds": 11
+        },
+        "dsComponents": {
+          "Card": 3,
+          "Heading": 3,
+          "Button": 5
+        }
+      }
+    }
+  },
+  "ignoredFiles": [],
+  "tokens": {
+    "coverage": {
+      "color": {
+        "tokens": 0,
+        "hardcoded": 3,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "spacing": {
+        "tokens": 1,
+        "hardcoded": 1,
+        "unresolved": 0,
+        "coverage": 0.5
+      },
+      "type": {
+        "tokens": 0,
+        "hardcoded": 4,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "radius": {
+        "tokens": 0,
+        "hardcoded": 1,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "shadow": {
+        "tokens": 0,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": null
+      },
+      "all": {
+        "tokens": 1,
+        "hardcoded": 9,
+        "unresolved": 0,
+        "coverage": 0.1
+      }
+    },
+    "values": [
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 8,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.text.muted",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 9,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.sm",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 9,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.sm",
+          "match": "nearest",
+          "difference": -1
+        }
+      },
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 10,
+        "category": "type",
+        "kind": "hardcoded"
+      },
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 14,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.2",
+          "match": "nearest",
+          "difference": 1
+        }
+      },
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 15,
+        "category": "type",
+        "kind": "hardcoded"
+      },
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 16,
+        "category": "radius",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "radius.lg",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 17,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.text.default",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/mobile-rn/src/components/StatCard.tsx",
+        "line": 28,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.feedback.success",
+          "match": "exact"
+        }
+      }
+    ]
+  },
+  "instances": [
+    {
+      "file": "apps/mobile-rn/src/components/StatCard.tsx",
+      "line": 26,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Card",
+      "syntax": "jsx",
+      "props": {}
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Home.tsx",
+      "line": 8,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Heading",
+      "syntax": "jsx",
+      "props": {}
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Home.tsx",
+      "line": 10,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Card",
+      "syntax": "jsx",
+      "props": {}
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Home.tsx",
+      "line": 12,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "label": "See all"
+      }
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Home.tsx",
+      "line": 17,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Card",
+      "syntax": "jsx",
+      "props": {}
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Home.tsx",
+      "line": 17,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "label": "Save"
+      }
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Home.tsx",
+      "line": 17,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "label": "Cancel"
+      }
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Profile.android.tsx",
+      "line": 7,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Heading",
+      "syntax": "jsx",
+      "props": {},
+      "filePlatform": "android"
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Profile.android.tsx",
+      "line": 8,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "label": "Use fingerprint"
+      },
+      "filePlatform": "android"
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Profile.ios.tsx",
+      "line": 7,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Heading",
+      "syntax": "jsx",
+      "props": {},
+      "filePlatform": "ios"
+    },
+    {
+      "file": "apps/mobile-rn/src/screens/Profile.ios.tsx",
+      "line": 8,
+      "platform": "react-native",
+      "source": "ds",
+      "component": "Button",
+      "syntax": "jsx",
+      "props": {
+        "label": "Use Face ID"
+      },
+      "filePlatform": "ios"
+    }
+  ]
+}

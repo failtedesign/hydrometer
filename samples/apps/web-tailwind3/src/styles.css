@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind utilities;
+
+.badge {
+  @apply text-xs rounded leading-tight tracking-wide; /* expect-style: hardcoded type nearest=font.size.sm~-2 expect-style: token radius expect-style: token type expect-style: hardcoded type none */
+}

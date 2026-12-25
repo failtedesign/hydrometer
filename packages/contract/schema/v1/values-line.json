@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/values-line.json",
+  "title": "A line of values.jsonl",
+  "description": "A hardcoded or unresolved style value, found by token coverage, with the repo and commit, so lines from several repos can be combined. Added in contract 1.5.0.",
+  "type": "object",
+  "required": ["file", "line", "column", "entries", "property", "value", "category", "kind", "repo", "commit"],
+  "additionalProperties": false,
+  "properties": {
+    "file": { "description": "The file, relative to the repo root, with forward slashes.", "type": "string", "minLength": 1 },
+    "line": { "type": "integer", "minimum": 1 },
+    "column": { "type": "integer", "minimum": 1 },
+    "entries": {
+      "description": "The config entries whose paths cover the file.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "property": {
+      "description": "The property, or the variable where the value is set: color, --card-bg, $brand. In code, as written: backgroundColor, paddingHorizontal.",
+      "type": "string",
+      "minLength": 1
+    },
+    "value": { "description": "The value, as written: #5b2bd6, var(--brand).", "type": "string", "minLength": 1 },
+    "category": { "$ref": "token-coverage.json#/$defs/category" },
+    "kind": {
+      "description": "hardcoded: written out. unresolved: can't be known without running the code, such as a variable set nowhere in the repo.",
+      "enum": ["hardcoded", "unresolved"]
+    },
+    "suggestion": {
+      "description": "For a hardcoded value, the token to use instead: one that matches it exactly, or the nearest within the limits.",
+      "type": "object",
+      "required": ["token", "code", "value", "match"],
+      "additionalProperties": false,
+      "properties": {
+        "token": { "description": "The token's path in the tokens file: color.brand.primary.", "type": "string", "minLength": 1 },
+        "code": { "description": "How to write it in this file: var(--failte-color-brand-primary) in CSS, or tokens.color.brand.primary in code.", "type": "string", "minLength": 1 },
+        "import": { "description": "In code, the import the file needs for code when it doesn't have it, such as import * as tokens from '@failte/tokens';. Added in contract 1.6.0.", "type": "string", "minLength": 1 },
+        "value": { "description": "The token's value.", "type": "string" },
+        "match": { "enum": ["exact", "nearest"] },
+        "difference": {
+          "description": "For a nearest match, how far off it is: a CIEDE2000 difference for colors, or the value less the token's, in pixels, for lengths.",
+          "type": "number"
+        },
+        "measure": { "enum": ["deltaE2000", "px"] }
+      },
+      "dependentRequired": { "difference": ["measure"], "measure": ["difference"] }
+    },
+    "repo": { "description": "The repo's name, as in its results folder.", "type": "string", "minLength": 1 },
+    "commit": {
+      "description": "The commit that was scanned, or null when the repo isn't in git.",
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{40}$"
+    }
+  }
+}

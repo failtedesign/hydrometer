@@ -1,0 +1,7 @@
+{
+  "description": "The brand's files the website uses, relative to docs/. Replace them with the brand's (see docs/rename.md).",
+  "wordmarkLight": "images/brand/logos/hydrometer-wordmark-light.svg",
+  "wordmarkDark": "images/brand/logos/hydrometer-wordmark-dark.svg",
+  "icon": "images/brand/logos/hydrometer-icon.svg",
+  "mascotHero": "images/brand/mascot/bobby-pose-scanner.svg"
+}

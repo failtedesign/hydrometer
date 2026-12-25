@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hydrometer-ds.com/schemas/contract/v1/diagnostic.json",
+  "title": "Diagnostic",
+  "description": "Something worth knowing about a scan: a line of diagnostics.jsonl.",
+  "type": "object",
+  "required": ["level", "message"],
+  "additionalProperties": false,
+  "properties": {
+    "level": { "enum": ["error", "warning"] },
+    "message": {
+      "description": "A sentence for people. It starts with `<file>:<line>:<column>: ` when it is about a place in a file.",
+      "type": "string",
+      "minLength": 1
+    },
+    "file": { "$ref": "instance.json#/$defs/file" },
+    "line": { "type": "integer", "minimum": 1 },
+    "column": { "type": "integer", "minimum": 1 },
+    "entry": {
+      "description": "The config entry it is about.",
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter": {
+      "description": "The adapter that reported it.",
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "dependentRequired": {
+    "line": ["file"],
+    "column": ["line"]
+  }
+}

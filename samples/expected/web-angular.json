@@ -1,0 +1,328 @@
+{
+  "app": "web-angular",
+  "path": "apps/web-angular",
+  "defaultPlatform": "angular",
+  "packages": [
+    {
+      "name": "@failte/ds-angular",
+      "installed": "2.0.3"
+    },
+    {
+      "name": "@failte/ds-wc",
+      "installed": "1.1.0"
+    }
+  ],
+  "totals": {
+    "instances": 17,
+    "byPlatform": {
+      "angular": {
+        "instances": 16,
+        "bySource": {
+          "ds": 16
+        },
+        "dsComponents": {
+          "ftng-card": 3,
+          "ftng-button": 6,
+          "ftng-chip": 1,
+          "ftng-badge": 1,
+          "a[ftngLink]": 1,
+          "[ftngTooltip]": 1,
+          "ftng-field": 1,
+          "ftng-alert": 2
+        }
+      },
+      "web-components": {
+        "instances": 1,
+        "bySource": {
+          "ds": 1
+        },
+        "dsComponents": {
+          "failte-badge": 1
+        }
+      }
+    }
+  },
+  "ignoredFiles": [],
+  "tokens": {
+    "coverage": {
+      "color": {
+        "tokens": 1,
+        "hardcoded": 2,
+        "unresolved": 0,
+        "coverage": 0.333
+      },
+      "spacing": {
+        "tokens": 1,
+        "hardcoded": 1,
+        "unresolved": 1,
+        "coverage": 0.5
+      },
+      "type": {
+        "tokens": 0,
+        "hardcoded": 1,
+        "unresolved": 0,
+        "coverage": 0
+      },
+      "radius": {
+        "tokens": 0,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": null
+      },
+      "shadow": {
+        "tokens": 0,
+        "hardcoded": 0,
+        "unresolved": 0,
+        "coverage": null
+      },
+      "all": {
+        "tokens": 2,
+        "hardcoded": 4,
+        "unresolved": 1,
+        "coverage": 0.333
+      }
+    },
+    "values": [
+      {
+        "file": "apps/web-angular/src/app/app.component.html",
+        "line": 12,
+        "category": "type",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "font.size.sm",
+          "match": "nearest",
+          "difference": -2
+        }
+      },
+      {
+        "file": "apps/web-angular/src/app/app.component.html",
+        "line": 13,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.text.muted",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-angular/src/app/app.component.html",
+        "line": 13,
+        "category": "spacing",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "space.2",
+          "match": "exact"
+        }
+      },
+      {
+        "file": "apps/web-angular/src/app/app.component.html",
+        "line": 13,
+        "category": "spacing",
+        "kind": "unresolved"
+      },
+      {
+        "file": "apps/web-angular/src/app/notice/notice.component.ts",
+        "line": 17,
+        "category": "color",
+        "kind": "hardcoded",
+        "suggestion": {
+          "token": "color.text.default",
+          "match": "exact"
+        }
+      }
+    ]
+  },
+  "instances": [
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 2,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-card",
+      "syntax": "template",
+      "props": {
+        "title": "Accounts"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 5,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-button",
+      "syntax": "template",
+      "props": {
+        "variant": "primary"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 6,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-button",
+      "syntax": "template",
+      "props": {
+        "variant": "secondary"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 9,
+      "platform": "web-components",
+      "source": "ds",
+      "component": "failte-badge",
+      "syntax": "template",
+      "props": {
+        "tone": "success"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 10,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-card",
+      "syntax": "template",
+      "props": {
+        "title": "Shortcuts"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 10,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-button",
+      "syntax": "template",
+      "props": {}
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 10,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-button",
+      "syntax": "template",
+      "props": {}
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 15,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-chip",
+      "syntax": "template",
+      "props": {
+        "label": "Beta"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 16,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-badge",
+      "syntax": "template",
+      "props": {
+        "tone": "success"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 17,
+      "platform": "angular",
+      "source": "ds",
+      "component": "a[ftngLink]",
+      "syntax": "template",
+      "props": {
+        "tone": "muted",
+        "href": "/help"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 18,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-button",
+      "syntax": "template",
+      "props": {
+        "ftngTooltip": {
+          "expression": true
+        },
+        "tooltipPosition": "bottom"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 18,
+      "platform": "angular",
+      "source": "ds",
+      "component": "[ftngTooltip]",
+      "syntax": "template",
+      "props": {
+        "ftngTooltip": {
+          "expression": true
+        },
+        "tooltipPosition": "bottom"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 21,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-field",
+      "syntax": "template",
+      "props": {
+        "label": "Nickname"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/notice/notice.component.ts",
+      "line": 10,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-alert",
+      "syntax": "template",
+      "props": {
+        "tone": "warning"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/promo/promo.component.html",
+      "line": 3,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-card",
+      "syntax": "template",
+      "props": {
+        "title": "Spring offer"
+      },
+      "recovered": true
+    },
+    {
+      "file": "apps/web-angular/src/app/summary/summary.component.ts",
+      "line": 11,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-alert",
+      "syntax": "template",
+      "props": {
+        "kind": "warning"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/summary/summary.component.ts",
+      "line": 12,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-button",
+      "syntax": "template",
+      "props": {
+        "variant": "secondary"
+      }
+    }
+  ]
+}

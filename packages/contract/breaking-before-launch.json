@@ -1,0 +1,10 @@
+{
+  "description": "Breaking changes made to the published v1 schemas before the public launch, when no repo outside this one pointed to them yet. The schema check accepts these, and only these. Empty this list once the changed schemas are published.",
+  "accepted": [
+    "config.v1.json: designSystem: no longer accepts the key latestVersions",
+    "config.v1.json: (the whole config): no longer accepts the key metrics",
+    "config.v1.json: (the whole config): no longer accepts the key ownership",
+    "config.v1.json: (the whole config): no longer accepts the key repos",
+    "config.v1.json: (the whole config): no longer accepts the key output"
+  ]
+}

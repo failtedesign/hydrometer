@@ -1,0 +1,16 @@
+{
+  "name": "Hydrometer",
+  "commands": [
+    "hydrometer",
+    "hydro"
+  ],
+  "formerCommands": [],
+  "npmPackage": "hydrometer",
+  "npmScope": "@hydrometer",
+  "proPackage": "@hydrometer-pro/extension",
+  "proConfigFile": "ds-scanner-pro.config.json",
+  "configSchemaUrl": "https://hydrometer-ds.com/schemas/config.v1.json",
+  "docsUrl": "https://hydrometer-ds.com/docs/",
+  "homeUrl": "https://hydrometer-ds.com/",
+  "repoUrl": "https://github.com/failtedesign/hydrometer"
+}
