@@ -85,7 +85,7 @@ describe('scanning samples/', () => {
         '  react-native: 11 instances (11 ds)\n' +
         '  vue: 14 instances (13 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)\n' +
         '  vue: tags are written both ways (12 PascalCase, 2 kebab-case).\n' +
-        '  angular: 16 instances (16 ds, 1 recovered; 1 file with syntax errors)\n' +
+        '  angular: 20 instances (20 ds, 1 recovered; 1 file with syntax errors)\n' +
         '  web-components: 12 instances (12 ds; 3 files with syntax errors)\n' +
         '  3 files have syntax errors; see diagnostics.jsonl.\n',
     );

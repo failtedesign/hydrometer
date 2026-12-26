@@ -9,7 +9,7 @@ import { findDeclaration, jsxRootSites, memo, perEntry, rootExpressions, setDefi
 const REACT_OWN = new Set(['Fragment', 'Suspense', 'StrictMode', 'Profiler']);
 
 /** The contract version the JSX adapters were written for; a test checks it against contract.json. */
-export const JSX_CONTRACT_VERSION = '1.9.0';
+export const JSX_CONTRACT_VERSION = '1.10.0';
 
 /** What sets one JSX platform apart from another. */
 export interface JsxOptions {

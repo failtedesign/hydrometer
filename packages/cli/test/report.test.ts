@@ -88,7 +88,7 @@ describe('report on the samples', () => {
         expect(Number(uses)).toBeGreaterThan(0);
       }
     }
-    expect(page).toContain('Component Entry Uses Button react 7 FailteButton vue 7 ftng-button angular 6');
+    expect(page).toContain('Component Entry Uses Button react 7 FailteButton vue 7 ftng-button angular 7');
     // Unresolved instances, and files with syntax errors and their recovered instances.
     const unresolved = expected.apps.reduce((n: number, a: { unresolved: number }) => n + a.unresolved, 0);
     expect((page.match(/ (react|vue|angular|react-native|web-components) \1 (createElement|template|jsx|h) /g) ?? []).length).toBe(unresolved);
@@ -120,7 +120,7 @@ describe('report on the samples', () => {
     const findings = (html: string) => [.../<section class="findings" id="findings">([\s\S]*?)<\/section>/.exec(html)![1]!.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]!).replace(/ ([:)])/g, '$1').trim());
     const scan = await read('2026-03-01T093005Z.html');
     expect(findings(scan)).toEqual([
-      'Button and FailteButton are the most used design system components, with 7 uses each.',
+      'Button, FailteButton and ftng-button are the most used design system components, with 7 uses each.',
       '37% of the style values counted use design tokens, across 1 repo. The lowest is shadow, at 0%; the highest is radius, at 60%.',
       'The most-used hardcoded value is #5c5770, written 4 times in 1 repo; the token color.text.muted has the same value.',
       "2 instances (in samples) are unresolved: their component can't be known without running the code.",
@@ -130,7 +130,7 @@ describe('report on the samples', () => {
     expect(scan.indexOf('id="findings"')).toBeLessThan(scan.indexOf('class="toc"'));
     for (const [, id] of scan.split('id="findings"')[1]!.split('</section>')[0]!.matchAll(/href="#([^"]+)"/g)) expect(scan, id).toContain(`id="${id}"`);
     expect(findings(await read('2026-03-01T093005Z-samples.html'))).toEqual([
-      'Button and FailteButton are the most used design system components, with 7 uses each.',
+      'Button, FailteButton and ftng-button are the most used design system components, with 7 uses each.',
       '37% of the style values counted use design tokens. The lowest is shadow, at 0%; the highest is radius, at 60%.',
       'The most-used hardcoded value is #5c5770, written 4 times; the token color.text.muted has the same value.',
       "2 instances are unresolved: their component can't be known without running the code.",
@@ -156,7 +156,7 @@ describe('report on the samples', () => {
     const scan = await read('2026-03-01T093005Z.html');
     expect(scan).toContain('<details class="detail repo" id="repo-samples"><summary><h2>Repo: samples</h2></summary>');
     expect(scan).toContain('<details class="detail" id="unresolved-samples"><summary><h3>Unresolved instances <span class="count">(2)</span></h3></summary>');
-    expect(scan).toMatch(/<details class="detail" id="instances-samples"><summary><h3>Every instance by component <span class="count">\(76\)<\/span><\/h3><\/summary>/);
+    expect(scan).toMatch(/<details class="detail" id="instances-samples"><summary><h3>Every instance by component <span class="count">\(80\)<\/span><\/h3><\/summary>/);
     expect(scan).not.toMatch(/<details class="detail[^"]*"[^>]* open/);
     const repo = await read('2026-03-01T093005Z-samples.html');
     for (const [id, title] of [['problems', 'Files with syntax errors or markup problems <span class="count">(3)</span>'], ['unreadable', 'Unreadable files <span class="count">(0)</span>']]) {

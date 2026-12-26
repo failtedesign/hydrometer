@@ -194,10 +194,10 @@ describe('drafting from built packages', () => {
     expect(await main(['init', '--dir', tmp, '--ds', '@failte/react', '@failte/vue', '@failte/angular'], io)).toBe(0);
 
     expect(byCanonical((await readCatalog(tmp)).components)).toEqual({
-      Button: { canonical: 'Button', platforms: { react: 'Button', vue: 'FtButton', angular: 'ft-button, [ftButton]' } },
-      Card: { canonical: 'Card', platforms: { react: 'Card', vue: 'FtCard', angular: 'ft-card' } },
+      Button: { canonical: 'Button', platforms: { react: 'Button', vue: 'FtButton', angular: 'ft-button, [ftButton]' }, classes: { angular: 'FtButtonComponent' } },
+      Card: { canonical: 'Card', platforms: { react: 'Card', vue: 'FtCard', angular: 'ft-card' }, classes: { angular: 'FtCardComponent' } },
       // An attribute component is a component, named like the tag ft-link.
-      Link: { canonical: 'Link', platforms: { angular: 'a[ftLink]' } },
+      Link: { canonical: 'Link', platforms: { angular: 'a[ftLink]' }, classes: { angular: 'FtLinkComponent' } },
       Modal: {
         canonical: 'Modal',
         subcomponents: ['Modal.Header', 'Modal.Body'],
@@ -295,10 +295,11 @@ describe('subpath exports', () => {
     expect(await main(['init', '--dir', tmp, '--ds', '@failte/ui', '@failte/ng'], io)).toBe(0);
 
     expect(byCanonical((await readCatalog(tmp)).components)).toEqual({
-      Button: { canonical: 'Button', platforms: { react: 'DsButton', angular: 'ds-button' } },
+      // Each Angular component's class, for matching one bound to an input.
+      Button: { canonical: 'Button', platforms: { react: 'DsButton', angular: 'ds-button' }, classes: { angular: 'DsButton' } },
       Card: { canonical: 'Card', platforms: { react: 'DsCard' } },
-      Link: { canonical: 'Link', platforms: { react: 'DsLink', angular: 'ds-link' } },
-      CloseIcon: { canonical: 'CloseIcon', platforms: { react: 'CloseIcon', angular: 'ds-close-icon' } },
+      Link: { canonical: 'Link', platforms: { react: 'DsLink', angular: 'ds-link' }, classes: { angular: 'DsLink' } },
+      CloseIcon: { canonical: 'CloseIcon', platforms: { react: 'CloseIcon', angular: 'ds-close-icon' }, classes: { angular: 'CloseIcon' } },
       AddIcon: { canonical: 'AddIcon', platforms: { react: 'AddIcon' } },
       LogoIcon: { canonical: 'LogoIcon', platforms: { react: 'LogoIcon' } },
     });
@@ -395,7 +396,7 @@ describe('Angular NgModules', () => {
     // No directives.
     const io = fakeIo(['', '']);
     expect(await main(['init', '--dir', tmp, '--ds', '@failte/angular'], io)).toBe(0);
-    expect((await readCatalog(tmp)).components).toEqual([{ canonical: 'Panel', platforms: { angular: 'ft-panel' } }]);
+    expect((await readCatalog(tmp)).components).toEqual([{ canonical: 'Panel', platforms: { angular: 'ft-panel' }, classes: { angular: 'FtPanelComponent' } }]);
     // The module's directive is offered like any other, and CommonModule, from another package, isn't listed.
     expect(io.out()).toContain('1. [ftCollapse]  0 uses  (FtCollapseDirective)');
     expect(io.out()).not.toContain('CommonModule');

@@ -84,7 +84,7 @@ One use of a component in a file. These fields are always present:
 | `source` | `ds` (a package in the entry's `packages`), `local` (declared in the repo), `third-party` (any other package) or `unresolved` (can't be known without running the code). A platform's own components, such as HTML elements or React Native's `View`, aren't instances. An adapter reports every source; the CLI lists `ds` and `unresolved` instances in its results. |
 | `file` | Relative to the repo root, with forward slashes. |
 | `line`, `column` | 1-based, at the `<` of a tag or the start of a call. |
-| `syntax` | `jsx`, `createElement`, `h` (a Vue render function), `template` (a Vue or Angular template) or `html` (an HTML file or a Lit `html` template). |
+| `syntax` | `jsx`, `createElement`, `h` (a Vue render function), `template` (a Vue or Angular template), `html` (an HTML file or a Lit `html` template) or `input` (an Angular component class bound to an input, such as `[leadingIcon]="CloseIcon"`, since `1.10.0`). |
 | `props` | The props as written. See below. |
 
 These fields are present only when they apply:
@@ -93,6 +93,7 @@ These fields are present only when they apply:
 | --- | --- | --- |
 | `alias` | The name used in the file, when it differs from `component`. | `"DSButton"` for `import { Button as DSButton }` |
 | `parent` | For a subcomponent, the component it belongs to. | `"Modal"` for `Modal.Header` |
+| `passedTo` | For an `input` instance, the element its class is bound on, as its component name or else its tag, and the input. Since `1.10.0`. | `{ "component": "ftng-button", "input": "leadingIcon" }` for `<ftng-button [leadingIcon]="CloseIcon">` |
 | `via` | The repo files the import passed through, in order. | `["apps/web-react/src/ui/index.ts"]` for a barrel |
 | `package` | For a `third-party` instance, its package, when it's known. Web component tags have none. Since `1.8.0`. | `"react-select"` |
 | `wraps` | For a local component whose root element is a design system component, that component. | `"Button"` for `PrimaryButton` |
@@ -161,7 +162,7 @@ An in-process adapter implements `Adapter` from `index.d.ts`:
 ```ts
 interface Adapter {
   name: string;
-  contractVersion: string;          // '1.9.0'
+  contractVersion: string;          // '1.10.0'
   extensions: readonly string[];    // ['.tsx', '.ts', ...]
   collect?(file: AdapterFile, context: EntryContext): JsonValue[] | Promise<JsonValue[]>;
   scanFile(file: AdapterFile, context: ScanContext): FileResult | Promise<FileResult>;
@@ -176,7 +177,7 @@ For each config entry, the core:
 3. Calls `scanFile` on each file, one at a time, with every file's facts in `context.facts` and a [resolver](#the-resolver) in `context.resolver`. `scanFile` returns the file's instances and diagnostics.
 4. Sorts the instances and diagnostics by file, line and column.
 
-Each file is given as `path` (relative to the repo root, the instances' `file`) and `absolutePath` (for reading it). The context has the repo `root`, the `entry`, `adapter` and `platform`, the entry's `packages`, the entry's config as `options`, `catalogNames`: the names the catalog gives the entry's design system components, such as `ftng-card`, empty when there's no catalog, and `customElements`: the design system tags of every web component entry, from their manifests and the catalog. An adapter for a framework whose templates can hold custom elements leaves a tag in `customElements` to the Web Components adapter when it can't match it to a component of its own, as Vue and Angular do.
+Each file is given as `path` (relative to the repo root, the instances' `file`) and `absolutePath` (for reading it). The context has the repo `root`, the `entry`, `adapter` and `platform`, the entry's `packages`, the entry's config as `options`, `catalogNames`: the names the catalog gives the entry's design system components, such as `ftng-card`, empty when there's no catalog, `catalogComponents`: each of those components' name, canonical name and, when the catalog's `classes` gives one, its class, such as `{ name: 'ftng-close-icon', canonical: 'CloseIcon', class: 'FtngCloseIconComponent' }` (since `1.10.0`), and `customElements`: the design system tags of every web component entry, from their manifests and the catalog. An adapter for a framework whose templates can hold custom elements leaves a tag in `customElements` to the Web Components adapter when it can't match it to a component of its own, as Vue and Angular do.
 
 **Definitions.** `definitions` isn't part of a scan. `init` calls it once for each design system package of an entry the adapter counts, with the components it found among the package's exports:
 
@@ -243,8 +244,8 @@ The core checks every message against its schema. An invalid instance or diagnos
 A whole session, recorded from the built-in Vue adapter served by `hydrometer adapter-host vue`, reading a `.vue` file that imports `FailteCard` from a barrel:
 
 ```text
-adapter: {"type":"hello","name":"vue","version":"0.0.0","contractVersion":"1.9.0","platform":"vue","extensions":[".js",".jsx",".mjs",".cjs",".ts",".tsx",".mts",".cts",".vue"],"collect":true}
-core:    {"type":"request","contractVersion":"1.9.0","context":{"root":"/repo","entry":"vue","adapter":"vue","platform":"vue","packages":["@failte/ds-vue"],"options":{},"catalogNames":[],"customElements":[]}}
+adapter: {"type":"hello","name":"vue","version":"0.0.0","contractVersion":"1.10.0","platform":"vue","extensions":[".js",".jsx",".mjs",".cjs",".ts",".tsx",".mts",".cts",".vue"],"collect":true}
+core:    {"type":"request","contractVersion":"1.10.0","context":{"root":"/repo","entry":"vue","adapter":"vue","platform":"vue","packages":["@failte/ds-vue"],"options":{},"catalogNames":[],"catalogComponents":[],"customElements":[]}}
 core:    {"type":"collect","id":1,"file":{"path":"src/App.vue","absolutePath":"/repo/src/App.vue"}}
 adapter: {"type":"collected","id":1,"facts":[]}
 core:    {"type":"collect","id":2,"file":{"path":"src/ui/index.ts","absolutePath":"/repo/src/ui/index.ts"}}
@@ -308,9 +309,9 @@ An adapter that isn't built in has no in-process twin to compare with. A check t
 
 ## Versions
 
-The contract version is `contractVersion` in [`packages/contract/contract.json`](../packages/contract/contract.json), currently `1.9.0`, and an adapter states the version it was written for in its own `contractVersion`. The major version is also in each schema's `$id` (`contract/v1/`).
+The contract version is `contractVersion` in [`packages/contract/contract.json`](../packages/contract/contract.json), currently `1.10.0`, and an adapter states the version it was written for in its own `contractVersion`. The major version is also in each schema's `$id` (`contract/v1/`).
 
-- A new optional field or call is a minor version. Adapters written for an older minor keep working. `1.1.0` added the optional `definitions` call, `1.2.0` the schemas for `snapshot.json`, `summary.json` and `scan --json`, `1.3.0` `pathInRepo` in `snapshot.json`, `1.4.0` the out-of-process protocol, `1.5.0` token coverage: `tokenCoverage` in `snapshot.json` and `summary.json`, and `values-line.json`, `1.6.0` `suggestion.import` in `values-line.json`, for styles in code, `1.7.0` `guessed` on instances and `guessedInstances` in `snapshot.json`, `1.8.0` `package` and `builtOn` on instances, and `1.9.0` `components` in `snapshot.json`. Before the public launch, `1.8.0` and `1.9.0` were changed in place; see [Breaking changes before the launch](#breaking-changes-before-the-launch).
+- A new optional field or call is a minor version. Adapters written for an older minor keep working. `1.1.0` added the optional `definitions` call, `1.2.0` the schemas for `snapshot.json`, `summary.json` and `scan --json`, `1.3.0` `pathInRepo` in `snapshot.json`, `1.4.0` the out-of-process protocol, `1.5.0` token coverage: `tokenCoverage` in `snapshot.json` and `summary.json`, and `values-line.json`, `1.6.0` `suggestion.import` in `values-line.json`, for styles in code, `1.7.0` `guessed` on instances and `guessedInstances` in `snapshot.json`, `1.8.0` `package` and `builtOn` on instances, `1.9.0` `components` in `snapshot.json`, and `1.10.0` the `input` syntax and `passedTo` on instances, and `catalogComponents` in the entry context. Before the public launch, `1.8.0` and `1.9.0` were changed in place; see [Breaking changes before the launch](#breaking-changes-before-the-launch).
 - Anything that would make a valid event invalid, or a new required call, is a major version, with new schemas under `contract/v2/`. The `v1` schemas stay published.
 
 The core refuses an adapter whose major version differs from its own, or whose version isn't semver, and runs one on a newer minor with a warning. See [How versions are checked](adapters.md#how-versions-are-checked), and `hydrometer adapters` for the versions of the adapters this version runs.

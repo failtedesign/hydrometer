@@ -126,7 +126,7 @@ Every table sorts by any column: click its heading, and click again to reverse. 
 The key findings are worked out from the results, never written by hand, so they're the same every time for the same scan. Each is left out when it has nothing to say: a scan with no hardcoded values has no finding about them. For the samples they read:
 
 ```text
-Button and FailteButton are the most used design system components, with 7 uses each.
+Button, FailteButton and ftng-button are the most used design system components, with 7 uses each.
 37% of the style values counted use design tokens, across 1 repo. The lowest is shadow, at 0%; the highest is radius, at 60%.
 The most-used hardcoded value is #5c5770, written 4 times in 1 repo; the token color.text.muted has the same value.
 2 instances (in samples) are unresolved: their component can't be known without running the code.

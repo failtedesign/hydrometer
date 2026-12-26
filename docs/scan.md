@@ -43,11 +43,11 @@ This page covers:
    Scanning 1 repo into scan-results.
 
    samples: 63 files, 1 ignored (react 25, react-native 6, vue 18, angular 8, web-components 63)
-     react: 22 instances (21 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)
+     react: 23 instances (22 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)
      react-native: 11 instances (11 ds)
      vue: 14 instances (13 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)
      vue: tags are written both ways (12 PascalCase, 2 kebab-case).
-     angular: 16 instances (16 ds, 1 recovered; 1 file with syntax errors)
+     angular: 20 instances (20 ds, 1 recovered; 1 file with syntax errors)
      web-components: 12 instances (12 ds; 3 files with syntax errors)
      3 files have syntax errors; see diagnostics.jsonl.
      Token coverage 37.4% (color 50.0%, spacing 29.4%, type 26.1%, radius 60.0%, shadow 0.0%); 67 hardcoded values, 10 unresolved; see values.jsonl.
@@ -471,6 +471,15 @@ One line per design system or unresolved instance, sorted by file, line and colu
 ```
 
 Empty when the repo failed, or when no entry's platform is counted yet. See [Count React components](react.md) for what each field means for React.
+
+**Angular classes bound to inputs.** An Angular design system can take a component class as an input, as in `<ftng-button [leadingIcon]="closeIcon">` with `closeIcon = FtngCloseIconComponent` in the component's class. Each such binding is one instance of the class's component, at the binding, with `"syntax": "input"` and `passedTo`, the element and the input: `{ "component": "ftng-button", "input": "leadingIcon" }`. So the icon counts once on every platform, as React's `leadingIcon={<CloseIcon />}` does. Only a property set directly to the class is followed. These aren't followed yet, so their classes aren't counted:
+
+- a signal, such as `icon = signal(CloseIcon)` bound as `[icon]="icon()"`
+- an object, such as `icons = { close: CloseIcon }` bound as `[icon]="icons.close"`
+- a property set in the constructor or in a method
+- a property the component inherits from a base class
+
+See [Classes bound to inputs](angular.md#classes-bound-to-inputs) for how the class is matched.
 
 ### `diagnostics.jsonl`
 

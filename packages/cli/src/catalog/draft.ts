@@ -38,6 +38,8 @@ export interface CatalogEntry {
   subcomponents?: string[];
   /** Keyed by config entry name, in config order. */
   platforms: Record<string, string>;
+  /** An Angular component's class, keyed by config entry name, so a scan can match a class bound to an input. */
+  classes?: Record<string, string>;
 }
 
 export interface Catalog {
@@ -96,6 +98,8 @@ interface Found {
   subcomponents?: string[];
   /** Where it and its subcomponents are declared, when that's known. */
   where?: ComponentToRead[];
+  /** An Angular component's class, as the package exports it. */
+  className?: string;
   /** The package subpath it was found in: `.`, or one such as `./icons`. Its prefix is found with the others there. */
   subpath?: string;
 }
@@ -161,6 +165,7 @@ export function draftCatalog(root: string, sources: CatalogSource[], options: Dr
       }
       if (!entry) entries.set(canonical, (entry = { canonical, platforms: {} }));
       entry.platforms[pkg.entry] = component.selector ?? component.name;
+      if (component.className) entry.classes = { ...entry.classes, [pkg.entry]: component.className };
       if (component.subcomponents) {
         const subs = component.subcomponents.map((sub) => `${component.name}.${sub}`);
         entry.subcomponents = [...new Set([...(entry.subcomponents ?? []), ...subs])];
@@ -175,6 +180,9 @@ export function draftCatalog(root: string, sources: CatalogSource[], options: Dr
     platforms: Object.fromEntries(
       keyOrder.filter((key) => entry.platforms[key] !== undefined).map((key) => [key, entry.platforms[key]!]),
     ),
+    ...(entry.classes && {
+      classes: Object.fromEntries(keyOrder.filter((key) => entry.classes![key] !== undefined).map((key) => [key, entry.classes![key]!])),
+    }),
   }));
 
   if (notInstalled.length > 0) {
@@ -289,6 +297,7 @@ function readSubpath(pkg: CatalogSource, subpath: string, entry: string, reader:
         name: verdict.name,
         ...(verdict.selector && { selector: verdict.selector }),
         ...(verdict.subcomponents?.length && { subcomponents: verdict.subcomponents }),
+        ...(pkg.adapter === 'angular' && { className: exported.name }),
         where,
         subpath,
       });

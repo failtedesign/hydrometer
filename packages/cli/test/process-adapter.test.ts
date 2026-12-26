@@ -124,7 +124,7 @@ describe('an adapter in a separate process', () => {
   it.each([
     ['a newer major version', 'version=2.0.0', 'was written for contract 2.0.0'],
     ['an older major version', 'version=0.9.0', 'was written for contract 0.9.0'],
-    ['a version that isn\'t semver', 'version=latest', '"latest", isn\'t a version like 1.9.0'],
+    ['a version that isn\'t semver', 'version=latest', '"latest", isn\'t a version like 1.10.0'],
     ['an invalid hello', 'bad-hello', "The test adapter sent an invalid hello, so it can't be run: must have extensions."],
   ])('stops the scan before any file is read, for %s', async (_name, mode, message) => {
     const repo = join(tmp, 'repo');
@@ -148,7 +148,7 @@ describe('an adapter in a separate process', () => {
     expect(diagnostics).toContainEqual({
       level: 'warning',
       message:
-        "The test adapter was written for contract 1.99.0, newer than this version of the scanner's 1.9.0. It runs, and fields this version doesn't know are kept as they are. Upgrade the scanner to check them.",
+        "The test adapter was written for contract 1.99.0, newer than this version of the scanner's 1.10.0. It runs, and fields this version doesn't know are kept as they are. Upgrade the scanner to check them.",
       entry: 'react',
       adapter: 'react',
     });
@@ -216,7 +216,7 @@ describe('adapters', () => {
     const io = fakeIo();
     expect(await runAdapters([], io)).toBe(0);
     expect(io.out()).toContain(`implements contract ${CONTRACT_VERSION}. Built-in adapters:`);
-    expect(io.out()).toMatch(/^react-native\s+react-native\s+\S+\s+1\.9\.0\s+accepted$/m);
+    expect(io.out()).toMatch(/^react-native\s+react-native\s+\S+\s+1\.10\.0\s+accepted$/m);
   });
 
   it('prints JSON with --json', async () => {
@@ -230,9 +230,9 @@ describe('adapters', () => {
 
   it('shows an adapter the core would refuse, and exits with 1', async () => {
     const io = fakeIo();
-    expect(await runAdapters([], io, { react: { name: 'react', contractVersion: '2.0.0' }, vue: { name: 'vue', contractVersion: '1.10.0' } })).toBe(1);
+    expect(await runAdapters([], io, { react: { name: 'react', contractVersion: '2.0.0' }, vue: { name: 'vue', contractVersion: '1.11.0' } })).toBe(1);
     expect(io.out()).toMatch(/^react\s+react\s+\S+\s+2\.0\.0\s+refused$/m);
-    expect(io.out()).toMatch(/^vue\s+vue\s+\S+\s+1\.10\.0\s+accepted, with a warning$/m);
+    expect(io.out()).toMatch(/^vue\s+vue\s+\S+\s+1\.11\.0\s+accepted, with a warning$/m);
     expect(io.out()).toContain('Refused: The react adapter was written for contract 2.0.0');
   });
 

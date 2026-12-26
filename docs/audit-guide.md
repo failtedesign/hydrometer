@@ -219,7 +219,7 @@ Scanned 1 repo. Results are in results/web-vue.
 Scanning 1 repo into results/web-angular.
 
 web-angular: 10 files (angular 10, web-components 10)
-  angular: 16 instances (16 ds, 1 recovered; 1 file with syntax errors)
+  angular: 20 instances (20 ds, 1 recovered; 1 file with syntax errors)
   web-components: 1 instance (1 ds; 1 file with syntax errors)
   1 file has syntax errors; see diagnostics.jsonl.
   Token coverage 33.3% (color 33.3%, spacing 50.0%, type 0.0%); 4 hardcoded values, 1 unresolved; see values.jsonl.

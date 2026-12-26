@@ -305,6 +305,7 @@ function entryContext(context: EntryContext): EntryContext {
     packages: [...context.packages],
     options: context.options,
     ...(context.catalogNames ? { catalogNames: [...context.catalogNames] } : {}),
+    ...(context.catalogComponents ? { catalogComponents: context.catalogComponents.map((c) => ({ ...c })) } : {}),
     ...(context.customElements ? { customElements: [...context.customElements] } : {}),
   };
 }

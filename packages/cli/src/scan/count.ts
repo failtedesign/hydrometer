@@ -6,7 +6,7 @@ import { reactNativeAdapter } from '../adapters/react-native.js';
 import { reactAdapter } from '../adapters/react.js';
 import { vueAdapter } from '../adapters/vue.js';
 import { webComponentsAdapter } from '../adapters/web-components.js';
-import type { CatalogNames } from '../catalog/load.js';
+import type { CatalogComponentsByEntry, CatalogNames } from '../catalog/load.js';
 import { CATALOG_FILE } from '../constants.js';
 import { readManifests } from '../catalog/manifest.js';
 import { entryAdapter, type ScanConfig } from '../config/config.js';
@@ -83,6 +83,7 @@ export interface Counted {
  * @param allFiles Every file in the repo, relative to its root, for finding workspace packages.
  * @param catalogNames The names the catalog gives each entry's design system components.
  * @param openAdapter Gets each entry's adapter: the built-in adapters in process, unless told otherwise.
+ * @param catalogComponents Each entry's catalog components, with canonical names and classes, for the adapters.
  */
 export async function countInstances(
   root: string,
@@ -91,6 +92,7 @@ export async function countInstances(
   allFiles: readonly string[],
   catalogNames: CatalogNames = {},
   openAdapter: OpenAdapter = builtInAdapters(BUILT_IN_ADAPTERS),
+  catalogComponents: CatalogComponentsByEntry = {},
 ): Promise<Counted> {
   const resolver = new RepoResolver(root, allFiles);
   const kept = new Map<string, Instance[]>();
@@ -109,7 +111,7 @@ export async function countInstances(
     const { adapter } = opened;
     for (const message of opened.warnings) diagnostics.set(`\0${message}`, { level: 'warning', message, entry, adapter: adapterName });
     bySource[entry] = {};
-    const input = entryInput(root, entry, settings, adapter, opened.platform, files, catalogNames, customElements, resolver);
+    const input = entryInput(root, entry, settings, adapter, opened.platform, files, catalogNames, customElements, resolver, catalogComponents);
     if (opened.platform === 'angular' && input.context.packages.length > 0 && input.files.length > 0 && input.context.catalogNames!.length === 0) {
       // Without the catalog's selectors, design system tags can only be guessed from class names.
       const message =
@@ -234,6 +236,7 @@ export function entryInput(
   catalogNames: CatalogNames,
   customElements: readonly string[],
   resolver: RepoResolver,
+  catalogComponents: CatalogComponentsByEntry = {},
 ): EntryInput {
   const adapterName = entryAdapter(entry, settings);
   const own = files
@@ -251,6 +254,7 @@ export function entryInput(
       packages: packageList,
       options,
       catalogNames: catalogNames[entry] ?? [],
+      catalogComponents: catalogComponents[entry] ?? [],
       customElements: [...customElements],
     },
     resolver: resolver.forEntry(packageList, PLATFORM_SUFFIXES[adapterName], EXTRA_EXTENSIONS[adapterName]),
