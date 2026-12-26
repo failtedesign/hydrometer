@@ -220,6 +220,77 @@ describe('drafting from built packages', () => {
   });
 });
 
+/**
+ * A built React package whose declarations name React's types as import types, as tsc writes them
+ * when the source never imports the type: import("react").ForwardRefExoticComponent<…>.
+ */
+export const IMPORT_TYPES_REPO = {
+  'package.json': { name: 'shop', dependencies: { react: '^19', '@failte/kit': '^1' } },
+  'node_modules/@failte/kit/package.json': {
+    name: '@failte/kit',
+    version: '1.0.0',
+    peerDependencies: { react: '^19' },
+    types: 'dist/index.d.ts',
+    main: 'dist/index.js',
+  },
+  'node_modules/@failte/kit/dist/index.d.ts': [
+    'export { DsButton } from "./Button";',
+    'export { DsLink } from "./Link";',
+    'export { DsBadge } from "./Badge";',
+    'export { DsCard } from "./Card";',
+    'export { DsProvider } from "./Provider";',
+    'export { ThemeContext, ThemeProvider, ThemeConsumer, Tokens } from "./theme";',
+  ].join('\n'),
+  'node_modules/@failte/kit/dist/Button.d.ts': [
+    'export interface ButtonProps {',
+    '    /** What the button says. */',
+    '    label: string;',
+    '    hierarchy?: "primary" | "secondary";',
+    '}',
+    'export declare const DsButton: import("react").ForwardRefExoticComponent<ButtonProps & import("react").RefAttributes<HTMLButtonElement>>;',
+  ].join('\n'),
+  // A props type from a file the source never imported is an import type too.
+  'node_modules/@failte/kit/dist/Link.d.ts':
+    'export declare const DsLink: import("react").ForwardRefExoticComponent<import("./types").LinkProps & import("react").RefAttributes<HTMLAnchorElement>>;',
+  'node_modules/@failte/kit/dist/types.d.ts': 'export interface LinkProps {\n    href: string;\n    external?: boolean;\n}',
+  'node_modules/@failte/kit/dist/Badge.d.ts': 'export declare const DsBadge: import("react").FC<{\n    tone?: string;\n}>;',
+  // The type of another file's value.
+  'node_modules/@failte/kit/dist/Card.d.ts': 'export declare const DsCard: typeof import("./CardRoot").DsCardRoot;',
+  'node_modules/@failte/kit/dist/CardRoot.d.ts':
+    'export declare function DsCardRoot(props: {\n    title?: string;\n}): import("react").JSX.Element;',
+  'node_modules/@failte/kit/dist/Provider.d.ts':
+    'export declare function DsProvider(props: {\n    children?: import("react").ReactNode;\n}): import("react").JSX.Element;',
+  'node_modules/@failte/kit/dist/theme.d.ts': [
+    'export declare const ThemeContext: import("react").Context<{ mode: string }>;',
+    'export declare const ThemeProvider: import("react").Provider<{ mode: string }>;',
+    'export declare const ThemeConsumer: import("react").Consumer<{ mode: string }>;',
+    'export declare const Tokens: import("./types").LinkProps;',
+  ].join('\n'),
+};
+
+describe('drafting from import types', () => {
+  it('reads React types written as import("react") types', async () => {
+    await writeFiles(tmp, IMPORT_TYPES_REPO);
+    const io = fakeIo();
+    expect(await main(['init', '--dir', tmp, '--ds', '@failte/kit'], io)).toBe(0);
+
+    // The components share Ds, so their canonical names drop it.
+    expect(byCanonical((await readCatalog(tmp)).components)).toEqual({
+      Badge: { canonical: 'Badge', platforms: { react: 'DsBadge' } },
+      Button: { canonical: 'Button', platforms: { react: 'DsButton' } },
+      Card: { canonical: 'Card', platforms: { react: 'DsCard' } },
+      Link: { canonical: 'Link', platforms: { react: 'DsLink' } },
+      Provider: { canonical: 'Provider', platforms: { react: 'DsProvider' } },
+    });
+
+    const out = io.out();
+    // A type that isn't a component's is listed for the user to check, as when written React.LinkProps.
+    expect(out).toContain('Tokens (its type is import("./types").LinkProps)');
+    // Contexts, providers and consumers are left out without a note.
+    for (const name of ['ThemeContext', 'ThemeProvider', 'ThemeConsumer']) expect(out).not.toContain(name);
+  });
+});
+
 /** Built packages that keep their icons in subpaths, as many design systems do. */
 const SUBPATH_REPO = {
   'package.json': { name: 'shop', dependencies: { react: '^18', '@failte/ui': '^1', '@failte/ng': '^1' } },
