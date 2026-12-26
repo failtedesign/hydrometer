@@ -9,7 +9,7 @@
 export type Source = 'ds' | 'local' | 'third-party' | 'unresolved';
 
 /** How an instance is written. */
-export type Syntax = 'jsx' | 'createElement' | 'h' | 'template' | 'html';
+export type Syntax = 'jsx' | 'createElement' | 'h' | 'template' | 'html' | 'input';
 
 /** A prop's value: a literal, or `{ expression: true }` for anything else. */
 export type PropValue = string | number | boolean | null | { expression: true };
@@ -31,6 +31,8 @@ interface InstanceFields {
   props: Props;
   alias?: string;
   parent?: string;
+  /** For an `input` instance: the element its class is bound on, and the input. Since 1.10.0. */
+  passedTo?: { component: string; input: string };
   /** Repo files the import passed through, in order. */
   via?: string[];
   /** For a third-party component, the package it comes from; left out when it isn't known. */
@@ -111,6 +113,13 @@ export interface EntryContext {
    */
   catalogNames?: readonly string[];
   /**
+   * The catalog's components for the entry: the name instances go by, the canonical name, and the
+   * class from the catalog's `classes`, when it gives one, such as Angular's
+   * `{ name: 'ftng-close-icon', canonical: 'CloseIcon', class: 'FtngCloseIconComponent' }`. Empty or
+   * absent when there's no catalog. Added in contract 1.10.0.
+   */
+  catalogComponents?: readonly CatalogComponentInfo[];
+  /**
    * The design system tags of the config's web component entries, from their manifests and the
    * catalog, such as `failte-badge`. Adapters for frameworks whose templates can hold custom
    * elements, such as Vue and Angular, leave these tags to the Web Components adapter, as Vue's
@@ -118,6 +127,13 @@ export interface EntryContext {
    * absent when there are none.
    */
   customElements?: readonly string[];
+}
+
+/** One of the catalog's components, as an entry sees it. */
+export interface CatalogComponentInfo {
+  name: string;
+  canonical: string;
+  class?: string;
 }
 
 /** A fact one file's `collect` gave, with the file it came from. */

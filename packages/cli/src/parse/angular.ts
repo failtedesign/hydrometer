@@ -78,6 +78,11 @@ export interface NgComponent {
   templateUrl?: { written: string; path: string };
   /** Set when `template` or `templateUrl` isn't a plain string, such as `header + body`, so it isn't read. */
   templateNotRead?: true;
+  /**
+   * The class's instance properties set directly to a name, by property: `CloseIcon` for
+   * `protected readonly CloseIcon = CloseIcon`, so a template binding to the property can be followed.
+   */
+  properties?: Record<string, string>;
 }
 
 /** A parsed component file: its tree, its components, and every syntax error in it and its inline templates. */
@@ -161,11 +166,24 @@ export async function parseComponents(path: string, text: string, settings: { te
             break;
         }
       }
+      const properties = directProperties(ts, statement);
+      if (properties) component.properties = properties;
       components.push(component);
     }
   }
   errors.sort((a, b) => a.line - b.line || a.column - b.column);
   return { tree, components, errors };
+}
+
+/** A class's instance properties whose initializer is a name, such as `readonly CloseIcon = CloseIcon`. */
+function directProperties(ts: typeof TS, node: TS.ClassDeclaration): Record<string, string> | undefined {
+  const out: Record<string, string> = {};
+  for (const member of node.members) {
+    if (!ts.isPropertyDeclaration(member) || !member.initializer || !ts.isIdentifier(member.initializer)) continue;
+    if ((ts.getModifiers(member) ?? []).some((m) => m.kind === ts.SyntaxKind.StaticKeyword)) continue;
+    if (ts.isIdentifier(member.name)) out[member.name.text] = member.initializer.text; // A template can't read #private ones.
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
 }
 
 /** The options object of `@Component({ ... })`, with `Component` imported from `@angular/core`. */

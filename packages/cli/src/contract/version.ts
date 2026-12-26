@@ -5,7 +5,7 @@ import { UsageError } from '../errors.js';
 import { SchemaSet } from './validate.js';
 
 /** The contract version this core implements; a test checks it against packages/contract/contract.json. */
-export const CONTRACT_VERSION = '1.9.0';
+export const CONTRACT_VERSION = '1.10.0';
 
 // vendor/ sits next to src/ and dist/, so the same relative path works in both.
 const VENDORED = fileURLToPath(new URL('../../vendor/contract/v1/', import.meta.url));

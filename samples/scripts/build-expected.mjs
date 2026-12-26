@@ -13,7 +13,7 @@
 // element. It adds no instance, so a scan that counts one there finds an extra instance.
 // source is one of: ds, local, third-party, unresolved
 // Keys are the contract's instance fields (packages/contract). The list fields take comma-separated
-// values (via=a.ts,b.ts), props takes JSON without spaces (props={"...":true}; write a space in a
+// values (via=a.ts,b.ts), props and passedTo take JSON without spaces (props={"...":true}; write a space in a
 // value as \u0020), and guessed=true and recovered=true are booleans. Every ds marker lists all its props, {} for none.
 // Every instance has a syntax. In .tsx and .jsx files it's jsx and in .vue files it's template,
 // unless the marker says otherwise (syntax=createElement). In other files, such as .ts and .html,
@@ -63,7 +63,7 @@ const LISTS = new Set(['via']);
 /** Fields an extension's markers add that hold a list, given to collect(). */
 let extraLists = new Set();
 const BOOLEANS = new Set(['guessed', 'recovered']);
-const SYNTAXES = new Set(['jsx', 'createElement', 'h', 'template', 'html']);
+const SYNTAXES = new Set(['jsx', 'createElement', 'h', 'template', 'html', 'input']);
 const STYLE_EXTENSIONS = /\.(css|scss|less|html|vue|ts|tsx|js|jsx)$/;
 const STYLE_MARKER = /expect-style:\s*(.*?)\s*(?:\*\/|-->|(?=expect-style:)|$)/g;
 const CATEGORIES = ['color', 'spacing', 'type', 'radius', 'shadow'];
@@ -133,7 +133,7 @@ function attribute(pair, where) {
   const key = pair.slice(0, at);
   const value = pair.slice(at + 1);
   if (LISTS.has(key) || extraLists.has(key)) return [key, value.split(',')];
-  if (key === 'props') return [key, JSON.parse(value)];
+  if (key === 'props' || key === 'passedTo') return [key, JSON.parse(value)];
   if (BOOLEANS.has(key)) {
     if (value !== 'true') throw new Error(`${where} ${key} can only be true`);
     return [key, true];

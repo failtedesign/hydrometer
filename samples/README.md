@@ -50,6 +50,7 @@ Nothing here is meant to build or run. The scanner reads source code statically,
 | A framework component whose tag looks like a web component's: `<failte-button>` is the Vue design system's `FailteButton`, not the web component | `web-vue/src/components/UserBadge.vue` |
 | Lit `html` tagged templates | `web-components/src/promo-banner.ts` |
 | Exports that are not components (`useTheme` hook) | `packages/ds-react/src/useTheme.ts` |
+| Angular classes bound to inputs, counted where they're bound with `syntax=input` and `passedTo`: on a design system component, on the app's own `app-notice` in a ternary whose other class, from another package, isn't counted, and in `*ngComponentOutlet` | `web-angular/src/app/app.component.html`, `web-angular/src/app/app.component.ts` |
 | Components in a subpath, `/icons`, grouped as one `CloseIcon` across platforms: one made by a factory (`createIcon`), one Vue SFC, and one Angular selector whose prefix comes from the main entry. The React app imports it from `@failte/ds-react/icons` | `packages/ds-react/src/icons`, `packages/ds-vue/src/icons`, `packages/ds-angular/src/icons`, `web-react/src/pages/Pay.tsx` |
 | A monorepo with path-scoped platforms | `ds-scanner.config.json` |
 | Design tokens in DTCG 2025.10 format: color objects, dimensions with units, aliases and `$type` from groups | `packages/ds-tokens/tokens.json` |

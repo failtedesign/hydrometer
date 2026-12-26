@@ -351,7 +351,7 @@ A prefix is removed only when it is clear. When it isn't, the whole name is kept
 - it is the npm scope, such as `Failte` in `@failte/ds-vue`, or
 - three or more names in the package share it, and each has more words after it, such as `Cv` in `CvButton`, `CvCard` and `CvTextField`.
 
-**Subpaths.** Each subpath's prefix is found on its own, since a package's icons often have none while its components do. When `DsButton`, `DsCard` and `DsLink` in a package's `"."` share `Ds`, so their canonical names are `Button`, `Card` and `Link`, while `CloseIcon` and `AddIcon` in `./icons` keep theirs. When every name in a subpath starts with the main entry's prefix, it is removed there too, even from one name: `ftng-close-icon`, alone in `./icons`, becomes `CloseIcon`. See [Subpaths](#subpaths).
+**Subpaths.** Each subpath's prefix is found on its own, since a package's icons often have none while its components do. When `DsButton`, `DsCard` and `DsLink` in a package's `"."` share `Ds`, their canonical names are `Button`, `Card` and `Link`, while `CloseIcon` and `AddIcon` in `./icons` keep theirs. When every name in a subpath starts with the main entry's prefix, it is removed there too, even from one name: `ftng-close-icon`, alone in `./icons`, becomes `CloseIcon`. See [Subpaths](#subpaths).
 
 Names are never stripped down to nothing, so `Button`, `ButtonGroup` and `ButtonIcon` keep their names. Two names that share a first word, such as `CardHeader` and `CardBody`, keep it: that could be a prefix or a coincidence.
 
@@ -371,6 +371,9 @@ Drafted from the built packages in [the first example](#examples):
         "react": "Button",
         "vue": "FtButton",
         "angular": "ft-button"
+      },
+      "classes": {
+        "angular": "FtButtonComponent"
       }
     },
     {
@@ -392,6 +395,7 @@ Drafted from the built packages in [the first example](#examples):
 | `components[].canonical` | The name the component goes by on every platform. Must be unique. | The component's name without its package's prefix. See [How names are matched across platforms](#how-names-are-matched-across-platforms). |
 | `components[].subcomponents` | Parts of the component used as `Modal.Header`, counted under their own name and linked to the component. | Only on components that have them. See [Subcomponents](#react-and-react-native). |
 | `components[].platforms` | The component's name on each platform, keyed by the entry's name in the config, such as `react` or `react-v2.3.4`. Entries without the component are left out. | The exported name for React, React Native and Vue, the selector for Angular, and the tag for Web Components. |
+| `components[].classes` | An Angular component's class, keyed by the entry's name, such as `{ "angular": "FtngCloseIconComponent" }`. A scan uses it to count a class bound to an input, such as `[leadingIcon]="closeIcon"`, as a use of the component; see [Classes bound to inputs](angular.md#classes-bound-to-inputs). Optional: without it, a scan matches such a class by naming and marks it guessed. | The class the package exports, for each Angular component. A catalog drafted before `init` wrote it has none: add it by hand, or delete the catalog and draft it again. |
 | `ignored` | Angular directives not to count, as selectors by entry, such as `{ "angular": ["[ftngTrack]"] }`. Scans don't count them either way; it records the decision, so `init` doesn't ask again. Optional. | The directives not chosen when `init` asked. See [Directives](#directives). |
 
 The file contains nothing that names the scanner, so it keeps working if the product is renamed.

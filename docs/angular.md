@@ -79,6 +79,8 @@ Every field of an instance is described in [the adapter contract](contract.md#in
 | Inside `<ng-container>` | [`summary.component.ts:11`](../samples/apps/web-angular/src/app/summary/summary.component.ts#L11) |
 | Inside `<ng-template>` | [`summary.component.ts:12`](../samples/apps/web-angular/src/app/summary/summary.component.ts#L12) |
 
+**Classes bound to inputs** are counted too, with `syntax` `input`. See [Classes bound to inputs](#classes-bound-to-inputs).
+
 **Names.** An Angular instance is named by its tag, such as `ftng-card`, not by its class, such as `FtngCardComponent`. Angular instances have no `alias`, `parent` or `case`.
 
 **Not counted:**
@@ -86,6 +88,37 @@ Every field of an instance is described in [the adapter contract](contract.md#in
 - HTML elements, such as `<div>` and `<input>`, unless a component in the repo has that selector. Sample: [`app.component.html:1`](../samples/apps/web-angular/src/app/app.component.html#L1).
 - Angular's own `<ng-container>`, `<ng-template>` and `<ng-content>`. Sample: [`notice.component.ts:10`](../samples/apps/web-angular/src/app/notice/notice.component.ts#L10).
 - Directives the catalog doesn't list, and the ones it lists under `"ignored"`, such as `[ftngTrack]`. Sample: [`app.component.html:19`](../samples/apps/web-angular/src/app/app.component.html#L19).
+
+## Classes bound to inputs
+
+An Angular design system can take a component class as an input and render it inside, as a button does with an icon:
+
+```ts
+import { FtngCloseIconComponent } from '@failte/ds-angular/icons';
+
+@Component({ selector: 'app-root', templateUrl: './app.component.html' })
+export class AppComponent {
+  protected readonly closeIcon = FtngCloseIconComponent;
+}
+```
+
+```html
+<ftng-button [icon]="closeIcon">Close</ftng-button>
+```
+
+The template has one tag, `ftng-button`, but it uses two design system components. So a binding to a property set directly to a design system class is an instance of that class's component, where it's bound:
+
+```json
+{"component":"ftng-close-icon","source":"ds","line":22,"column":14,"syntax":"input","props":{},"passedTo":{"component":"ftng-button","input":"icon"}}
+```
+
+- **Any input counts,** a design system component's, as here, or the app's own, as in `<app-notice [icon]="closeIcon">`. `passedTo.component` is the element's component name, or its tag when it matched none, such as `ng-container`.
+- **`*ngComponentOutlet` and `[ngComponentOutlet]`** count too, with `ngComponentOutlet` as the input.
+- **A ternary** counts one use of each class it names: `[icon]="open ? closeIcon : openIcon"` is two.
+- **The class is matched** through the catalog's [`classes`](catalog.md#the-catalog-file), which `init` writes for each Angular component. When the catalog has no classes for the entry, as one drafted before they were added, the class is matched by naming, and the instance is marked `guessed`: first the tag Angular's naming convention gives it (`FtngCloseIconComponent` gives `ftng-close-icon`), then a canonical name the same as the class's (`CloseIcon`). Without a catalog, it goes by the convention's tag, also marked `guessed`.
+- **Not counted:** a class from another package, such as `NgxSpinnerComponent`, and a design system class the catalog's `classes` don't list. Bindings through a signal, an object, the constructor or a base class aren't followed yet; see [Angular classes bound to inputs](scan.md#instancesjsonl).
+
+Samples: [`app.component.html:22`](../samples/apps/web-angular/src/app/app.component.html#L22) to [`24`](../samples/apps/web-angular/src/app/app.component.html#L24), with the properties in [`app.component.ts`](../samples/apps/web-angular/src/app/app.component.ts).
 
 ## How a tag finds its component
 

@@ -13,21 +13,22 @@
     }
   ],
   "totals": {
-    "instances": 17,
+    "instances": 21,
     "byPlatform": {
       "angular": {
-        "instances": 16,
+        "instances": 20,
         "bySource": {
-          "ds": 16
+          "ds": 20
         },
         "dsComponents": {
           "ftng-card": 3,
-          "ftng-button": 6,
+          "ftng-button": 7,
           "ftng-chip": 1,
           "ftng-badge": 1,
           "a[ftngLink]": 1,
           "[ftngTooltip]": 1,
           "ftng-field": 1,
+          "ftng-close-icon": 3,
           "ftng-alert": 2
         }
       },
@@ -277,6 +278,58 @@
       "syntax": "template",
       "props": {
         "label": "Nickname"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 22,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-button",
+      "syntax": "template",
+      "props": {
+        "icon": {
+          "expression": true
+        }
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 22,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-close-icon",
+      "syntax": "input",
+      "props": {},
+      "passedTo": {
+        "component": "ftng-button",
+        "input": "icon"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 23,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-close-icon",
+      "syntax": "input",
+      "props": {},
+      "passedTo": {
+        "component": "app-notice",
+        "input": "icon"
+      }
+    },
+    {
+      "file": "apps/web-angular/src/app/app.component.html",
+      "line": 24,
+      "platform": "angular",
+      "source": "ds",
+      "component": "ftng-close-icon",
+      "syntax": "input",
+      "props": {},
+      "passedTo": {
+        "component": "ng-container",
+        "input": "ngComponentOutlet"
       }
     },
     {
