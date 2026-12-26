@@ -167,7 +167,7 @@ describe('init --catalog-only', () => {
     expect(byName(await readJson(join(dir, CATALOG_FILE)))).toEqual(byName(await readJson(join(SAMPLES, CATALOG_FILE))));
     expect((await readJson(join(dir, CATALOG_FILE))).ignored).toEqual({ angular: ['[ftngTrack]'] });
     expect(await readFile(join(dir, CONFIG_FILE), 'utf8')).toBe(before);
-    expect(io.out()).toContain('Drafted ds-components.json with 14 components from the 5 entries in ds-scanner.config.json.');
+    expect(io.out()).toContain('Drafted ds-components.json with 15 components from the 5 entries in ds-scanner.config.json.');
     expect(io.out()).toContain(`Review ds-components.json, then run: ${command} scan ${dir}\n`);
   });
 

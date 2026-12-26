@@ -81,7 +81,7 @@ describe('scanning samples/', () => {
     expect(files.some((f) => f.file.startsWith('packages/'))).toBe(false);
     expect(io.out()).toContain('samples: 63 files, 1 ignored (react 25, react-native 6, vue 18, angular 8, web-components 63)\n');
     expect(io.out()).toContain(
-      '  react: 22 instances (21 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)\n' +
+      '  react: 23 instances (22 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)\n' +
         '  react-native: 11 instances (11 ds)\n' +
         '  vue: 14 instances (13 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)\n' +
         '  vue: tags are written both ways (12 PascalCase, 2 kebab-case).\n' +

@@ -1,6 +1,7 @@
 import type { Platform } from '../platforms.js';
 import { typescript, type TS } from '../parse/typescript.js';
 import type { ExportedName, ModuleReader, Target } from './exports.js';
+import { calledFactory, factoryResults } from './factory.js';
 import { componentName, normalSelector, parseSelector, selectorParts } from './selector.js';
 
 /** What an export turned out to be. */
@@ -114,9 +115,31 @@ function reactExpression(expression: TS.Node, file: TS.SourceFile, reader: Modul
     if (callee && REACT_COMPONENT_CALLS.has(callee)) return component;
     // styled(Button)`...` is a tagged template; styled(Button)({...}) and HOCs end up here.
     if (callee && /^with[A-Z]/.test(callee)) return component;
+    // A factory, such as createIcon(close): what it returns says what this is.
+    const made = factoryVerdict(node, file, reader, depth);
+    if (made) return made;
     return { kind: 'unsure', reason: `it is the result of calling ${node.expression.getText()}()` };
   }
   return { kind: 'unsure', reason: 'could not tell what kind of value it is' };
+}
+
+/**
+ * What a factory call makes, from the factory's declared return type or else from what it
+ * returns. Undefined when the factory can't be followed or what it makes isn't clear.
+ */
+function factoryVerdict(call: TS.CallExpression, file: TS.SourceFile, reader: ModuleReader, depth: number): Verdict | undefined {
+  if (depth > 4) return undefined;
+  const factory = calledFactory(call, file, reader);
+  if (!factory) return undefined;
+  if (factory.node.type) {
+    const verdict = reactType(factory.node.type, factory.file, reader, depth + 1);
+    return verdict.kind === 'unsure' ? undefined : verdict;
+  }
+  const verdicts = factoryResults(factory).map((result) => reactExpression(result, factory.file, reader, depth + 1));
+  if (verdicts.length === 0) return undefined;
+  if (verdicts.every((v) => v.kind === 'component')) return { kind: 'component', name: '' };
+  if (verdicts.every((v) => v.kind === 'skip')) return SKIP;
+  return undefined;
 }
 
 function reactType(type: TS.TypeNode, file: TS.SourceFile, reader: ModuleReader, depth: number): Verdict {

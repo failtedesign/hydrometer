@@ -3,7 +3,7 @@
   "apps": [
     {
       "app": "web-react",
-      "instances": 22,
+      "instances": 23,
       "unresolved": 1,
       "packages": [
         {

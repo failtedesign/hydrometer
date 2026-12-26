@@ -30,6 +30,10 @@
       "canonical": "Tabs",
       "platforms": { "react": "Tabs", "vue": "FailteTabs", "angular": "ftng-tabs" }
     },
+    {
+      "canonical": "CloseIcon",
+      "platforms": { "react": "CloseIcon", "vue": "FailteCloseIcon", "angular": "ftng-close-icon" }
+    },
     { "canonical": "Banner", "platforms": { "react-native": "Banner" } },
     {
       "canonical": "Tooltip",
