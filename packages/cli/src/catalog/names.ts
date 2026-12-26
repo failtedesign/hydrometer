@@ -9,6 +9,8 @@ export interface BareNames {
   bare: Map<string, string>;
   /** Set when the prefix could not be told; the names were kept whole. */
   note?: string;
+  /** The prefix that was removed from every name, such as `ftng-` or `Failte`, when there was one. */
+  prefix?: string;
 }
 
 /** Words of the npm scope: ["failte"] for @failte/ds-vue. */
@@ -32,7 +34,7 @@ export function pascalWords(name: string): string[] {
 }
 
 /** Bare names for custom element tags and Angular selectors, such as `ftng-button`. */
-export function bareTagNames(packageName: string, tags: string[]): BareNames {
+export function bareTagNames(packageName: string, tags: string[], known?: string): BareNames {
   const firstSegment = (tag: string) => tag.slice(0, tag.indexOf('-'));
   const scope = scopeWords(packageName);
   const segments = new Set(tags.map(firstSegment));
@@ -40,7 +42,10 @@ export function bareTagNames(packageName: string, tags: string[]): BareNames {
 
   let prefix: string | undefined;
   let note: string | undefined;
-  if (tags.length >= 2 && segments.size === 1) {
+  if (known && tags.length > 0 && tags.every((tag) => tag.startsWith(known) && tag.length > known.length)) {
+    // Another entry point of the package has this prefix, so these names have it too.
+    prefix = known;
+  } else if (tags.length >= 2 && segments.size === 1) {
     prefix = `${only}-`;
   } else if (tags.length === 1 && only && scope.includes(only.toLowerCase())) {
     prefix = `${only}-`;
@@ -55,11 +60,11 @@ export function bareTagNames(packageName: string, tags: string[]): BareNames {
     const rest = prefix && tag.startsWith(prefix) && tag.length > prefix.length ? tag.slice(prefix.length) : tag;
     bare.set(tag, kebabToPascal(rest));
   }
-  return { bare, ...(note && { note }) };
+  return { bare, ...(note && { note }), ...(prefix && { prefix }) };
 }
 
 /** Bare names for PascalCase components, such as `FailteButton` or `Button`. */
-export function barePascalNames(packageName: string, names: string[]): BareNames {
+export function barePascalNames(packageName: string, names: string[], known?: string): BareNames {
   const scope = scopeWords(packageName);
   const words = new Map(names.map((name) => [name, pascalWords(name)]));
   const bare = new Map<string, string>();
@@ -71,7 +76,10 @@ export function barePascalNames(packageName: string, names: string[]): BareNames
   const allMultiWord = names.every((name) => words.get(name)!.length > 1);
   const [shared] = firstWords;
   let commonPrefix: string | undefined;
-  if (firstWords.size === 1 && allMultiWord && shared) {
+  if (known && names.length > 0 && allMultiWord && firstWords.size === 1 && shared === known) {
+    // Another entry point of the package has this prefix, so these names have it too.
+    commonPrefix = known;
+  } else if (firstWords.size === 1 && allMultiWord && shared) {
     if (names.length >= 3 || scope.includes(shared.toLowerCase())) {
       commonPrefix = shared;
     } else if (names.length === 2) {
@@ -86,5 +94,5 @@ export function barePascalNames(packageName: string, names: string[]): BareNames
     const strip = parts.length > 1 && (first === commonPrefix || scope.includes(first.toLowerCase()));
     bare.set(name, strip ? parts.slice(1).join('') : name);
   }
-  return { bare, ...(note && { note }) };
+  return { bare, ...(note && { note }), ...(commonPrefix && { prefix: commonPrefix }) };
 }

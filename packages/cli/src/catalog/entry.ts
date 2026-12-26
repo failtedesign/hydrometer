@@ -1,5 +1,5 @@
-import { existsSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { dirname, join, relative, sep } from 'node:path';
 import type { PackageInfo } from '../init/packages.js';
 
 const DECLARATION = /\.d\.[mc]?ts$/;
@@ -33,6 +33,82 @@ export function typesEntry(root: string, pkg: PackageInfo): string | undefined {
     }
   }
   return undefined;
+}
+
+/** Where one subpath of a package declares its types. */
+export type SubpathTypes =
+  /** `subpath` is `.` or a subpath in `exports`, such as `./icons`; `path` is absolute. */
+  | { subpath: string; path: string }
+  /** The subpath names a types file that doesn't exist, such as one in an unbuilt `dist`. */
+  | { subpath: string; missing: string };
+
+/**
+ * The types of each subpath a package exports: `.` first, as `typesEntry` finds it, then every
+ * other subpath in `exports` with types, in the order written. A wildcard subpath, such as
+ * `./icons/*`, gives one subpath for each file that matches its types. Subpaths without types,
+ * such as stylesheets, and subpaths set to `null` are left out.
+ */
+export function subpathTypes(root: string, pkg: PackageInfo): SubpathTypes[] {
+  const out: SubpathTypes[] = [];
+  const main = typesEntry(root, pkg);
+  if (main) out.push({ subpath: '.', path: main });
+  const map = pkg.exports;
+  if (!map || typeof map !== 'object' || Array.isArray(map)) return out;
+  const keys = Object.keys(map as object).filter((key) => key.startsWith('.'));
+  if (keys.length === 0) return out;
+
+  const dir = join(root, pkg.dir);
+  const hidden = keys.filter((key) => (map as Record<string, unknown>)[key] === null);
+  const isHidden = (subpath: string) => hidden.some((key) => matchesPattern(key, subpath) !== undefined);
+  for (const key of keys) {
+    if (key === '.' || hidden.includes(key)) continue;
+    const types = findTypes((map as Record<string, unknown>)[key], false);
+    if (!types || !TYPESCRIPT.test(types)) continue;
+    if (!key.includes('*')) {
+      const path = join(dir, types);
+      out.push(existsSync(path) && statSync(path).isFile() ? { subpath: key, path } : { subpath: key, missing: types });
+      continue;
+    }
+    const files = patternFiles(dir, types);
+    if (files.length === 0) {
+      out.push({ subpath: key, missing: types });
+      continue;
+    }
+    for (const { path, match } of files) {
+      const subpath = key.replace('*', match);
+      if (!isHidden(subpath)) out.push({ subpath, path });
+    }
+  }
+  return out;
+}
+
+/** What `*` stands for when `pattern` matches `value`, or undefined. A pattern without `*` matches only itself. */
+function matchesPattern(pattern: string, value: string): string | undefined {
+  const star = pattern.indexOf('*');
+  if (star === -1) return pattern === value ? '' : undefined;
+  const before = pattern.slice(0, star);
+  const after = pattern.slice(star + 1);
+  if (value.length < before.length + after.length || !value.startsWith(before) || !value.endsWith(after)) return undefined;
+  return value.slice(before.length, value.length - after.length);
+}
+
+/** The files under `dir` that a wildcard types pattern, such as `./dist/icons/*.d.ts`, matches, in name order. */
+function patternFiles(dir: string, pattern: string): { path: string; match: string }[] {
+  const relativePattern = pattern.replace(/^\.\//, '');
+  const base = join(dir, dirname(relativePattern.slice(0, relativePattern.indexOf('*') + 1)));
+  if (!existsSync(base) || !statSync(base).isDirectory()) return [];
+  const found: { path: string; match: string }[] = [];
+  for (const name of (readdirSync(base, { recursive: true }) as string[]).sort()) {
+    const path = join(base, name);
+    const posixPath = relative(dir, path).split(sep).join('/');
+    if (posixPath.split('/').includes('node_modules')) continue;
+    const match = matchesPattern(relativePattern, posixPath);
+    if (match === undefined || !statSync(path).isFile()) continue;
+    // A wildcard matching a declaration's own `.d` would read `x.d.ts` as the subpath `x.d`.
+    if (DECLARATION.test(posixPath) && !DECLARATION.test(relativePattern)) continue;
+    found.push({ path, match });
+  }
+  return found;
 }
 
 /** The types file named for the package's main entry in `exports`, if any. */

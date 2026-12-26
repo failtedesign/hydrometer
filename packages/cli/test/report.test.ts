@@ -156,7 +156,7 @@ describe('report on the samples', () => {
     const scan = await read('2026-03-01T093005Z.html');
     expect(scan).toContain('<details class="detail repo" id="repo-samples"><summary><h2>Repo: samples</h2></summary>');
     expect(scan).toContain('<details class="detail" id="unresolved-samples"><summary><h3>Unresolved instances <span class="count">(2)</span></h3></summary>');
-    expect(scan).toMatch(/<details class="detail" id="instances-samples"><summary><h3>Every instance by component <span class="count">\(75\)<\/span><\/h3><\/summary>/);
+    expect(scan).toMatch(/<details class="detail" id="instances-samples"><summary><h3>Every instance by component <span class="count">\(76\)<\/span><\/h3><\/summary>/);
     expect(scan).not.toMatch(/<details class="detail[^"]*"[^>]* open/);
     const repo = await read('2026-03-01T093005Z-samples.html');
     for (const [id, title] of [['problems', 'Files with syntax errors or markup problems <span class="count">(3)</span>'], ['unreadable', 'Unreadable files <span class="count">(0)</span>']]) {

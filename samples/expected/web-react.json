@@ -13,12 +13,12 @@
     }
   ],
   "totals": {
-    "instances": 22,
+    "instances": 23,
     "byPlatform": {
       "react": {
-        "instances": 20,
+        "instances": 21,
         "bySource": {
-          "ds": 19,
+          "ds": 20,
           "unresolved": 1
         },
         "dsComponents": {
@@ -29,6 +29,7 @@
           "Modal.Body": 1,
           "DatePicker": 1,
           "TextField": 2,
+          "CloseIcon": 1,
           "Alert": 3
         }
       },
@@ -596,7 +597,7 @@
     },
     {
       "file": "apps/web-react/src/pages/Pay.tsx",
-      "line": 8,
+      "line": 9,
       "platform": "react",
       "source": "ds",
       "component": "TextField",
@@ -607,7 +608,7 @@
     },
     {
       "file": "apps/web-react/src/pages/Pay.tsx",
-      "line": 9,
+      "line": 10,
       "platform": "react",
       "source": "ds",
       "component": "TextField",
@@ -618,7 +619,7 @@
     },
     {
       "file": "apps/web-react/src/pages/Pay.tsx",
-      "line": 12,
+      "line": 13,
       "platform": "react",
       "source": "ds",
       "component": "Button",
@@ -627,6 +628,17 @@
         "variant": "secondary"
       },
       "alias": "DSButton"
+    },
+    {
+      "file": "apps/web-react/src/pages/Pay.tsx",
+      "line": 14,
+      "platform": "react",
+      "source": "ds",
+      "component": "CloseIcon",
+      "syntax": "jsx",
+      "props": {
+        "label": "Close"
+      }
     },
     {
       "file": "apps/web-react/src/pages/Promo.tsx",

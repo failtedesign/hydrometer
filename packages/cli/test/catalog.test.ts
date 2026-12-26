@@ -1,10 +1,11 @@
 import { existsSync } from 'node:fs';
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { isPascalCase } from '../src/catalog/classify.js';
-import { exportsTypes } from '../src/catalog/entry.js';
+import { exportsTypes, subpathTypes } from '../src/catalog/entry.js';
+import type { PackageInfo } from '../src/init/packages.js';
 import { barePascalNames, bareTagNames, pascalWords } from '../src/catalog/names.js';
 import { CATALOG_FILE, CONFIG_FILE } from '../src/constants.js';
 import { main } from '../src/main.js';
@@ -56,7 +57,7 @@ describe('drafting the catalog for samples/', () => {
     expect(io.out()).toContain(
       'Directives in @failte/ds-angular:\n  1. [ftngTooltip]  1 use  (FtngTooltipDirective)\n  2. [ftngTrack]    1 use  (FtngTrackDirective)\n',
     );
-    expect(io.out()).toContain('Drafted ds-components.json with 14 components, 1 of them a directive.');
+    expect(io.out()).toContain('Drafted ds-components.json with 15 components, 1 of them a directive.');
     expect(io.out()).toContain('Wrote ds-scanner.config.json and ds-components.json. Review both');
     // Everything in the catalog is clear-cut, so there's nothing to check.
     expect(io.out()).not.toContain('\nCheck:\n');
@@ -216,6 +217,147 @@ describe('drafting from built packages', () => {
     for (const name of ['useTheme', 'ThemeContext', 'useToast', 'FtTooltipDirective', 'ButtonService']) {
       expect(out).not.toContain(name);
     }
+  });
+});
+
+/** Built packages that keep their icons in subpaths, as many design systems do. */
+const SUBPATH_REPO = {
+  'package.json': { name: 'shop', dependencies: { react: '^18', '@failte/ui': '^1', '@failte/ng': '^1' } },
+  'node_modules/@failte/ui/package.json': {
+    name: '@failte/ui',
+    peerDependencies: { react: '^18' },
+    exports: {
+      '.': { types: './dist/index.d.ts', default: './dist/index.js' },
+      './icons': { types: './dist/icons/index.d.ts', default: './dist/icons/index.js' },
+      // One file for each icon; a null subpath hides one of them.
+      './brand/*': { types: './dist/brand/*.d.ts', default: './dist/brand/*.js' },
+      './brand/Internal': null,
+      // Not built yet.
+      './charts': { types: './dist/charts/index.d.ts', default: './dist/charts/index.js' },
+      './styles.css': './dist/styles.css',
+      './package.json': './package.json',
+    },
+  },
+  'node_modules/@failte/ui/dist/index.d.ts': [
+    'export declare function DsButton(props: { label: string }): JSX.Element;',
+    'export declare function DsCard(props: { title?: string }): JSX.Element;',
+    'export declare function DsLink(props: { href: string }): JSX.Element;',
+  ].join('\n'),
+  // As a bundler writes an icon made by a factory: a callable type literal.
+  'node_modules/@failte/ui/dist/icons/index.d.ts': [
+    'export type { IconProps } from "./create-icon";',
+    'export declare const CloseIcon: {',
+    '    ({ label }: import("./create-icon").IconProps): JSX.Element;',
+    '    displayName: string;',
+    '};',
+    'export declare const AddIcon: {',
+    '    ({ label }: import("./create-icon").IconProps): JSX.Element;',
+    '    displayName: string;',
+    '};',
+    // Also exported from ./icons: listed once.
+    'export { DsCard } from "../index";',
+  ].join('\n'),
+  'node_modules/@failte/ui/dist/icons/create-icon.d.ts': 'export interface IconProps { label?: string }',
+  'node_modules/@failte/ui/dist/brand/LogoIcon.d.ts': 'export declare function LogoIcon(): JSX.Element;',
+  'node_modules/@failte/ui/dist/brand/Internal.d.ts': 'export declare function SecretIcon(): JSX.Element;',
+  'node_modules/@failte/ng/package.json': {
+    name: '@failte/ng',
+    peerDependencies: { '@angular/core': '^18' },
+    exports: {
+      '.': { types: './types/failte-ng.d.ts', default: './fesm2022/failte-ng.mjs' },
+      './icons': { types: './types/failte-ng-icons.d.ts', default: './fesm2022/failte-ng-icons.mjs' },
+    },
+  },
+  'node_modules/@failte/ng/types/failte-ng.d.ts': [
+    "import * as i0 from '@angular/core';",
+    'declare class DsButton {',
+    '  static ɵcmp: i0.ɵɵComponentDeclaration<DsButton, "ds-button", never, {}, {}, never, never, true, never>;',
+    '}',
+    'declare class DsLink {',
+    '  static ɵcmp: i0.ɵɵComponentDeclaration<DsLink, "ds-link", never, {}, {}, never, never, true, never>;',
+    '}',
+    'export { DsButton, DsLink };',
+  ].join('\n'),
+  // One icon alone: too few to tell its prefix, but the main entry has it.
+  'node_modules/@failte/ng/types/failte-ng-icons.d.ts': [
+    "import * as i0 from '@angular/core';",
+    'declare class CloseIcon {',
+    '  static ɵcmp: i0.ɵɵComponentDeclaration<CloseIcon, "ds-close-icon", never, {}, {}, never, never, true, never>;',
+    '}',
+    'export { CloseIcon };',
+  ].join('\n'),
+};
+
+describe('subpath exports', () => {
+  it('drafts the components of every subpath with types, each with its own prefix', async () => {
+    await writeFiles(tmp, SUBPATH_REPO);
+    const io = fakeIo();
+    expect(await main(['init', '--dir', tmp, '--ds', '@failte/ui', '@failte/ng'], io)).toBe(0);
+
+    expect(byCanonical((await readCatalog(tmp)).components)).toEqual({
+      Button: { canonical: 'Button', platforms: { react: 'DsButton', angular: 'ds-button' } },
+      Card: { canonical: 'Card', platforms: { react: 'DsCard' } },
+      Link: { canonical: 'Link', platforms: { react: 'DsLink', angular: 'ds-link' } },
+      CloseIcon: { canonical: 'CloseIcon', platforms: { react: 'CloseIcon', angular: 'ds-close-icon' } },
+      AddIcon: { canonical: 'AddIcon', platforms: { react: 'AddIcon' } },
+      LogoIcon: { canonical: 'LogoIcon', platforms: { react: 'LogoIcon' } },
+    });
+
+    const out = io.out();
+    expect(out).toContain(
+      "@failte/ui/charts: its types file, ./dist/charts/index.d.ts, doesn't exist, so its components are not in ds-components.json. " +
+        "If the package isn't built, build it and run init again with --force.",
+    );
+    expect(out).not.toContain('SecretIcon');
+    expect(out).not.toContain('styles.css');
+    expect(out).not.toContain('IconProps');
+  });
+
+  it('lists each subpath with types, expanding wildcards and leaving out null ones', async () => {
+    await writeFiles(tmp, SUBPATH_REPO);
+    const info = { dir: 'node_modules/@failte/ui', ...SUBPATH_REPO['node_modules/@failte/ui/package.json'] } as unknown as PackageInfo;
+    const found = subpathTypes(tmp, info).map((s) => ('path' in s ? [s.subpath, relative(tmp, s.path)] : [s.subpath, `missing ${s.missing}`]));
+    expect(found).toEqual([
+      ['.', join('node_modules/@failte/ui/dist/index.d.ts')],
+      ['./icons', join('node_modules/@failte/ui/dist/icons/index.d.ts')],
+      ['./brand/LogoIcon', join('node_modules/@failte/ui/dist/brand/LogoIcon.d.ts')],
+      ['./charts', 'missing ./dist/charts/index.d.ts'],
+    ]);
+  });
+});
+
+describe('components made by a factory', () => {
+  it('follows the factory to what it returns', async () => {
+    await writeFiles(tmp, {
+      'package.json': { name: 'shop', dependencies: { react: '^18', '@failte/kit': '^1' } },
+      'node_modules/@failte/kit/package.json': { name: '@failte/kit', peerDependencies: { react: '^18' }, types: 'src/index.ts' },
+      'node_modules/@failte/kit/src/index.ts': [
+        "import { createIcon, makeIcon, typedIcon, createTheme } from './factories';",
+        "export const CloseIcon = createIcon('close');",
+        "export const AddIcon = makeIcon('add');",
+        "export const StarIcon = typedIcon('star');",
+        "export const DarkTheme = createTheme('dark');",
+      ].join('\n'),
+      'node_modules/@failte/kit/src/factories.tsx': [
+        "import type { FC } from 'react';",
+        // A function declaration returning a component it declares.
+        'export function createIcon(name: string) {',
+        '  const Icon = ({ label }: { label?: string }) => <svg aria-label={label} />;',
+        '  Icon.displayName = name;',
+        '  return Icon;',
+        '}',
+        // An arrow function returning one.
+        'export const makeIcon = (name: string) => ({ label }: { label?: string }) => <svg data-name={name} aria-label={label} />;',
+        // A declared return type.
+        'export function typedIcon(name: string): FC<{ label?: string }> { return lookup(name); }',
+        // Not a component.
+        'export function createTheme(mode: string) { return { mode }; }',
+      ].join('\n'),
+    });
+    const io = fakeIo();
+    expect(await main(['init', '--dir', tmp, '--ds', '@failte/kit'], io)).toBe(0);
+    expect((await readCatalog(tmp)).components.map((c) => c.canonical)).toEqual(['CloseIcon', 'AddIcon', 'StarIcon']);
+    expect(io.out()).not.toContain('DarkTheme');
   });
 });
 
@@ -409,7 +551,7 @@ describe('canonical names', () => {
   });
 
   it('removes the scope as a prefix, even from one name', () => {
-    expect(bareTagNames('@failte/wc', ['failte-badge'])).toEqual({ bare: new Map([['failte-badge', 'Badge']]) });
+    expect(bareTagNames('@failte/wc', ['failte-badge'])).toEqual({ bare: new Map([['failte-badge', 'Badge']]), prefix: 'failte-' });
     expect(barePascalNames('@failte/vue', ['FailteButton']).bare.get('FailteButton')).toBe('Button');
   });
 
@@ -436,6 +578,17 @@ describe('canonical names', () => {
   it('never strips a name down to nothing', () => {
     const { bare } = barePascalNames('@x/react', ['Button', 'ButtonGroup', 'ButtonIcon']);
     expect([...bare.values()]).toEqual(['Button', 'ButtonGroup', 'ButtonIcon']);
+  });
+
+  it("takes another entry point's prefix for names that all start with it", () => {
+    // ./icons of a package whose main entry has the prefix Ds: one icon is too few to tell alone.
+    expect(barePascalNames('@x/react/icons', ['DsCloseIcon'], 'Ds').bare.get('DsCloseIcon')).toBe('CloseIcon');
+    expect(bareTagNames('@x/angular/icons', ['ds-close-icon'], 'ds-')).toEqual({ bare: new Map([['ds-close-icon', 'CloseIcon']]), prefix: 'ds-' });
+    // Icons without the prefix keep their names, and the prefix found is reported.
+    const icons = barePascalNames('@x/react/icons', ['CloseIcon', 'AddIcon', 'CheckIcon'], 'Ds');
+    expect([...icons.bare.values()]).toEqual(['CloseIcon', 'AddIcon', 'CheckIcon']);
+    expect(icons.prefix).toBeUndefined();
+    expect(barePascalNames('@x/react', ['DsButton', 'DsLink', 'DsProvider']).prefix).toBe('Ds');
   });
 
   it('splits PascalCase into words, keeping acronyms together', () => {

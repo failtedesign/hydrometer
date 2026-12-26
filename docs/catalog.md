@@ -183,7 +183,34 @@ For React, React Native, Vue and Angular packages, `init` reads type declaration
 
 If none exists, as in a package in the repo whose declarations are a build output that isn't committed, `init` reads its TypeScript source from `source`, the field react-native-builder-bob writes: `src/index` reads `src/index.ts`, `src/index.tsx` or `src/index/index.ts`.
 
-From there it follows every export to the code that declares it:
+### Subpaths
+
+Many design systems keep some components outside the main entry, such as their icons in `@failte/ds-react/icons`. So `init` also reads every other subpath in `exports` that names types, in the order `exports` lists them, and drafts the components there by the same rules:
+
+```json
+"exports": {
+  ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+  "./icons": { "types": "./dist/icons/index.d.ts", "default": "./dist/icons/index.js" },
+  "./brand/*": { "types": "./dist/brand/*.d.ts", "default": "./dist/brand/*.js" },
+  "./brand/internal": null,
+  "./styles.css": "./dist/styles.css"
+}
+```
+
+- **`./icons`** is read from `./dist/icons/index.d.ts`, as the `"."` entry is. A subpath's types are found the same way: its `types` condition, at any depth, or a declaration file it names.
+- **`./brand/*`**, a wildcard, is read from each file that matches its types: `./dist/brand/LogoIcon.d.ts` is the subpath `./brand/LogoIcon`.
+- **`./brand/internal`** is `null`, which hides it from apps, so it isn't read, even though the wildcard matches it.
+- **`./styles.css`** has no types, so it's skipped without a note.
+
+When a subpath names a types file that doesn't exist, as in a package that hasn't been built, `init` reads the others and a note under **Check:** names the subpath. A component exported from two subpaths, such as one `./icons` also exports from `"."`, is listed once.
+
+Only `exports` is read for subpaths. A package without `exports`, which declares its subpaths in `typesVersions` only, is read from its main entry alone: add the other components by hand.
+
+The scan needs nothing more: an app's `import { CloseIcon } from '@failte/ds-react/icons'` is an import from `@failte/ds-react`.
+
+### Following exports
+
+From each entry it follows every export to the code that declares it:
 
 - `export { Button } from './Button'`, `export * from './Card'` and `export { default as FailteButton } from './FailteButton.vue'`.
 - Names imported from another file and exported again.
@@ -218,6 +245,8 @@ A React or React Native component's name is in PascalCase with at least one lowe
 | `forwardRef(...)`, `memo(...)`, `lazy(...)`, `observer(...)`, `styled(...)`, `createComponent(...)`, a `with...(...)` higher-order component, or a `` styled.button`...` `` template | Component |
 | A class that extends `Component`, `PureComponent` or another `...Component` | Component |
 | A variable typed `FC`, `FunctionComponent`, `ComponentType`, `ComponentClass`, `ForwardRefExoticComponent`, `MemoExoticComponent`, `NamedExoticComponent`, `ExoticComponent`, `LazyExoticComponent` or `StyledComponent` | Component |
+| A variable whose type can be called and returns `JSX.Element`, such as `{ (props: IconProps): JSX.Element; displayName: string }`, as bundlers write a component made by a factory | Component |
+| A call to a factory in the package, such as `createIcon(close)` | What the factory makes: its declared return type, or else what it returns, such as the arrow function in `const Icon = (props) => <svg />; return Icon;`. A factory that returns an object, such as `createTheme()`, makes no component. |
 | `createContext(...)`, or a variable typed `Context`, `Provider` or `Consumer` | Not a component |
 | An object, array, string or number | Not a component |
 | Any other call, any other type, or an export that can't be followed | Unclear |
@@ -321,6 +350,8 @@ A prefix is removed only when it is clear. When it isn't, the whole name is kept
 
 - it is the npm scope, such as `Failte` in `@failte/ds-vue`, or
 - three or more names in the package share it, and each has more words after it, such as `Cv` in `CvButton`, `CvCard` and `CvTextField`.
+
+**Subpaths.** Each subpath's prefix is found on its own, since a package's icons often have none while its components do. When `DsButton`, `DsCard` and `DsLink` in a package's `"."` share `Ds`, so their canonical names are `Button`, `Card` and `Link`, while `CloseIcon` and `AddIcon` in `./icons` keep theirs. When every name in a subpath starts with the main entry's prefix, it is removed there too, even from one name: `ftng-close-icon`, alone in `./icons`, becomes `CloseIcon`. See [Subpaths](#subpaths).
 
 Names are never stripped down to nothing, so `Button`, `ButtonGroup` and `ButtonIcon` keep their names. Two names that share a first word, such as `CardHeader` and `CardBody`, keep it: that could be a prefix or a coincidence.
 
@@ -452,6 +483,9 @@ The package was read, but none of its exports counted as a component. Check that
 **`<package> has no type declarations (no "types", "typings" or "exports" types, and no index.d.ts), so its components are not in ds-components.json. Add them by hand.`**
 `init` found no TypeScript file to start from. See [Type declarations](#type-declarations) for where it looks. Packages that ship JavaScript only can't be read: add their components by hand.
 
+**`<package>/<subpath>: its types file, <path>, doesn't exist, so its components are not in ds-components.json. If the package isn't built, build it and run init again with --force.`**
+A subpath in `exports` names types that aren't there, usually because the package is in the repo and its build output isn't committed. For a wildcard subpath, the note says no file matches its types. The other subpaths are still read. Build the package, delete `ds-components.json` if one was written, and run `init --force`, or add the subpath's components by hand. See [Subpaths](#subpaths).
+
 **`<package> has no Custom Elements Manifest ("customElements" in its package.json), so its tags are not in ds-components.json. Add them by hand.`**
 Web components are read from the manifest only. Ask the design system team to publish one, for example with the Custom Elements Manifest analyzer, or add the tags by hand.
 
@@ -468,7 +502,7 @@ These exports might be components, but the rules couldn't tell. Add the ones tha
 | --- | --- |
 | `it returns <type>` | A PascalCase function whose return type isn't one that renders. |
 | `its type is <type>` | A variable whose type isn't a known component type. |
-| `it is the result of calling <function>()` | A variable set to a call that isn't a known component wrapper, such as a factory of your own. |
+| `it is the result of calling <function>()` | A variable set to a call that isn't a known component wrapper, and whose function couldn't be followed to tell what it makes, such as one from another package. |
 | `could not follow it: it comes from <package>` | Re-exported from another package, which isn't read. |
 | `could not follow it: <path> was not found` | A re-export points to a file that doesn't exist, often because the package was built incompletely. |
 | `could not follow it: ...` (other) | The export goes through a namespace (`export * as ns`), or names something the file doesn't declare. |
