@@ -1,5 +1,11 @@
 # hydrometer
 
+## 0.8.1
+
+### Patch Changes
+
+- 2f4a324: `init` now drafts React components whose built types are written as `import("react")` types, such as `import("react").ForwardRefExoticComponent<ButtonProps>`, and ones typed `typeof import("./Button").Button`. Before, they were listed under "Check:" as unclear, and a shared prefix such as `Ds` could go unnoticed.
+
 ## 0.8.0
 
 ### Minor Changes
