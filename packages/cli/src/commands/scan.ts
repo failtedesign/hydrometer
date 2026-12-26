@@ -401,7 +401,7 @@ async function scanOne(
       : { path: root, shown: input.kind === 'git' ? '.' : input.arg };
     const catalog = loadCatalogNames(configDir.path, configDir.shown);
     if (catalog.warning) diagnostics.push({ level: 'warning', message: catalog.warning });
-    counted = await countInstances(root, config, files, listed.files, catalog.names, deps.openAdapter);
+    counted = await countInstances(root, config, files, listed.files, catalog.names, deps.openAdapter, catalog.byEntry);
     result.instances = Object.fromEntries(Object.entries(counted.bySource).map(([entry, bySource]) => [entry, pickSources(bySource)]));
     // In config order, as instances are.
     const components = componentCounts(counted.instances);

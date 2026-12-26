@@ -19,3 +19,6 @@
 <section ftngTrack="footer">Contact us</section> <!-- expect: none -->
 <ngx-spinner type="ball-pulse" /> <!-- expect: third-party ngx-spinner package=ngx-spinner guessed=true syntax=template -->
 <ftng-field label="Nickname">Shown on your profile</ftng-field> <!-- expect: ds ftng-field props={"label":"Nickname"} syntax=template -->
+<ftng-button [icon]="closeIcon">Close</ftng-button> <!-- expect: ds ftng-button props={"icon":{"expression":true}} syntax=template expect: ds ftng-close-icon props={} syntax=input passedTo={"component":"ftng-button","input":"icon"} -->
+<app-notice [icon]="ready ? closeIcon : spinner">Saved.</app-notice> <!-- expect: local app-notice wraps=ftng-alert syntax=template expect: ds ftng-close-icon props={} syntax=input passedTo={"component":"app-notice","input":"icon"} -->
+<ng-container *ngComponentOutlet="closeIcon" /> <!-- expect: ds ftng-close-icon props={} syntax=input passedTo={"component":"ng-container","input":"ngComponentOutlet"} -->

@@ -41,13 +41,15 @@ const tags = async (text: string) => flatten((await parseTemplate('t.html', text
  * The tags each `expect:` marker names, by line. `expect: none` lines show what isn't counted; the
  * parser still reads them, and expected.test.ts checks the adapter leaves them out. An attribute
  * component's marker, such as `a[ftngLink]`, names the tag it's on, `a`; a directive's, such as
- * `[ftngTooltip]`, is a second instance of an element another marker names, so it's left out.
+ * `[ftngTooltip]`, is a second instance of an element another marker names, so it's left out, as
+ * is a class bound to an input (`syntax=input`), which is a use where it's bound, not an element.
  */
 async function markers(path: string): Promise<Map<number, string[]>> {
   const lines = (await readFile(path, 'utf8')).split('\n');
   const found = new Map<number, string[]>();
   lines.forEach((text, i) => {
-    const names = [...text.matchAll(/expect: (?!none\b)(?:ds|local|third-party|unresolved) (\S+)/g)]
+    const names = [...text.matchAll(/expect: (?!none\b)(?:ds|local|third-party|unresolved) (\S+)((?:(?!expect:|-->).)*)/g)]
+      .filter((m) => !m[2]!.includes('syntax=input'))
       .map((m) => m[1]!.replace(/\[.*$/, ''))
       .filter(Boolean);
     if (names.length) found.set(i + 1, names);
@@ -87,7 +89,7 @@ describe('the web-angular sample', () => {
     const path = join(APP, 'app.component.html');
     const template = readable(await parseTemplateFile(path));
     expect(template.errors).toEqual([]);
-    expect(checkMarkers(template.elements, await markers(path), await catalogNames())).toBe(17);
+    expect(checkMarkers(template.elements, await markers(path), await catalogNames())).toBe(19);
   });
 
   it('finds every marked element in the inline template of summary.component.ts, at the .ts positions', async () => {
@@ -108,9 +110,10 @@ describe('the web-angular sample', () => {
       {
         className: 'AppComponent',
         selector: 'app-root',
-        line: 11,
+        line: 13,
         column: 1,
         templateUrl: { written: './app.component.html', path: join(APP, 'app.component.html') },
+        properties: { closeIcon: 'FtngCloseIconComponent', spinner: 'NgxSpinnerComponent' },
       },
     ]);
     expect(file.tree.statements.length).toBeGreaterThan(0);

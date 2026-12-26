@@ -68,13 +68,14 @@
           "minimum": 1
         },
         "syntax": {
-          "description": "How the instance is written. `jsx`: a JSX tag. `createElement`: a `React.createElement` call. `h`: a Vue render function call. `template`: a tag in a Vue or Angular template. `html`: a tag in an HTML file or a Lit `html` template.",
+          "description": "How the instance is written. `jsx`: a JSX tag. `createElement`: a `React.createElement` call. `h`: a Vue render function call. `template`: a tag in a Vue or Angular template. `html`: a tag in an HTML file or a Lit `html` template. `input`: an Angular component class bound to an input, such as `[leadingIcon]=\"CloseIcon\"`, counted where it's bound; `passedTo` says where. `input` since `1.10.0`.",
           "enum": [
             "jsx",
             "createElement",
             "h",
             "template",
-            "html"
+            "html",
+            "input"
           ]
         },
         "props": {
@@ -98,6 +99,25 @@
           "description": "For a subcomponent, the component it belongs to: `Modal` for `Modal.Header`.",
           "type": "string",
           "minLength": 1
+        },
+        "passedTo": {
+          "description": "For an `input` instance, the element its class is bound on and the input: `{ \"component\": \"ftng-button\", \"input\": \"leadingIcon\" }`. The component is the element's component name when it matched one, or else its tag. Since `1.10.0`.",
+          "type": "object",
+          "required": [
+            "component",
+            "input"
+          ],
+          "properties": {
+            "component": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
         },
         "via": {
           "description": "The repo files the import passed through on its way to the component, in order, such as a barrel `index.ts`.",

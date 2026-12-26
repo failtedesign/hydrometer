@@ -3,11 +3,13 @@
   "components": [
     {
       "canonical": "Button",
-      "platforms": { "react": "Button", "react-native": "Button", "vue": "FailteButton", "angular": "ftng-button", "web-components": "failte-button" }
+      "platforms": { "react": "Button", "react-native": "Button", "vue": "FailteButton", "angular": "ftng-button", "web-components": "failte-button" },
+      "classes": { "angular": "FtngButtonComponent" }
     },
     {
       "canonical": "Card",
-      "platforms": { "react": "Card", "react-native": "Card", "vue": "FailteCard", "angular": "ftng-card", "web-components": "failte-card" }
+      "platforms": { "react": "Card", "react-native": "Card", "vue": "FailteCard", "angular": "ftng-card", "web-components": "failte-card" },
+      "classes": { "angular": "FtngCardComponent" }
     },
     { "canonical": "DatePicker", "platforms": { "react": "DatePicker" } },
     {
@@ -18,29 +20,45 @@
     { "canonical": "TextField", "platforms": { "react": "TextField" } },
     {
       "canonical": "Alert",
-      "platforms": { "react": "Alert", "angular": "ftng-alert" }
+      "platforms": { "react": "Alert", "angular": "ftng-alert" },
+      "classes": { "angular": "FtngAlertComponent" }
     },
     { "canonical": "Heading", "platforms": { "react-native": "Heading" } },
     {
       "canonical": "Badge",
-      "platforms": { "angular": "ftng-badge, ftng-label", "web-components": "failte-badge" }
+      "platforms": { "angular": "ftng-badge, ftng-label", "web-components": "failte-badge" },
+      "classes": { "angular": "FtngBadgeComponent" }
     },
-    { "canonical": "Chip", "platforms": { "angular": "ftng-chip" } },
+    {
+      "canonical": "Chip",
+      "platforms": { "angular": "ftng-chip" },
+      "classes": { "angular": "Chip" }
+    },
     {
       "canonical": "Tabs",
-      "platforms": { "react": "Tabs", "vue": "FailteTabs", "angular": "ftng-tabs" }
+      "platforms": { "react": "Tabs", "vue": "FailteTabs", "angular": "ftng-tabs" },
+      "classes": { "angular": "FtngTabsComponent" }
     },
     {
       "canonical": "CloseIcon",
-      "platforms": { "react": "CloseIcon", "vue": "FailteCloseIcon", "angular": "ftng-close-icon" }
+      "platforms": { "react": "CloseIcon", "vue": "FailteCloseIcon", "angular": "ftng-close-icon" },
+      "classes": { "angular": "FtngCloseIconComponent" }
     },
     { "canonical": "Banner", "platforms": { "react-native": "Banner" } },
     {
       "canonical": "Tooltip",
       "platforms": { "angular": "[ftngTooltip]", "web-components": "failte-tooltip" }
     },
-    { "canonical": "Link", "platforms": { "angular": "a[ftngLink], button[ftngLink]" } },
-    { "canonical": "Field", "platforms": { "angular": "ftng-field" } }
+    {
+      "canonical": "Link",
+      "platforms": { "angular": "a[ftngLink], button[ftngLink]" },
+      "classes": { "angular": "FtngLinkComponent" }
+    },
+    {
+      "canonical": "Field",
+      "platforms": { "angular": "ftng-field" },
+      "classes": { "angular": "FtngFieldComponent" }
+    }
   ],
   "ignored": { "angular": ["[ftngTrack]"] }
 }

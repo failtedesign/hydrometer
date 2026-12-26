@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ANGULAR_CONTRACT_VERSION, conventionTag } from '../src/adapters/angular.js';
+import { ANGULAR_CONTRACT_VERSION, boundNames, conventionTag } from '../src/adapters/angular.js';
 import { runScan } from '../src/commands/scan.js';
 import { CONTRACT, SAMPLES, checkResults, fakeIo, readLines, scanFiles, writeFiles, type Line } from './helpers.js';
 import './every-source.js';
@@ -63,7 +63,7 @@ describe('the web-angular sample', () => {
     const out = join(tmp, 'out');
     await runScan([SAMPLES, '--out', out], fakeIo());
     const repo = JSON.parse(await readFile(join(out, 'samples', 'snapshot.json'), 'utf8'));
-    expect(repo.instances.angular).toEqual({ ds: 16 });
+    expect(repo.instances.angular).toEqual({ ds: 20 });
     const diagnostics = await readLines(join(out, 'samples', 'diagnostics.jsonl'));
     expect(diagnostics.filter((d) => d.entry === 'angular')).toEqual([
       {
@@ -223,6 +223,80 @@ import { NgxSpinnerComponent } from 'ngx-spinner';`,
       undefined,
       undefined,
     ]);
+  });
+});
+
+/** A component with an inline template whose class sets `properties`, such as `icon = CloseIcon`. */
+const withProperties = (imports: string, template: string, properties: string) =>
+  `import { Component, signal } from '@angular/core';\n${imports}\n@Component({\n  selector: 'app-page',\n  template: \`\n${template}\n  \`,\n})\nexport class PageComponent {\n${properties}\n}\n`;
+
+/** Each input instance as `component passedTo.component.input`, with guessed when set. */
+const inputs = (instances: Line[]) =>
+  instances
+    .filter((i) => i.syntax === 'input')
+    .map((i) => {
+      const to = i.passedTo as { component: string; input: string };
+      return [i.component, `${to.component}.${to.input}`, i.guessed ? 'guessed' : ''].filter(Boolean).join(' ');
+    });
+
+const ICON_CATALOG = {
+  components: [
+    { canonical: 'Button', platforms: { angular: 'ftng-button' }, classes: { angular: 'FtngButtonComponent' } },
+    { canonical: 'CloseIcon', platforms: { angular: 'ftng-close-icon' }, classes: { angular: 'CloseIcon' } },
+  ],
+};
+
+describe('classes bound to inputs', () => {
+  it('counts a design system class where an inline template binds it, through the catalog\'s classes, with passedTo', async () => {
+    const { instances } = await scan({
+      'ds-components.json': ICON_CATALOG,
+      'src/a.component.ts': withProperties(
+        `import { CloseIcon } from '${DS}/icons';\nimport { FtngButtonComponent } from '${DS}';`,
+        '    <ftng-button [leadingIcon]="icon" [trailingIcon]="open ? icon : icon" />',
+        '  open = false;\n  protected readonly icon = CloseIcon;',
+      ),
+    });
+    expect(inputs(instances)).toEqual(['ftng-close-icon ftng-button.leadingIcon', 'ftng-close-icon ftng-button.trailingIcon', 'ftng-close-icon ftng-button.trailingIcon']);
+    const [first] = instances.filter((i) => i.syntax === 'input');
+    expect(first).toMatchObject({ source: 'ds', file: 'src/a.component.ts', line: 7, column: 18, props: {}, passedTo: { component: 'ftng-button', input: 'leadingIcon' } });
+  });
+
+  it("doesn't count a class the catalog's classes don't list, one from another package, or what it doesn't follow yet", async () => {
+    const { instances } = await scan({
+      'ds-components.json': ICON_CATALOG,
+      'src/a.component.ts': withProperties(
+        `import { CloseIcon, MenuIcon } from '${DS}/icons';\nimport { SpinnerComponent } from 'ngx-spinner';`,
+        '    <ftng-button [a]="menu" [b]="spinner" [c]="viaSignal()" [d]="icons.close" [e]="missing" [attr.x]="close" />',
+        '  menu = MenuIcon;\n  spinner = SpinnerComponent;\n  viaSignal = signal(CloseIcon);\n  icons = { close: CloseIcon };\n  close = CloseIcon;',
+      ),
+    });
+    expect(inputs(instances)).toEqual([]);
+  });
+
+  it('matches by naming, as a guess, when the catalog has no classes: the convention tag, or the canonical name', async () => {
+    const { instances } = await scan({
+      'ds-components.json': {
+        components: [
+          { canonical: 'CloseIcon', platforms: { angular: 'ds-close-icon' } },
+          { canonical: 'Star', platforms: { angular: 'ftng-star' } },
+        ],
+      },
+      'src/a.component.ts': withProperties(
+        `import { CloseIcon, FtngStarComponent, OtherIcon } from '${DS}';`,
+        '    <app-toolbar [icon]="close" /><ng-container *ngComponentOutlet="star; inputs: { size }" /><b [icon]="other"></b>',
+        '  close = CloseIcon;\n  star = FtngStarComponent;\n  other = OtherIcon;',
+      ),
+    });
+    expect(inputs(instances)).toEqual(['ds-close-icon app-toolbar.icon guessed', 'ftng-star ng-container.ngComponentOutlet guessed']);
+  });
+
+  it('reads the names a binding can be', () => {
+    expect(boundNames('icon')).toEqual(['icon']);
+    expect(boundNames('open ? (up) : down')).toEqual(['up', 'down']);
+    expect(boundNames('icon; inputs: { label }', true)).toEqual(['icon']);
+    expect(boundNames('icons.close')).toEqual([]);
+    expect(boundNames('icon()')).toEqual([]);
+    expect(boundNames(null)).toEqual([]);
   });
 });
 

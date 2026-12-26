@@ -1,12 +1,12 @@
 import { existsSync } from 'node:fs';
 import { join, posix, relative, sep } from 'node:path';
 import type { Adapter, AdapterFile, CollectedFact, Diagnostic, EntryContext, FileResult, Instance, JsonValue, Props, PropValue, ScanContext, Source } from 'ds-scanner-contract';
-import { parseComponentFile, parseComponents, parseTemplateFile, type NgAttribute, type NgElement } from '../parse/angular.js';
-import { readText, typescript } from '../parse/typescript.js';
+import { parseComponentFile, parseComponents, parseTemplateFile, type NgAttribute, type NgComponent, type NgElement } from '../parse/angular.js';
+import { readText, typescript, type TS } from '../parse/typescript.js';
 import { componentName, elementNames, hasAttributeSelector, matchesSelector, parseSelector, selectorParts, type ParsedSelector, type SelectorTarget } from '../catalog/selector.js';
 import { MATERIAL_COMPONENTS } from './material.js';
 import { componentTemplateNotReadWarning, parseErrorWarnings, unmatchedTagWarning, unreadableWarning } from '../parse/warnings.js';
-import { packageOf } from '../scan/resolver.js';
+import { packageOf, topLevelBinding } from '../scan/resolver.js';
 import { memo, perEntry, setDefinition, Wrappers, type Definition, type RootSite } from '../scan/wrappers.js';
 import { JSX_CONTRACT_VERSION, literal } from './jsx.js';
 
@@ -29,8 +29,60 @@ const NOT_COMPONENTS = new Set(['@angular/core']);
  */
 type Fact =
   | { kind: 'selectors'; selectors: string[]; selector?: string }
-  | { kind: 'template'; path: string }
+  | { kind: 'template'; path: string; classes?: BoundClasses }
   | { kind: 'import'; imported: string; specifier: string };
+
+/** A class a component property is set to, as imported: `CloseIcon` from `@failte/ds-angular/icons`. */
+interface BoundClass {
+  imported: string;
+  specifier: string;
+}
+/** A component's properties set directly to an imported class, by property name. */
+type BoundClasses = Record<string, BoundClass>;
+
+/** The properties of a parsed component that are set to an imported class: `readonly CloseIcon = CloseIcon`. */
+function boundClasses(tree: TS.SourceFile, component: NgComponent): BoundClasses | undefined {
+  if (!component.properties) return undefined;
+  const ts = typescript();
+  const out: BoundClasses = {};
+  for (const [property, name] of Object.entries(component.properties)) {
+    const binding = topLevelBinding(ts, tree, name);
+    if (binding?.kind === 'import' && binding.imported !== 'default') out[property] = { imported: binding.imported, specifier: binding.specifier };
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+/**
+ * The names a binding's expression can be, for a class bound to an input: the name itself, or each
+ * branch of a ternary, as in `open ? ChevronUpIcon : ChevronDownIcon`. A structural directive's
+ * value, such as `*ngComponentOutlet="icon; inputs: { label }"`, is read up to its first `;`.
+ */
+export function boundNames(value: string | null, structural = false): string[] {
+  if (!value) return [];
+  const text = structural ? value.split(';')[0]!.trim() : value.trim();
+  if (!text) return [];
+  const ts = typescript();
+  const file = ts.createSourceFile('binding.ts', `(${text});`, ts.ScriptTarget.Latest, false, ts.ScriptKind.TS);
+  const [statement] = file.statements;
+  if (file.statements.length !== 1 || !statement || !ts.isExpressionStatement(statement)) return [];
+  const names = (node: TS.Expression): string[] => {
+    if (ts.isParenthesizedExpression(node)) return names(node.expression);
+    if (ts.isConditionalExpression(node)) return [...names(node.whenTrue), ...names(node.whenFalse)];
+    if (ts.isIdentifier(node)) return [node.text];
+    return [];
+  };
+  return names(statement.expression);
+}
+
+/** The inputs of an element that can hold a component class: its property bindings, and `*ngComponentOutlet`. */
+function classInputs(element: NgElement): { input: string; names: string[]; attribute: NgAttribute }[] {
+  const out: { input: string; names: string[]; attribute: NgAttribute }[] = [];
+  for (const a of element.attributes) {
+    if (a.kind === 'property' && !/^(attr|class|style)\./.test(a.name)) out.push({ input: a.name, names: boundNames(a.value), attribute: a });
+    else if (a.kind === 'structural' && a.name === 'ngComponentOutlet') out.push({ input: a.name, names: boundNames(a.value, true), attribute: a });
+  }
+  return out.filter((i) => i.names.length > 0);
+}
 
 export const angularAdapter: Adapter = {
   name: 'angular',
@@ -54,7 +106,10 @@ async function collect(file: AdapterFile, context: EntryContext): Promise<JsonVa
         facts.push({ kind: 'selectors', selectors: [componentName(component.selector), ...elements], ...(attributes ? { selector: component.selector } : {}) });
       }
     }
-    if (component.templateUrl) facts.push({ kind: 'template', path: repoPath(context.root, component.templateUrl.path) });
+    if (component.templateUrl) {
+      const classes = boundClasses(parsed.tree, component);
+      facts.push({ kind: 'template', path: repoPath(context.root, component.templateUrl.path), ...(classes ? { classes } : {}) });
+    }
   }
   const ts = typescript();
   for (const statement of parsed.tree.statements) {
@@ -111,7 +166,7 @@ async function angularRoots(root: string, definition: Definition): Promise<RootS
 /** A file's instances, without `wraps`. */
 async function scanSource(file: AdapterFile, context: ScanContext, matcher: Matcher): Promise<FileResult> {
   const tag = (d: Diagnostic): Diagnostic => ({ ...d, entry: context.entry, adapter: context.adapter });
-  const found: { elements: NgElement[] }[] = [];
+  const found: { elements: NgElement[]; classes?: BoundClasses }[] = [];
   const diagnostics: Diagnostic[] = [];
   let recovered = false;
 
@@ -120,7 +175,8 @@ async function scanSource(file: AdapterFile, context: ScanContext, matcher: Matc
     if (!matcher.templates.has(file.path)) return { instances: [], diagnostics: [] };
     const parsed = await parseTemplateFile(file.absolutePath);
     if ('unreadable' in parsed) return { instances: [], diagnostics: [tag(unreadableWarning(file.path, parsed.unreadable))] };
-    found.push({ elements: parsed.elements });
+    const classes = matcher.templateClasses.get(file.path);
+    found.push({ elements: parsed.elements, ...(classes ? { classes } : {}) });
     diagnostics.push(...parseErrorWarnings(file.path, parsed.errors));
     recovered = parsed.errors.length > 0;
   } else {
@@ -129,7 +185,10 @@ async function scanSource(file: AdapterFile, context: ScanContext, matcher: Matc
     diagnostics.push(...parseErrorWarnings(file.path, parsed.errors));
     recovered = parsed.errors.length > 0;
     for (const component of parsed.components) {
-      if (component.template) found.push({ elements: component.template });
+      if (component.template) {
+        const classes = boundClasses(parsed.tree, component);
+        found.push({ elements: component.template, ...(classes ? { classes } : {}) });
+      }
       if (component.templateNotRead) {
         const name = component.selector ?? component.className ?? 'a component';
         diagnostics.push(componentTemplateNotReadWarning(file.path, component.line, component.column, name));
@@ -142,10 +201,36 @@ async function scanSource(file: AdapterFile, context: ScanContext, matcher: Matc
 
   const instances: Instance[] = [];
   const unmatched = new Map<string, { tag: string; line: number; column: number; uses: number }>();
-  for (const element of found.flatMap((f) => flatten(f.elements))) {
+  for (const { element, classes } of found.flatMap((f) => flatten(f.elements).map((element) => ({ element, classes: f.classes })))) {
     const matches = await matcher.matchElement(element);
-    if (matches === 'skip') continue;
     const where = { entry: context.entry, adapter: context.adapter, platform: context.platform };
+    const tail = recovered ? { recovered: true as const } : {};
+    // A design system class bound to an input is a use of that component, where it's bound.
+    if (classes) {
+      const receiver = typeof matches === 'object' ? (matches[0]!.name ?? element.tag) : element.tag;
+      for (const { input, names, attribute } of classInputs(element)) {
+        for (const name of names) {
+          const bound = classes[name];
+          const used = bound ? await matcher.matchClass(bound, file.path) : undefined;
+          if (!used) continue;
+          instances.push({
+            component: used.name,
+            ...where,
+            source: 'ds',
+            file: file.path,
+            line: attribute.line,
+            column: attribute.column,
+            syntax: 'input',
+            props: {},
+            passedTo: { component: receiver, input },
+            ...(used.via?.length ? { via: used.via } : {}),
+            ...(used.guessed ? { guessed: true as const } : {}),
+            ...tail,
+          });
+        }
+      }
+    }
+    if (matches === 'skip') continue;
     const base = {
       file: file.path,
       line: element.line,
@@ -153,7 +238,6 @@ async function scanSource(file: AdapterFile, context: ScanContext, matcher: Matc
       syntax: 'template' as const,
       props: templateProps(element.attributes),
     };
-    const tail = recovered ? { recovered: true as const } : {};
     if (matches === 'unmatched') {
       const key = element.tag.toLowerCase();
       const seen = unmatched.get(key);
@@ -259,6 +343,9 @@ interface Candidate {
  */
 class Matcher {
   readonly templates = new Set<string>();
+  /** The classes each external template's component binds, from its properties, by template path. */
+  readonly templateClasses = new Map<string, BoundClasses>();
+  private readonly classMatches = new Map<string, Promise<{ name: string; via?: string[]; guessed?: true } | undefined>>();
   readonly wrappers: Wrappers;
   /** The element names the repo's selectors declare, with the first file that declares each and the component's name. */
   private readonly local = new Map<string, { file: string; name: string }>();
@@ -299,7 +386,10 @@ class Matcher {
         const parts = f.selector ? attributeParts(f.selector) : [];
         if (parts.length) repoAttributes.push({ name: name!, parts, source: 'local', definition: { file, name: name! } });
       }
-      else if (f.kind === 'template') this.templates.add(f.path);
+      else if (f.kind === 'template') {
+        this.templates.add(f.path);
+        if (f.classes) this.templateClasses.set(f.path, { ...this.templateClasses.get(f.path), ...f.classes });
+      }
       else {
         if (MATERIAL.test(f.specifier)) importsMaterial = true;
         const key = conventionTag(f.imported);
@@ -357,6 +447,29 @@ class Matcher {
     }
     if (found.length > 0) return found;
     return byTag === 'unmatched' ? 'unmatched' : 'skip';
+  }
+
+  /**
+   * The catalog component a class bound to an input is, when it comes from a design system package:
+   * the one whose `classes` names it. A catalog without classes for the entry is matched by naming,
+   * as a guess: the tag Angular's convention gives the class, or a canonical name the same as the
+   * class's. Without a catalog, the convention's tag is the guess. Undefined for any other class.
+   */
+  matchClass(bound: BoundClass, file: string): Promise<{ name: string; via?: string[]; guessed?: true } | undefined> {
+    return memo(this.classMatches, `${file}\0${bound.specifier}\0${bound.imported}`, async () => {
+      const from = await this.source({ key: '', file, imported: bound.imported, specifier: bound.specifier });
+      if (from.source !== 'ds') return undefined;
+      const via = from.via?.length ? { via: from.via } : {};
+      const components = this.context.catalogComponents ?? [];
+      if (components.some((c) => c.class)) {
+        const listed = components.find((c) => c.class === bound.imported);
+        return listed ? { name: listed.name, ...via } : undefined;
+      }
+      const tag = conventionTag(bound.imported);
+      if (components.length === 0 && (this.context.catalogNames ?? []).length === 0) return tag ? { name: tag, ...via, guessed: true } : undefined;
+      const named = components.find((c) => c.name === tag) ?? components.find((c) => c.canonical === bound.imported);
+      return named ? { name: named.name, ...via, guessed: true } : undefined;
+    });
   }
 
   match(tag: string): Promise<Match> {
@@ -428,7 +541,7 @@ class Matcher {
   }
 
   /** Where an imported class comes from: a design system package, another package, or the repo. */
-  private async source(candidate: Candidate): Promise<Exclude<Match, 'unmatched' | 'skip'>> {
+  async source(candidate: Candidate): Promise<Exclude<Match, 'unmatched' | 'skip'>> {
     const { resolver, packages } = this.context;
     const isDs = (name: string) => packages.includes(name);
     const pkg = packageOf(candidate.specifier);

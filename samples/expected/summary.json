@@ -44,7 +44,7 @@
     },
     {
       "app": "web-angular",
-      "instances": 17,
+      "instances": 21,
       "unresolved": 0,
       "packages": [
         {

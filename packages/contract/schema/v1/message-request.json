@@ -70,6 +70,32 @@
             "minLength": 1
           }
         },
+        "catalogComponents": {
+          "description": "The catalog's components for the entry: the name instances go by, the canonical name, and the class from `classes`, when the catalog gives one. Since `1.10.0`.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "canonical"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "canonical": {
+                "type": "string",
+                "minLength": 1
+              },
+              "class": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
         "customElements": {
           "description": "The design system tags of the config's web component entries.",
           "type": "array",

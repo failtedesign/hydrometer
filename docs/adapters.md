@@ -35,14 +35,14 @@ This page covers:
    ```
 
    ```text
-   This version of hydrometer implements contract 1.9.0. Built-in adapters:
+   This version of hydrometer implements contract 1.10.0. Built-in adapters:
 
    Adapter         Platform        Version  Contract  Status
-   react           react           0.0.0    1.9.0     accepted
-   react-native    react-native    0.0.0    1.9.0     accepted
-   vue             vue             0.0.0    1.9.0     accepted
-   angular         angular         0.0.0    1.9.0     accepted
-   web-components  web-components  0.0.0    1.9.0     accepted
+   react           react           0.0.0    1.10.0    accepted
+   react-native    react-native    0.0.0    1.10.0    accepted
+   vue             vue             0.0.0    1.10.0    accepted
+   angular         angular         0.0.0    1.10.0    accepted
+   web-components  web-components  0.0.0    1.10.0    accepted
    ```
 
 2. Check that every line says `accepted`. The command exits with code 1 when one doesn't.
@@ -83,13 +83,13 @@ hydrometer adapter-host <adapter>
 
 ## How versions are checked
 
-The core implements one contract version, `1.9.0` today, from [`packages/contract/contract.json`](../packages/contract/contract.json). Each adapter states the version it was written for: built-in adapters in their code, an adapter in a separate process in its [`hello`](contract.md#the-out-of-process-protocol). The core compares them before it gives the adapter any file.
+The core implements one contract version, `1.10.0` today, from [`packages/contract/contract.json`](../packages/contract/contract.json). Each adapter states the version it was written for: built-in adapters in their code, an adapter in a separate process in its [`hello`](contract.md#the-out-of-process-protocol). The core compares them before it gives the adapter any file.
 
 | The adapter's version | What happens |
 | --- | --- |
-| The same major and minor as the core, such as `1.9.0` | Runs. |
+| The same major and minor as the core, such as `1.10.0` | Runs. |
 | An older minor of the same major, such as `1.0.0` | Runs. A minor version only adds optional fields and calls, so the adapter's events are still valid. |
-| A newer minor of the same major, such as `1.10.0` | Runs, with a warning in the terminal and `diagnostics.jsonl`. Fields in its events that this core doesn't know are kept as they are, in `instances.jsonl`, without being checked. |
+| A newer minor of the same major, such as `1.11.0` | Runs, with a warning in the terminal and `diagnostics.jsonl`. Fields in its events that this core doesn't know are kept as they are, in `instances.jsonl`, without being checked. |
 | A different major, such as `2.0.0` or `0.9.0` | Refused. The scan stops with exit code 1 before any file is read. |
 | Not a semver version, such as `1.4`, `v1.4.0` or `latest` | Refused, the same way. |
 
@@ -100,15 +100,15 @@ A refused adapter stops the whole scan rather than failing one repo, because eve
 The messages:
 
 ```text
-The swiftui adapter was written for contract 2.1.0, and this version of the scanner implements contract 1.9.0. Their major versions differ, so its results can't be trusted. Upgrade the scanner, or use a version of the adapter written for contract 1.x.
+The swiftui adapter was written for contract 2.1.0, and this version of the scanner implements contract 1.10.0. Their major versions differ, so its results can't be trusted. Upgrade the scanner, or use a version of the adapter written for contract 1.x.
 ```
 
 ```text
-The test adapter's contract version, "latest", isn't a version like 1.9.0, so it can't be checked. This version of the scanner implements contract 1.9.0.
+The test adapter's contract version, "latest", isn't a version like 1.10.0, so it can't be checked. This version of the scanner implements contract 1.10.0.
 ```
 
 ```text
-Warning: The test adapter was written for contract 1.99.0, newer than this version of the scanner's 1.9.0. It runs, and fields this version doesn't know are kept as they are. Upgrade the scanner to check them.
+Warning: The test adapter was written for contract 1.99.0, newer than this version of the scanner's 1.10.0. It runs, and fields this version doesn't know are kept as they are. Upgrade the scanner to check them.
 ```
 
 ## Adapters in a separate process
@@ -146,7 +146,7 @@ send it the request, the facts, one call and `done`:
 
 ```bash
 printf '%s\n' \
-  '{"type":"request","contractVersion":"1.9.0","context":{"root":".","entry":"react","adapter":"react","platform":"react","packages":["@failte/ds-react"],"options":{}}}' \
+  '{"type":"request","contractVersion":"1.10.0","context":{"root":".","entry":"react","adapter":"react","platform":"react","packages":["@failte/ds-react"],"options":{}}}' \
   '{"type":"facts","facts":[]}' \
   '{"type":"scanFile","id":1,"file":{"path":"src/A.tsx","absolutePath":"src/A.tsx"}}' \
   '{"type":"done"}' \
@@ -154,7 +154,7 @@ printf '%s\n' \
 ```
 
 ```text
-{"type":"hello","name":"react","version":"0.0.0","contractVersion":"1.9.0","platform":"react","extensions":[".js",".jsx",".mjs",".cjs",".ts",".tsx",".mts",".cts"],"collect":false}
+{"type":"hello","name":"react","version":"0.0.0","contractVersion":"1.10.0","platform":"react","extensions":[".js",".jsx",".mjs",".cjs",".ts",".tsx",".mts",".cts"],"collect":false}
 {"type":"scanned","id":1,"instances":[{"component":"Button","entry":"react","adapter":"react","platform":"react","source":"ds","file":"src/A.tsx","line":3,"column":24,"syntax":"jsx","props":{"variant":"solid"}}],"diagnostics":[]}
 ```
 
@@ -166,13 +166,13 @@ Nothing but protocol messages goes to stdout. Errors go to stderr.
 
 ```json
 {
-  "contractVersion": "1.9.0",
+  "contractVersion": "1.10.0",
   "adapters": [
     {
       "name": "react",
       "platform": "react",
       "version": "0.0.0",
-      "contractVersion": "1.9.0",
+      "contractVersion": "1.10.0",
       "builtIn": true,
       "accepted": true
     }
@@ -214,8 +214,8 @@ hydrometer adapters --json | jq -r '.adapters[] | select(.accepted) | .platform'
 **Watch a built-in adapter's messages during a scan.** This session was recorded by putting a small relay, which logs every line in both directions, between the core and `adapter-host`. Here is the Vue adapter scanning a `.vue` file that imports `FailteCard` from a barrel; `collect` runs on both files first, and the adapter asks the resolver twice while it reads `App.vue`:
 
 ```text
-adapter: {"type":"hello","name":"vue","version":"0.0.0","contractVersion":"1.9.0","platform":"vue","extensions":[".js",".jsx",".mjs",".cjs",".ts",".tsx",".mts",".cts",".vue"],"collect":true}
-core:    {"type":"request","contractVersion":"1.9.0","context":{"root":"/repo","entry":"vue","adapter":"vue","platform":"vue","packages":["@failte/ds-vue"],"options":{},"catalogNames":[],"customElements":[]}}
+adapter: {"type":"hello","name":"vue","version":"0.0.0","contractVersion":"1.10.0","platform":"vue","extensions":[".js",".jsx",".mjs",".cjs",".ts",".tsx",".mts",".cts",".vue"],"collect":true}
+core:    {"type":"request","contractVersion":"1.10.0","context":{"root":"/repo","entry":"vue","adapter":"vue","platform":"vue","packages":["@failte/ds-vue"],"options":{},"catalogNames":[],"customElements":[]}}
 core:    {"type":"collect","id":1,"file":{"path":"src/App.vue","absolutePath":"/repo/src/App.vue"}}
 adapter: {"type":"collected","id":1,"facts":[]}
 core:    {"type":"collect","id":2,"file":{"path":"src/ui/index.ts","absolutePath":"/repo/src/ui/index.ts"}}
@@ -234,9 +234,9 @@ core:    {"type":"done"}
 
 ## Troubleshooting
 
-**`The <adapter> adapter was written for contract 2.1.0, and this version of the scanner implements contract 1.9.0. Their major versions differ, ...`** The adapter and the core disagree on what an event is. Use a version of the adapter written for the core's major version, or upgrade Hydrometer when the adapter is newer. Nothing was scanned.
+**`The <adapter> adapter was written for contract 2.1.0, and this version of the scanner implements contract 1.10.0. Their major versions differ, ...`** The adapter and the core disagree on what an event is. Use a version of the adapter written for the core's major version, or upgrade Hydrometer when the adapter is newer. Nothing was scanned.
 
-**`The <adapter> adapter's contract version, "...", isn't a version like 1.9.0, so it can't be checked.`** The adapter's `contractVersion` must be a full semver version, `MAJOR.MINOR.PATCH`, without a leading `v`.
+**`The <adapter> adapter's contract version, "...", isn't a version like 1.10.0, so it can't be checked.`** The adapter's `contractVersion` must be a full semver version, `MAJOR.MINOR.PATCH`, without a leading `v`.
 
 **`The <adapter> adapter sent an invalid hello, so it can't be run: must have extensions.`** The adapter's first message is missing a field, or has one of the wrong type; the text after the colon says which. See [the protocol](contract.md#the-out-of-process-protocol) for what `hello` holds. Nothing was scanned.
 
