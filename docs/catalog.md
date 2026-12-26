@@ -251,6 +251,8 @@ A React or React Native component's name is in PascalCase with at least one lowe
 | An object, array, string or number | Not a component |
 | Any other call, any other type, or an export that can't be followed | Unclear |
 
+These types count however they're written: `FC<Props>`, `React.FC<Props>`, or `import("react").FC<Props>`, as `tsc` writes a type the source never imported. A variable typed `typeof Button` or `typeof import("./Button").Button` is grouped as that export is.
+
 **Subcomponents.** A component's PascalCase parts are its subcomponents, and are listed as `Modal.Header`:
 
 - `Object.assign(ModalRoot, { Header: ModalHeader, Body: ModalBody })` in source.

@@ -174,6 +174,19 @@ export class ModuleReader {
     return unknown(`${namespace} is not a namespace import`);
   }
 
+  /**
+   * Finds what an import type refers to: `import("./Button").DsButton`, as declarations write a
+   * name from a file the source didn't import. Only relative imports are followed.
+   */
+  resolveImportType(file: TS.SourceFile, node: TS.ImportTypeNode): Target {
+    const ts = typescript();
+    const { argument, qualifier } = node;
+    if (!ts.isLiteralTypeNode(argument) || !ts.isStringLiteral(argument.literal)) return unknown('its import names no module');
+    const specifier = argument.literal.text;
+    if (!qualifier || !ts.isIdentifier(qualifier)) return unknown(`it names no single export of ${specifier}`);
+    return this.resolveFrom(file.fileName, specifier, qualifier.text, new Set()).target;
+  }
+
   /** Finds what a name refers to at the top level of a file: a declaration, or an import. */
   resolveLocal(file: TS.SourceFile, name: string, visiting: Set<string> = new Set()): { typeOnly: boolean; target: Target } {
     const ts = typescript();

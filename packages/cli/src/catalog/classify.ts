@@ -165,14 +165,15 @@ function reactType(type: TS.TypeNode, file: TS.SourceFile, reader: ModuleReader,
     if (base?.kind !== 'component') return base ?? { kind: 'unsure', reason: 'its type has no component part' };
     return { kind: 'component', name: '', subcomponents };
   }
-  if (ts.isTypeReferenceNode(type)) {
-    const name = lastName(type.typeName);
-    if (name && REACT_COMPONENT_TYPES.has(name)) return component;
-    if (name === 'Context' || name === 'Provider' || name === 'Consumer') return SKIP;
-    return { kind: 'unsure', reason: `its type is ${type.getText()}` };
-  }
+  if (ts.isTypeReferenceNode(type)) return reactTypeName(lastName(type.typeName), type);
   if (ts.isTypeQueryNode(type) && ts.isIdentifier(type.exprName)) {
     return reactTarget(reader.resolveLocal(file, type.exprName.text).target, reader, depth + 1);
+  }
+  if (ts.isImportTypeNode(type)) {
+    // Declarations name a type the source didn't import as an import type:
+    // import("react").ForwardRefExoticComponent<…>, or typeof import("./Button").Button.
+    if (type.isTypeOf) return reactTarget(reader.resolveImportType(file, type), reader, depth + 1);
+    return reactTypeName(type.qualifier && lastName(type.qualifier), type);
   }
   if (ts.isFunctionTypeNode(type) || ts.isConstructorTypeNode(type)) {
     return REACT_RENDER_TYPES.test(type.type.getText()) ? component : SKIP;
@@ -183,6 +184,13 @@ function reactType(type: TS.TypeNode, file: TS.SourceFile, reader: ModuleReader,
     if (call?.type && REACT_RENDER_TYPES.test(call.type.getText())) return component;
     return SKIP;
   }
+  return { kind: 'unsure', reason: `its type is ${type.getText()}` };
+}
+
+/** A type named `FC<…>`, `React.FC<…>` or `import("react").FC<…>`: the name decides. */
+function reactTypeName(name: string | undefined, type: TS.TypeNode): Verdict {
+  if (name && REACT_COMPONENT_TYPES.has(name)) return { kind: 'component', name: '' };
+  if (name === 'Context' || name === 'Provider' || name === 'Consumer') return SKIP;
   return { kind: 'unsure', reason: `its type is ${type.getText()}` };
 }
 
