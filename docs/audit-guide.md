@@ -64,7 +64,7 @@ Detected 2 platforms:
 
 Found 34 design tokens in node_modules/@failte/tokens/tokens.json, to measure token coverage. Code that imports them from @failte/tokens uses them too.
 
-Drafted ds-components.json with 9 components.
+Drafted ds-components.json with 10 components.
 
 Wrote ds-scanner.config.json and ds-components.json. Review both, then run: hydrometer scan web-react
 ```
@@ -132,6 +132,12 @@ $ cat web-react/ds-components.json
       }
     },
     {
+      "canonical": "CloseIcon",
+      "platforms": {
+        "react": "CloseIcon"
+      }
+    },
+    {
       "canonical": "Badge",
       "platforms": {
         "web-components": "failte-badge"
@@ -165,7 +171,7 @@ $ hydrometer scan web-react --out results/web-react
 Scanning 1 repo into results/web-react.
 
 web-react: 23 files, 1 ignored (react 23, web-components 23)
-  react: 20 instances (19 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)
+  react: 21 instances (20 ds, 1 unresolved, 1 recovered; 1 file with syntax errors)
   web-components: 2 instances (2 ds; 1 file with syntax errors)
   1 file has syntax errors; see diagnostics.jsonl.
   Token coverage 21.4% (color 46.2%, spacing 7.1%, type 0.0%, radius 50.0%, shadow 0.0%); 33 hardcoded values, 4 unresolved; see values.jsonl.
@@ -177,7 +183,7 @@ Scanned 1 repo. Results are in results/web-react.
 Read it from the top:
 
 - **`web-react: 23 files, 1 ignored ...`** The files read, and those left out, such as tests. Each platform's count is in brackets. A platform with `0` files usually means its `paths` match nothing.
-- **`react: 20 instances (19 ds, 1 unresolved, 1 recovered; ...)`** The design system's components used on the React platform, and the unresolved ones, whose component can't be known without running the code. These are the numbers the report is built on.
+- **`react: 21 instances (20 ds, 1 unresolved, 1 recovered; ...)`** The design system's components used on the React platform, and the unresolved ones, whose component can't be known without running the code. These are the numbers the report is built on.
 - **`1 file has syntax errors`** Hydrometer still read that file and counted its components, marked `recovered`. See [What to tell the client](#what-to-tell-the-client).
 - **`Token coverage 21.4% ...`** How much of the repo's styling uses the design system's tokens rather than hardcoded values. See [Measure token coverage](tokens.md).
 - **`Has uncommitted changes`** `init`'s two files aren't committed, so the results can't be traced to the commit exactly. Commit them, or tell the client the results are of their code plus the config.

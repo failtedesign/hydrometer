@@ -65,7 +65,7 @@ Every field of an instance is described in [the adapter contract](contract.md#in
 | A JSX tag of a component, `<Button>` or `<Button />` | `jsx` | [`App.tsx:19`](../samples/apps/web-react/src/App.tsx#L19) |
 | A `createElement(Button, …)` call, with `createElement` imported from `react` | `createElement` | [`Dynamic.tsx:7`](../samples/apps/web-react/src/pages/Dynamic.tsx#L7) |
 | A `React.createElement(Button, …)` call | `createElement` | [`Dynamic.tsx:12`](../samples/apps/web-react/src/pages/Dynamic.tsx#L12) |
-| A tag with a dot, even when it's lowercase, as React treats it: `<motion.div>` from framer-motion is the third-party component `motion.div` | `jsx` | [`Pay.tsx:18`](../samples/apps/web-react/src/pages/Pay.tsx#L18) |
+| A tag with a dot, even when it's lowercase, as React treats it: `<motion.div>` from framer-motion is the third-party component `motion.div` | `jsx` | [`Pay.tsx:20`](../samples/apps/web-react/src/pages/Pay.tsx#L20) |
 
 **Not counted:**
 

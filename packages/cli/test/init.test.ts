@@ -335,7 +335,7 @@ describe('choosing directives', () => {
     expect(tooltip(catalog)).toEqual({ angular: '[ftngTooltip]', 'web-components': 'failte-tooltip' });
     expect(catalog.components.find((c: { canonical: string }) => c.canonical === 'Track')).toEqual({ canonical: 'Track', platforms: { angular: '[ftngTrack]' } });
     expect(catalog.ignored).toBeUndefined();
-    expect(io.out()).toContain('Drafted ds-components.json with 15 components, 2 of them directives.');
+    expect(io.out()).toContain('Drafted ds-components.json with 16 components, 2 of them directives.');
   });
 
   it('counts none and ignores them all on an empty answer', async () => {

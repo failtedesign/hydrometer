@@ -7,7 +7,7 @@ import type { PackageInfo } from '../init/packages.js';
 import type { Platform } from '../platforms.js';
 import { classify } from './classify.js';
 import { moduleExports } from './ngmodule.js';
-import { typesEntry } from './entry.js';
+import { subpathTypes } from './entry.js';
 import { manifestTags } from './manifest.js';
 import { ModuleReader, type Target } from './exports.js';
 import { barePascalNames, bareTagNames, kebabToPascal, type BareNames } from './names.js';
@@ -96,6 +96,8 @@ interface Found {
   subcomponents?: string[];
   /** Where it and its subcomponents are declared, when that's known. */
   where?: ComponentToRead[];
+  /** The package subpath it was found in: `.`, or one such as `./icons`. Its prefix is found with the others there. */
+  subpath?: string;
 }
 
 /**
@@ -116,7 +118,7 @@ export function draftCatalog(root: string, sources: CatalogSource[], options: Dr
       notInstalled.push(pkg.name);
       continue;
     }
-    const all = readSource(root, pkg, reader, notes);
+    const all = readSource(root, pkg, reader, notes, options);
     const found = all.filter((c) => !c.directive);
     if (all.length === 0) continue;
     read.push({
@@ -130,11 +132,7 @@ export function draftCatalog(root: string, sources: CatalogSource[], options: Dr
     // Directives share the components' prefix, so they're named along with them.
     const keyOf = (c: Found) => (pkg.adapter === 'angular' ? tagLikeName(c.selector ?? c.name) : c.name);
     const named = all.filter((c) => c.directive);
-    const names = [...found, ...named].map(keyOf);
-    const { bare, note }: BareNames = TAG_PLATFORMS.has(pkg.adapter)
-      ? bareTagNames(pkg.name, names)
-      : barePascalNames(pkg.name, names);
-    if (note) notes.push(note);
+    const bare = bareNamesBySubpath(pkg, [...found, ...named], keyOf, notes);
     for (const d of named) {
       directives.push({
         entry: pkg.entry,
@@ -194,19 +192,66 @@ export function draftCatalog(root: string, sources: CatalogSource[], options: Dr
   return { catalog: { description: CATALOG_DESCRIPTION, components }, notes, read, directives };
 }
 
-function readSource(root: string, pkg: CatalogSource, reader: ModuleReader, notes: string[]): Found[] {
+/**
+ * Canonical names for a source's components, keyed by `keyOf`. Each subpath's prefix is found on
+ * its own, since a package's icons often have none while its components do: `DsButton` in `.`
+ * and `CloseIcon` in `./icons`. A subpath whose names all start with the main entry's prefix has
+ * it removed too.
+ */
+function bareNamesBySubpath(pkg: CatalogSource, all: Found[], keyOf: (c: Found) => string, notes: string[]): Map<string, string> {
+  const groups = new Map<string, string[]>();
+  for (const c of all) {
+    const subpath = c.subpath ?? '.';
+    groups.set(subpath, [...(groups.get(subpath) ?? []), keyOf(c)]);
+  }
+  const bare = new Map<string, string>();
+  let mainPrefix: string | undefined;
+  // `.` first, so its prefix is known when the other subpaths are named.
+  const order = [...groups.keys()].sort((a, b) => (a === '.' ? -1 : b === '.' ? 1 : 0));
+  for (const subpath of order) {
+    const name = subpath === '.' ? pkg.name : `${pkg.name}${subpath.slice(1)}`;
+    const names = groups.get(subpath)!;
+    const result: BareNames = TAG_PLATFORMS.has(pkg.adapter)
+      ? bareTagNames(name, names, mainPrefix)
+      : barePascalNames(name, names, mainPrefix);
+    if (subpath === '.') mainPrefix = result.prefix;
+    if (result.note) notes.push(result.note);
+    for (const [key, value] of result.bare) bare.set(key, value);
+  }
+  return bare;
+}
+
+function readSource(root: string, pkg: CatalogSource, reader: ModuleReader, notes: string[], options: DraftOptions): Found[] {
   let found: Found[] | undefined;
   if (pkg.manifest) found = readManifestFile(pkg.manifest, pkg.name, notes);
   else if (pkg.adapter === 'web-components') found = readManifest(root, pkg.name, pkg.info!, notes);
-  else found = readTypes(root, pkg, pkg.info!, reader, notes);
+  else found = readTypes(root, pkg, pkg.info!, reader, notes, options);
   if (found && found.length === 0) notes.push(`Found no components in ${pkg.name}.`);
   return found ?? [];
 }
 
 /** Components from type declarations. Undefined when there are none to read; a note says why. */
-function readTypes(root: string, pkg: CatalogSource, info: PackageInfo, reader: ModuleReader, notes: string[]): Found[] | undefined {
-  const entry = typesEntry(root, info);
-  if (!entry) {
+function readTypes(
+  root: string,
+  pkg: CatalogSource,
+  info: PackageInfo,
+  reader: ModuleReader,
+  notes: string[],
+  options: DraftOptions,
+): Found[] | undefined {
+  const subpaths = subpathTypes(root, info);
+  const readable = subpaths.flatMap((s) => ('path' in s ? [{ subpath: s.subpath, path: s.path }] : []));
+  for (const s of subpaths) {
+    if (!('missing' in s)) continue;
+    const name = `${pkg.name}${s.subpath.slice(1)}`;
+    const what = s.missing.includes('*') ? `no file matches its types, ${s.missing}` : `its types file, ${s.missing}, doesn't exist`;
+    notes.push(
+      `${name}: ${what}, so its components are not in ${CATALOG_FILE}. ` +
+        `If the package isn't built, build it and run ${options.rerun}.`,
+    );
+  }
+  if (readable.length === 0) {
+    if (subpaths.length > 0) return undefined;
     notes.push(
       `${pkg.name} has no type declarations (no "types", "typings" or "exports" types, and no index.d.ts), ` +
         `so its components are not in ${CATALOG_FILE}. Add them by hand.`,
@@ -216,6 +261,15 @@ function readTypes(root: string, pkg: CatalogSource, info: PackageInfo, reader: 
 
   const found: Found[] = [];
   const unsure: string[] = [];
+  for (const { subpath, path } of readable) readSubpath(pkg, subpath, path, reader, found, unsure);
+  if (unsure.length > 0) {
+    notes.push(`Not in ${CATALOG_FILE}; add any of these ${pkg.name} exports that are components: ${unsure.join(', ')}.`);
+  }
+  return found;
+}
+
+/** Adds the components one subpath's types export to `found`, skipping names already there. */
+function readSubpath(pkg: CatalogSource, subpath: string, entry: string, reader: ModuleReader, found: Found[], unsure: string[]): void {
   const direct = reader.exportsOf(entry);
   // An Angular NgModule's exports can be used by any app that imports it, so they're read too.
   const viaModules = pkg.adapter === 'angular' ? direct.flatMap((e) => (e.typeOnly ? [] : (moduleExports(e.target, reader) ?? []))) : [];
@@ -227,7 +281,7 @@ function readTypes(root: string, pkg: CatalogSource, info: PackageInfo, reader: 
     if (verdict.kind === 'directive') {
       if (found.some((c) => c.name === verdict.name)) continue;
       const where = declaredAt(reader, verdict.name, exported.target, []);
-      found.push({ name: verdict.name, selector: verdict.selector, directive: { className: verdict.className }, where });
+      found.push({ name: verdict.name, selector: verdict.selector, directive: { className: verdict.className }, where, subpath });
     } else if (verdict.kind === 'component') {
       if (found.some((c) => c.name === verdict.name)) continue; // Two exports of one Angular selector.
       const where = declaredAt(reader, verdict.name, exported.target, verdict.subcomponents ?? []);
@@ -236,15 +290,13 @@ function readTypes(root: string, pkg: CatalogSource, info: PackageInfo, reader: 
         ...(verdict.selector && { selector: verdict.selector }),
         ...(verdict.subcomponents?.length && { subcomponents: verdict.subcomponents }),
         where,
+        subpath,
       });
     } else if (verdict.kind === 'unsure') {
-      unsure.push(`${exported.name} (${verdict.reason})`);
+      const note = `${exported.name} (${verdict.reason})`;
+      if (!unsure.includes(note)) unsure.push(note);
     }
   }
-  if (unsure.length > 0) {
-    notes.push(`Not in ${CATALOG_FILE}; add any of these ${pkg.name} exports that are components: ${unsure.join(', ')}.`);
-  }
-  return found;
 }
 
 /** Tags from the package's Custom Elements Manifest. Undefined when there is none to read. */
