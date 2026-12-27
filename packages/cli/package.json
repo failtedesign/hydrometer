@@ -1,6 +1,6 @@
 {
   "name": "hydrometer",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Measures design system usage across React, React Native, Vue, Angular and Web Components.",
   "license": "MIT",
   "repository": {
