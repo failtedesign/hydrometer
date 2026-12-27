@@ -204,6 +204,12 @@ An entry with design system packages and no Angular names in the catalog gets on
 ds-components.json has no Angular names for platforms.angular, so its design system tags are matched by Angular's naming convention and marked guessed. Draft the catalog with init --catalog-only, or add each component's selector under "angular".
 ```
 
+When there's no `ds-components.json` at all, the warning says so instead. That happens when `init` ran before the design system packages were installed, since it drafts the catalog from them:
+
+```text
+There's no ds-components.json, so the design system tags in platforms.angular are matched by Angular's naming convention and marked guessed. Install the design system packages and draft it with init --catalog-only, or write one with each component's selector under "angular".
+```
+
 The convention can be wrong in these ways:
 
 - **A class that doesn't follow the convention.** `export class Button` with `selector: 'ds-btn'` gives the tag `button`, which matches nothing. `<ds-btn>` is `unresolved`.

@@ -5,6 +5,7 @@ import { DIAGNOSTICS_FILE, INSTANCES_FILE, SNAPSHOT_FILE, SUMMARY_FILE, type Sna
 import { UsageError } from '../errors.js';
 import type { StyleValue } from '../tokens/measure.js';
 import { VALUES_FILE } from '../tokens/repo.js';
+import { shownPath } from '../shown-path.js';
 
 /** A line of instances.jsonl. */
 export type InstanceLine = Instance & { repo: string; commit: string | null };
@@ -41,12 +42,12 @@ export function loadResults(dir: string, shown: string): Results {
   if (!existsSync(summaryPath)) {
     throw new UsageError(`${shown} has no ${SUMMARY_FILE}, so it doesn't hold a scan's results. Run scan with --out ${shown} first.`);
   }
-  const summary = readJson<SummaryFile>(summaryPath, `${shown}/${SUMMARY_FILE}`);
+  const summary = readJson<SummaryFile>(summaryPath, shownPath(shown, [SUMMARY_FILE]));
   const repos: RepoData[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
     const path = join(dir, entry.name, SNAPSHOT_FILE);
     if (!entry.isDirectory() || !existsSync(path)) continue;
-    const snapshot = readJson<Snapshot>(path, `${shown}/${entry.name}/${SNAPSHOT_FILE}`);
+    const snapshot = readJson<Snapshot>(path, shownPath(shown, [entry.name, SNAPSHOT_FILE]));
     if (snapshot.scannedAt !== summary.scannedAt) continue;
     repos.push({
       snapshot,
