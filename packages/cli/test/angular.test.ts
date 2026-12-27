@@ -409,7 +409,7 @@ describe('files with problems', () => {
 describe('the catalog', () => {
   it('warns and goes on when the catalog is not valid JSON', async () => {
     const result = await scanFiles(tmp, { 'ds-components.json': '{ not json', 'src/a.component.ts': inline('', '    <ftng-card />') }, CONFIG);
-    expect(result.diagnostics.map((d) => d.message)).toContainEqual(expect.stringMatching(/\/ds-components\.json isn't valid JSON \(.*\), so it isn't used\.$/));
+    expect(result.diagnostics.map((d) => d.message)).toContainEqual(expect.stringMatching(/[\\/]ds-components\.json isn't valid JSON \(.*\), so it isn't used\.$/));
     expect(result.instances.map((i) => i.source)).toEqual(['unresolved']);
   });
 
