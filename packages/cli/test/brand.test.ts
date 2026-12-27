@@ -263,6 +263,7 @@ describe('replacing the brand in text', () => {
     ['an anchor', `(init.md#set-up-a-repo-with-${FIRST}-init)`, '(init.md#set-up-a-repo-with-gauge-init)'],
     ['a command that ends a sentence', `Former commands: ${FIRST}, ${SECOND}. Then`, 'Former commands: gauge, gg. Then'],
     ['words that only contain a command', `${FIRST}s, ${SECOND}x, ${SECOND}.js`, `${FIRST}s, ${SECOND}x, ${SECOND}.js`],
+    ['a command with its Windows launcher', `Run ${FIRST}.cmd, not ${FIRST}.ps1.`, 'Run gauge.cmd, not gauge.ps1.'],
   ])('replaces %s', (_name, before, after) => {
     expect(replaceBrand(before, old, next).text).toBe(after);
   });

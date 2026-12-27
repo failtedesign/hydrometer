@@ -1,7 +1,7 @@
 import { existsSync, statSync } from 'node:fs';
 import type { Diagnostic, Instance, Source } from 'ds-scanner-contract';
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
-import { basename, dirname, join, posix, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { command } from '../brand.js';
 import { loadCatalogNames } from '../catalog/load.js';
 import { ConfigError, fixHint, loadConfig, type LoadedConfig, type ScanConfig } from '../config/config.js';
@@ -22,6 +22,7 @@ import { readVersions, type InstalledVersion } from '../versions/versions.js';
 import { repoTokens, summarizeTokens, tokenLine, VALUES_FILE, type RepoTokens, type SummaryTokens } from '../tokens/repo.js';
 import type { StyleValue, TokenCoverage } from '../tokens/measure.js';
 import { RESULTS_SCHEMA_VERSION, VERSION } from '../version.js';
+import { shownPath } from '../shown-path.js';
 
 export const DEFAULT_OUT = 'scan-results';
 export const SNAPSHOT_FILE = 'snapshot.json';
@@ -349,7 +350,7 @@ async function scanOne(
     if (shared) {
       loaded = shared;
     } else {
-      const shownAs = input.kind === 'git' ? CONFIG_FILE : posix.join(input.arg, CONFIG_FILE);
+      const shownAs = input.kind === 'git' ? CONFIG_FILE : shownPath(input.arg, [CONFIG_FILE]);
       if (!existsSync(join(root, CONFIG_FILE))) {
         throw new Error(`${shownInput} has no ${CONFIG_FILE}. Pass --config <file>, or run init in the repo.`);
       }
@@ -401,7 +402,7 @@ async function scanOne(
       : { path: root, shown: input.kind === 'git' ? '.' : input.arg };
     const catalog = loadCatalogNames(configDir.path, configDir.shown);
     if (catalog.warning) diagnostics.push({ level: 'warning', message: catalog.warning });
-    counted = await countInstances(root, config, files, listed.files, catalog.names, deps.openAdapter, catalog.byEntry);
+    counted = await countInstances(root, config, files, listed.files, catalog.names, deps.openAdapter, catalog.byEntry, catalog.missing === true);
     result.instances = Object.fromEntries(Object.entries(counted.bySource).map(([entry, bySource]) => [entry, pickSources(bySource)]));
     // In config order, as instances are.
     const components = componentCounts(counted.instances);

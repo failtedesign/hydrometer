@@ -144,7 +144,7 @@ describe('scanning with two entries for one adapter', () => {
     await writeFiles(repo, { [CONFIG_FILE]: { ...TWO_REACT, ownership: {} }, 'apps/new/App.tsx': '' });
     const io = fakeIo();
     expect(await runScan([repo, '--out', join(tmp, 'out')], io)).toBe(0);
-    expect(io.out()).toContain(`  Warning: ${join(tmp, 'repo')}/ds-scanner.config.json:1:180: has an unknown key "ownership", which is ignored.`);
+    expect(io.out()).toContain(`  Warning: ${join(tmp, 'repo', 'ds-scanner.config.json')}:1:180: has an unknown key "ownership", which is ignored.`);
   });
 });
 

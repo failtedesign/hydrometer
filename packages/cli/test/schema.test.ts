@@ -225,15 +225,15 @@ describe('scan and init with unknown keys', () => {
     const io = fakeIo();
     expect(await main(['scan', repo, '--out', join(tmp, 'out')], io)).toBe(0);
     expect(io.out()).toContain(
-      `  Warning: ${repo}/${CONFIG_FILE}:7:7: platforms.react has an unknown key "pahts", which is ignored. Did you mean "paths"?\n` +
+      `  Warning: ${join(repo, CONFIG_FILE)}:7:7: platforms.react has an unknown key "pahts", which is ignored. Did you mean "paths"?\n` +
         `  Warning: Not in a git repo, so the commit is unknown.\n` +
-        `  To use the suggestion, run: ${command} config ${repo}/${CONFIG_FILE} --fix\n`,
+        `  To use the suggestion, run: ${command} config ${join(repo, CONFIG_FILE)} --fix\n`,
     );
 
     const strict = fakeIo();
     expect(await main(['scan', repo, '--out', join(tmp, 'out'), '--strict'], strict)).toBe(2);
-    expect(strict.err()).toContain(`repo: failed. ${repo}/${CONFIG_FILE}:7:7: platforms.react has an unknown key "pahts". Did you mean "paths"?\n`);
-    expect(strict.err()).toContain(`  To use the suggestion, run: ${command} config ${repo}/${CONFIG_FILE} --fix\n`);
+    expect(strict.err()).toContain(`repo: failed. ${join(repo, CONFIG_FILE)}:7:7: platforms.react has an unknown key "pahts". Did you mean "paths"?\n`);
+    expect(strict.err()).toContain(`  To use the suggestion, run: ${command} config ${join(repo, CONFIG_FILE)} --fix\n`);
   });
 
   it('scan prints a shared config hint', async () => {
@@ -258,7 +258,7 @@ describe('scan and init with unknown keys', () => {
     const io = fakeIo();
     expect(await main(['init', '--dir', tmp, '--catalog-only', '--strict'], io)).toBe(1);
     expect(io.err()).toContain(`${CONFIG_FILE}:7:7: platforms.react has an unknown key "pahts". Did you mean "paths"?`);
-    expect(io.err()).toContain(`To use the suggestion, run: ${command} config ${tmp}/${CONFIG_FILE} --fix`);
+    expect(io.err()).toContain(`To use the suggestion, run: ${command} config ${join(tmp, CONFIG_FILE)} --fix`);
 
     const plain = fakeIo();
     expect(await main(['init', '--dir', tmp, '--strict'], plain)).toBe(1);
@@ -279,8 +279,8 @@ describe('config', () => {
     await writeFile(file, pretty(TYPOS));
     const io = fakeIo();
     expect(await main(['config', tmp], io)).toBe(1);
-    expect(io.err()).toContain(`${tmp}/${CONFIG_FILE}:3:5: platforms.reactt needs an "adapter"`);
-    expect(io.err()).toContain(`To use the suggestions, run: ${command} config ${tmp}/${CONFIG_FILE} --fix`);
+    expect(io.err()).toContain(`${join(tmp, CONFIG_FILE)}:3:5: platforms.reactt needs an "adapter"`);
+    expect(io.err()).toContain(`To use the suggestions, run: ${command} config ${join(tmp, CONFIG_FILE)} --fix`);
     expect(await readFile(file, 'utf8')).toBe(pretty(TYPOS));
   });
 
@@ -325,7 +325,7 @@ describe('config', () => {
     await writeFile(join(tmp, CONFIG_FILE), pretty(VALID));
     const io = fakeIo();
     expect(await main(['config', tmp], io)).toBe(0);
-    expect(io.out()).toBe(`${tmp}/${CONFIG_FILE} can be used.\n`);
+    expect(io.out()).toBe(`${join(tmp, CONFIG_FILE)} can be used.\n`);
 
     const missing = fakeIo();
     expect(await main(['config', join(tmp, 'nope.json')], missing)).toBe(1);

@@ -10,6 +10,7 @@ import { when } from '../report/html.js';
 import { loadResults } from '../report/load.js';
 import { renderRepoReport, renderScanReport, type Siblings } from '../report/render.js';
 import { REPORTS_DIR, type Snapshot } from './scan.js';
+import { shownPath } from '../shown-path.js';
 
 export function reportHelp(): string {
   return `Usage: ${command} report <results-folder> [options]
@@ -84,7 +85,7 @@ export async function runReport(args: string[], io: Io, deps: ReportDeps = { now
   if (existsSync(join(reportsDir, next.scan))) {
     if (!options.force) {
       const existing = [next.scan, ...results.repos.map((r) => next.repo(r.snapshot.name))].filter((f) => existsSync(join(reportsDir, f)));
-      io.stdout.write(`The scan of ${scanTime} already has reports, so nothing was written:\n${existing.map((f) => `  ${shown}/${f}\n`).join('')}Pass --force to write new ones beside them.\n`);
+      io.stdout.write(`The scan of ${scanTime} already has reports, so nothing was written:\n${existing.map((f) => `  ${shownPath(shown, [f])}\n`).join('')}Pass --force to write new ones beside them.\n`);
       return 0;
     }
     let n = 2;
@@ -105,7 +106,7 @@ export async function runReport(args: string[], io: Io, deps: ReportDeps = { now
   const after = (await run.written?.({ results, files, reportsDir, shown, writtenAt }))?.lines ?? [];
 
   io.stdout.write(`Wrote ${files.length} report${files.length === 1 ? '' : 's'} of the scan of ${scanTime}:\n`);
-  for (const { file, html } of files) io.stdout.write(`  ${shown}/${file} (${size(Buffer.byteLength(html))})\n`);
+  for (const { file, html } of files) io.stdout.write(`  ${shownPath(shown, [file])} (${size(Buffer.byteLength(html))})\n`);
   for (const line of after) io.stdout.write(`${line}\n`);
   return 0;
 }

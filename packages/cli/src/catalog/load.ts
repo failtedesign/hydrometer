@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { CATALOG_FILE } from '../constants.js';
 import type { CatalogComponentInfo } from 'ds-scanner-contract';
 import { componentName } from './selector.js';
+import { shownPath } from '../shown-path.js';
 
 /**
  * The names a catalog gives each config entry's components, keyed by entry name, as written: an
@@ -42,7 +43,7 @@ export interface LoadedCatalog {
 export function loadCatalogNames(dir: string, shownDir: string): LoadedCatalog {
   const path = join(dir, CATALOG_FILE);
   if (!existsSync(path)) return { names: {}, components: [], byEntry: {}, missing: true };
-  const shown = shownDir === '.' || shownDir === '' ? CATALOG_FILE : `${shownDir.replace(/\/$/, '')}/${CATALOG_FILE}`;
+  const shown = shownPath(shownDir, [CATALOG_FILE]);
   let catalog: unknown;
   try {
     catalog = JSON.parse(readFileSync(path, 'utf8'));
