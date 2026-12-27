@@ -140,8 +140,10 @@ import { NgxSpinnerComponent } from 'ngx-spinner';`,
   it('warns once when an entry with design system packages has no Angular names in the catalog', async () => {
     const files = { 'src/a.component.ts': inline(`import { FtngCardComponent } from '${DS}';`, '    <ftng-card />') };
     const warning = `ds-components.json has no Angular names for platforms.angular, so its design system tags are matched by Angular's naming convention and marked guessed. Draft the catalog with init --catalog-only, or add each component's selector under "angular".`;
+    const noCatalog = `There's no ds-components.json, so the design system tags in platforms.angular are matched by Angular's naming convention and marked guessed. Install the design system packages and draft it with init --catalog-only, or write one with each component's selector under "angular".`;
     const without = await scanFiles(tmp, files, CONFIG);
-    expect(without.diagnostics.filter((d) => d.message === warning)).toHaveLength(1);
+    expect(without.diagnostics.filter((d) => d.message === noCatalog)).toHaveLength(1);
+    expect(without.diagnostics.map((d) => d.message)).not.toContain(warning);
     expect(without.repo.notCounted.angular.guessedInstances).toBe(1);
     expect(without.out).toContain('angular: 1 instance (1 ds, 1 guessed)\n');
 
@@ -149,6 +151,7 @@ import { NgxSpinnerComponent } from 'ngx-spinner';`,
     await rm(join(tmp, 'repo'), { recursive: true, force: true });
     const reactNames = await scanFiles(tmp, { ...files, 'ds-components.json': reactOnly }, CONFIG);
     expect(reactNames.diagnostics.filter((d) => d.message === warning)).toHaveLength(1);
+    expect(reactNames.diagnostics.map((d) => d.message)).not.toContain(noCatalog);
 
     for (const [catalog, config] of [
       [{ components: [{ canonical: 'Card', platforms: { angular: 'ftng-card' } }] }, CONFIG],
@@ -157,6 +160,7 @@ import { NgxSpinnerComponent } from 'ngx-spinner';`,
       await rm(join(tmp, 'repo'), { recursive: true, force: true });
       const quiet = await scanFiles(tmp, { ...files, 'ds-components.json': catalog }, config);
       expect(quiet.diagnostics.map((d) => d.message)).not.toContain(warning);
+      expect(quiet.diagnostics.map((d) => d.message)).not.toContain(noCatalog);
     }
   });
 
@@ -405,7 +409,7 @@ describe('files with problems', () => {
 describe('the catalog', () => {
   it('warns and goes on when the catalog is not valid JSON', async () => {
     const result = await scanFiles(tmp, { 'ds-components.json': '{ not json', 'src/a.component.ts': inline('', '    <ftng-card />') }, CONFIG);
-    expect(result.diagnostics.map((d) => d.message)).toContainEqual(expect.stringMatching(/\/ds-components\.json isn't valid JSON \(.*\), so it isn't used\.$/));
+    expect(result.diagnostics.map((d) => d.message)).toContainEqual(expect.stringMatching(/[\\/]ds-components\.json isn't valid JSON \(.*\), so it isn't used\.$/));
     expect(result.instances.map((i) => i.source)).toEqual(['unresolved']);
   });
 

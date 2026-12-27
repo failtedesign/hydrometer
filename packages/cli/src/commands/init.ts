@@ -20,6 +20,7 @@ import { addDirectiveComponents, askForDirectives, countDirectiveUses, ignoredSe
 import type { FlagValues, InitRun } from '../extension/contract.js';
 import { currentExtension, extensionFlagHelp, readExtensionFlag } from '../extension/load.js';
 import { shellArg } from '../shell.js';
+import { shownPath } from '../shown-path.js';
 
 export function initHelp(): string {
   return `Usage: ${command} init [options]
@@ -251,7 +252,7 @@ async function runCatalogOnly(options: InitOptions, root: string, io: Io, run: I
   if (!options.catalog) throw new UsageError('--catalog-only and --no-catalog can\'t be used together.');
 
   const configPath = join(root, CONFIG_FILE);
-  const shownConfig = posix.join(options.dir, CONFIG_FILE);
+  const shownConfig = shownPath(options.dir, [CONFIG_FILE]);
   if (!existsSync(configPath)) {
     throw new UsageError(`No ${CONFIG_FILE} in ${options.dir === '.' ? 'this folder' : options.dir}. Run init to write a config and draft the catalog together.`);
   }
@@ -305,7 +306,7 @@ async function runCatalogOnly(options: InitOptions, root: string, io: Io, run: I
 /** Loads the config already in the repo, for an extension's runs that read it. */
 export async function loadExistingConfig(options: InitOptions, root: string, io: Io): Promise<LoadedConfig> {
   const configPath = join(root, CONFIG_FILE);
-  const shownConfig = posix.join(options.dir, CONFIG_FILE);
+  const shownConfig = shownPath(options.dir, [CONFIG_FILE]);
   if (!existsSync(configPath)) {
     throw new UsageError(`No ${CONFIG_FILE} in ${options.dir === '.' ? 'this folder' : options.dir}. Run init to write a config first.`);
   }

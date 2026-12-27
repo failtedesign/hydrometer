@@ -84,6 +84,12 @@ For a project, use the same commands without `-g`. Each version's changes are in
 
 **`npm warn EBADENGINE Unsupported engine`.** Node is older than 22. Update Node; Hydrometer may not run on older versions.
 
+**PowerShell says `hydrometer.ps1 cannot be loaded because running scripts is disabled on this system`.** It happens on Windows' default settings, for `hydrometer`, `hydro` and `npx` alike. npm installs a PowerShell script to launch each command, and PowerShell picks it first, but Windows' default execution policy, `Restricted`, doesn't run scripts. It isn't a fault in Hydrometer. Any one of these gets round it:
+
+- Run `hydrometer.cmd`, or `npx.cmd hydrometer`, in place of `hydrometer` or `npx hydrometer`. That needs no change to settings.
+- Use Command Prompt, which isn't affected.
+- Allow local scripts for your own account, once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Check it with `Get-ExecutionPolicy`, which then prints `RemoteSigned`.
+
 **`hydrometer: command not found` after a global install.** npm's global folder isn't on your `PATH`. `npm prefix -g` prints the folder; its `bin` folder needs to be on the `PATH`. Or run `npx hydrometer` instead.
 
 **`npm audit signatures` says a package has a missing or invalid attestation.** For Hydrometer, that means the version wasn't published by the repo's release workflow, or was changed after it was. Don't use it, and [report it privately](https://github.com/failtedesign/hydrometer/security/advisories/new), as [the security policy](https://github.com/failtedesign/hydrometer/security/policy) says.

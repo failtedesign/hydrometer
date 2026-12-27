@@ -77,8 +77,9 @@ export function replaceBrand(text, old, next) {
     });
   };
   // Hyphens may join it to other words, as in a heading's anchor (#set-up-a-repo-with-<command>-init).
-  // A full stop may end the sentence after it, but not start a file extension.
-  const word = (s) => `(?<![\\w@/.])${escape(s)}(?![\\w]|\\.\\w)`;
+  // A full stop may end the sentence after it, but not start a file extension, apart from the
+  // launchers npm installs on Windows, as in gauge.cmd and gauge.ps1.
+  const word = (s) => `(?<![\\w@/.])${escape(s)}(?![\\w]|\\.(?!(?:cmd|ps1)\\b)\\w)`;
   // The extension package goes first, as it holds the scope with a suffix.
   if (old.proPackage && next.proPackage && old.proPackage !== next.proPackage) swap(new RegExp(`${escape(old.proPackage)}(?![\\w.-])`, 'g'), next.proPackage);
   const scoped = old.npmPackage.startsWith('@');

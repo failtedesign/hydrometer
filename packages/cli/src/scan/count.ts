@@ -84,6 +84,7 @@ export interface Counted {
  * @param catalogNames The names the catalog gives each entry's design system components.
  * @param openAdapter Gets each entry's adapter: the built-in adapters in process, unless told otherwise.
  * @param catalogComponents Each entry's catalog components, with canonical names and classes, for the adapters.
+ * @param catalogMissing Whether there's no catalog file at all, so a warning can say so instead of that it lacks names.
  */
 export async function countInstances(
   root: string,
@@ -93,6 +94,7 @@ export async function countInstances(
   catalogNames: CatalogNames = {},
   openAdapter: OpenAdapter = builtInAdapters(BUILT_IN_ADAPTERS),
   catalogComponents: CatalogComponentsByEntry = {},
+  catalogMissing = false,
 ): Promise<Counted> {
   const resolver = new RepoResolver(root, allFiles);
   const kept = new Map<string, Instance[]>();
@@ -114,10 +116,13 @@ export async function countInstances(
     const input = entryInput(root, entry, settings, adapter, opened.platform, files, catalogNames, customElements, resolver, catalogComponents);
     if (opened.platform === 'angular' && input.context.packages.length > 0 && input.files.length > 0 && input.context.catalogNames!.length === 0) {
       // Without the catalog's selectors, design system tags can only be guessed from class names.
-      const message =
-        `${CATALOG_FILE} has no Angular names for platforms.${entry}, so its design system tags are matched by ` +
-        `Angular's naming convention and marked guessed. Draft the catalog with init --catalog-only, or add each ` +
-        `component's selector under "${entry}".`;
+      const message = catalogMissing
+        ? `There's no ${CATALOG_FILE}, so the design system tags in platforms.${entry} are matched by Angular's ` +
+          `naming convention and marked guessed. Install the design system packages and draft it with init ` +
+          `--catalog-only, or write one with each component's selector under "${entry}".`
+        : `${CATALOG_FILE} has no Angular names for platforms.${entry}, so its design system tags are matched by ` +
+          `Angular's naming convention and marked guessed. Draft the catalog with init --catalog-only, or add each ` +
+          `component's selector under "${entry}".`;
       diagnostics.set(`\0${message}`, { level: 'warning', message, entry, adapter: adapterName });
     }
     for (const f of input.files) given.add(f.path);

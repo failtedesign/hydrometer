@@ -50,7 +50,7 @@ describe('report on the samples', () => {
     const { code, out: terminal } = await report();
     expect(code).toBe(0);
     expect(readdirSync(join(out, 'reports')).sort()).toEqual(['2026-03-01T093005Z-samples.html', '2026-03-01T093005Z.html']);
-    expect(terminal).toMatch(/^Wrote 2 reports of the scan of 1 Mar 2026, 09:30 UTC:\n {2}.*reports\/2026-03-01T093005Z\.html \(\d+ KB\)\n {2}.*reports\/2026-03-01T093005Z-samples\.html \(\d+ KB\)\n$/);
+    expect(terminal).toMatch(/^Wrote 2 reports of the scan of 1 Mar 2026, 09:30 UTC:\n {2}.*reports[\\/]2026-03-01T093005Z\.html \(\d+ KB\)\n {2}.*reports[\\/]2026-03-01T093005Z-samples\.html \(\d+ KB\)\n$/);
   });
 
   it('makes no external requests, and gives every element its own id', async () => {

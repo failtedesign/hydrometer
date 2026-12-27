@@ -1,12 +1,12 @@
 import { existsSync, statSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
-import { posix } from 'node:path';
 import { createInterface } from 'node:readline';
 import { command } from '../brand.js';
 import { ConfigError, checkConfig, fixHint, readSource, type KeyFix, type LoadedConfig } from '../config/config.js';
 import { CONFIG_FILE } from '../constants.js';
 import { UsageError } from '../errors.js';
 import type { Io } from '../io.js';
+import { shownPath } from '../shown-path.js';
 
 export const configHelp = `Usage: ${command} config [file | folder] [options]
 
@@ -52,7 +52,7 @@ export async function runConfig(args: string[], io: Io): Promise<number> {
     return 0;
   }
   const isFolder = existsSync(options.target) && statSync(options.target).isDirectory();
-  const shownAs = isFolder ? posix.join(options.target, CONFIG_FILE) : options.target;
+  const shownAs = isFolder ? shownPath(options.target, [CONFIG_FILE]) : options.target;
   if (!existsSync(shownAs)) {
     throw new UsageError(
       isFolder ? `No ${CONFIG_FILE} in ${options.target === '.' ? 'this folder' : options.target}. Run init to write one.` : `${shownAs}: not found.`,

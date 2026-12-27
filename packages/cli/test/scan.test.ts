@@ -273,7 +273,7 @@ describe('configs', () => {
     });
     expect(await runScan([dir, '--out', out], fakeIo())).toBe(2);
     const { error } = await readRepo('broken');
-    expect(error).toContain(`${join(tmp, 'broken')}/ds-scanner.config.json has 4 problems:`);
+    expect(error).toContain(`${join(tmp, 'broken', 'ds-scanner.config.json')} has 4 problems:`);
     expect(error).toContain('platforms.reactt needs an "adapter", because reactt is not a platform.');
     expect(error).toContain('platforms.vue.paths must be a list of strings.');
     expect(error).toContain('platforms.vue needs "packages" or "manifest".');
