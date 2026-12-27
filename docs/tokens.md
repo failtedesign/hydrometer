@@ -27,7 +27,7 @@ This page is for consultants and design system leads setting up scans and readin
 
 `scan` reads files only. It never runs a build or the repo's code, so a value worked out at build time, such as a Sass function's result, can't be known. See [Limits](#limits).
 
-> **Install:** `npm install -g hydrometer`, once the package's owner has given you access. See [Install Hydrometer](install.md).
+> **Install:** `npm install -g hydrometer`, or run it without installing with `npx hydrometer`. See [Install Hydrometer](install.md).
 
 ## Quick start
 

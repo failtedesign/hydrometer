@@ -27,7 +27,7 @@ This page covers:
 
 `scan` reads files only and never runs a repo's code. It works offline: its only network traffic is cloning the git URLs you pass. See [Working offline](#working-offline).
 
-> **Install:** `npm install -g hydrometer`, once the package's owner has given you access. See [Install Hydrometer](install.md).
+> **Install:** `npm install -g hydrometer`, or run it without installing with `npx hydrometer`. See [Install Hydrometer](install.md).
 
 ## Quick start
 

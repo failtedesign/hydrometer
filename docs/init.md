@@ -21,7 +21,7 @@ This page covers:
 - **The repo itself.** `init` reads files on disk only: it works offline, makes no network calls and never runs the repo's code. See [Working offline](scan.md#working-offline).
 - **Dependencies installed, if you can.** `init` works without `node_modules`, but when design system packages are installed it reads their `package.json` files to place them on the right platform. See [How each package gets a platform](#how-each-package-gets-a-platform). It also reads their type declarations to draft the component catalog, and leaves out packages that aren't installed.
 
-> **Install:** `npm install -g hydrometer`, once the package's owner has given you access. See [Install Hydrometer](install.md).
+> **Install:** `npm install -g hydrometer`, or run it without installing with `npx hydrometer`. See [Install Hydrometer](install.md).
 
 ## Quick start
 
