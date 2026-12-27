@@ -1,11 +1,11 @@
 /** Token coverage for one repo, as scan records it. */
 import type { Diagnostic } from 'ds-scanner-contract';
-import { posix } from 'node:path';
 import type { ScanConfig, TokensConfig } from '../config/config.js';
 import type { AssignedFile } from '../scan/files.js';
 import { CATEGORIES } from './dtcg.js';
 import { loadTokens } from './dtcg.js';
 import { hasStylesheets, measureTokens, type Coverage, type StyleValue, type TokenCoverage, type TokenPrefixes } from './measure.js';
+import { shownPath } from '../shown-path.js';
 
 export const VALUES_FILE = 'values.jsonl';
 
@@ -32,7 +32,7 @@ export function repoTokens(root: string, config: ScanConfig, files: readonly Ass
   if (!config.tokens) {
     return { coverage: { measured: false, reason: 'The config has no "tokens" key naming the design tokens files.' }, values: [], diagnostics: [], hasStylesheets: styled };
   }
-  const loaded = loadTokens(base, config.tokens.files, (file) => (shownBase === '.' ? file : posix.join(shownBase, file)));
+  const loaded = loadTokens(base, config.tokens.files, (file) => shownPath(shownBase, [file]));
   const diagnostics: Diagnostic[] = loaded.problems.map((message) => ({ level: 'warning', message: `Token coverage: ${message}` }));
   if (loaded.tokens.length === 0) {
     return { coverage: { measured: false, reason: loaded.problems.join(' ') }, values: [], diagnostics, hasStylesheets: styled };
