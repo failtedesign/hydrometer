@@ -24,7 +24,7 @@ This page covers:
 
 > **Status:** The built-in adapters are the only ones a scan runs today. A config can't yet name an adapter that isn't built in, so the version check passes for every scan, and the out-of-process protocol is used by `adapter-host` and the tests. Naming an adapter's command in the config is planned. The [conformance suite](contract.md#conformance) checks that every built-in adapter gives the same events in and out of process.
 >
-> **Install:** `npm install -g hydrometer`, once the package's owner has given you access. See [Install Hydrometer](install.md).
+> **Install:** `npm install -g hydrometer`, or run it without installing with `npx hydrometer`. See [Install Hydrometer](install.md).
 
 ## Quick start
 

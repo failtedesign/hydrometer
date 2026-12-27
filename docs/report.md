@@ -21,7 +21,7 @@ This page covers:
 - **A results folder from `hydrometer scan`.** `report` reads what [`scan`](scan.md) wrote: `summary.json`, and the repo's `snapshot.json`, `instances.jsonl`, `diagnostics.jsonl` and `values.jsonl`. It doesn't scan anything itself, and it doesn't need the repo.
 - **Nothing else.** `report` works offline, like every command: it makes no network calls, and the reports it writes make none either. See [Working offline](scan.md#working-offline).
 
-> **Install:** `npm install -g hydrometer`, once the package's owner has given you access. See [Install Hydrometer](install.md).
+> **Install:** `npm install -g hydrometer`, or run it without installing with `npx hydrometer`. See [Install Hydrometer](install.md).
 
 ## Quick start
 

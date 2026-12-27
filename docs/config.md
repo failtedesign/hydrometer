@@ -30,7 +30,7 @@ This page covers:
 
 `config` works offline: it checks the config against the schema that ships with the CLI, never the hosted copy, and makes no network calls. Only your editor fetches `$schema`. See [Working offline](scan.md#working-offline).
 
-> **Install:** `npm install -g hydrometer`, once the package's owner has given you access. See [Install Hydrometer](install.md).
+> **Install:** `npm install -g hydrometer`, or run it without installing with `npx hydrometer`. See [Install Hydrometer](install.md).
 
 ## Quick start
 
